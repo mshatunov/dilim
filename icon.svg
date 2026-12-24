@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="96" fill="#FFF1F4"/>
+  <!-- Nar (pomegranate) — original mascot mark, kept within the maskable safe zone -->
+  <g transform="translate(256 264)">
+    <path d="M0 -150 C0 -178 26 -196 52 -184 C44 -150 24 -130 0 -126 Z" fill="#1AA34A"/>
+    <path d="M-26 -156 C-34 -184 -64 -196 -82 -176 C-64 -150 -42 -136 -22 -140 Z" fill="#15813B"/>
+    <circle cx="0" cy="36" r="150" fill="#C0143C"/>
+    <circle cx="0" cy="36" r="150" fill="url(#g)"/>
+    <circle cx="-44" cy="20" r="22" fill="#fff"/>
+    <circle cx="44" cy="20" r="22" fill="#fff"/>
+    <circle cx="-42" cy="24" r="11" fill="#2b2030"/>
+    <circle cx="46" cy="24" r="11" fill="#2b2030"/>
+    <circle cx="-58" cy="52" r="14" fill="#ff7d98" opacity=".55"/>
+    <circle cx="60" cy="52" r="14" fill="#ff7d98" opacity=".55"/>
+    <path d="M-34 56 q34 36 68 0" stroke="#7a1228" stroke-width="10" fill="none" stroke-linecap="round"/>
+  </g>
+  <defs>
+    <radialGradient id="g" cx="38%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff6f8a" stop-opacity=".8"/>
+      <stop offset="55%" stop-color="#c0143c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+</svg>
