@@ -1,3 +1,4 @@
+import AuthenticationServices
 import UIKit
 import UserNotifications
 import WebKit
@@ -5,6 +6,7 @@ import WebKit
 /// Receives messages from web/src/lib/native.ts. Keep the two files in step.
 final class NativeBridge: NSObject, WKScriptMessageHandlerWithReply {
     private weak var presenter: UIViewController?
+    private var signIn: ASWebAuthenticationSession?
 
     init(presenter: UIViewController) { self.presenter = presenter }
 
@@ -34,9 +36,40 @@ final class NativeBridge: NSObject, WKScriptMessageHandlerWithReply {
         case "notifyCancel":
             Reminders.cancel()
             replyHandler(true, nil)
+        case "authorize":
+            authorize(body["url"] as? String, reply: replyHandler)
         default:
             replyHandler(nil, "unknown message")
         }
+    }
+
+    /// Google refuses to sign in inside a web view, so the page hands its sign-in address to the
+    /// system browser sheet and gets back `dilim://auth?...`, or null when the learner cancels.
+    private func authorize(_ address: String?, reply: @escaping @MainActor (Any?, String?) -> Void) {
+        guard signIn == nil, let address, let url = URL(string: address), Self.isAllowedSignIn(url) else {
+            return reply(nil, "bad sign-in request")
+        }
+        let session = ASWebAuthenticationSession(url: url, callbackURLScheme: BundleSchemeHandler.scheme) { [weak self] callback, error in
+            DispatchQueue.main.async {
+                self?.signIn = nil
+                if let callback { return reply(callback.absoluteString, nil) }
+                let cancelled = (error as? ASWebAuthenticationSessionError)?.code == .canceledLogin
+                reply(nil, cancelled ? nil : "sign-in failed")
+            }
+        }
+        session.presentationContextProvider = self
+        signIn = session
+        if !session.start() {
+            signIn = nil
+            reply(nil, "sign-in could not start")
+        }
+    }
+
+    static func isAllowedSignIn(_ url: URL) -> Bool {
+        #if DEBUG
+        if url.scheme == "http", ["127.0.0.1", "localhost"].contains(url.host) { return true } // local Supabase
+        #endif
+        return url.scheme == "https"
     }
 
     private func share(png: String?, text: String?) -> Bool {
@@ -45,6 +78,12 @@ final class NativeBridge: NSObject, WKScriptMessageHandlerWithReply {
         sheet.popoverPresentationController?.sourceView = presenter.view
         presenter.present(sheet, animated: true)
         return true
+    }
+}
+
+extension NativeBridge: ASWebAuthenticationPresentationContextProviding {
+    func presentationAnchor(for session: ASWebAuthenticationSession) -> ASPresentationAnchor {
+        presenter?.view.window ?? ASPresentationAnchor()
     }
 }
 

@@ -46,6 +46,16 @@ export async function nativeShare(blob: Blob, text: string): Promise<boolean> {
   return (await call("share", { png: btoa(bin), text })) === true;
 }
 
+/* ---------- sign-in ---------- */
+export const NATIVE_REDIRECT = "dilim://auth";
+
+// Opens the system sign-in sheet. Resolves to the callback address, or null when
+// the learner closes the sheet; rejects when the shell could not run it.
+export async function nativeAuthorize(url: string): Promise<string | null> {
+  const back = await bridge()?.postMessage({ type: "authorize", url });
+  return typeof back === "string" ? back : null;
+}
+
 /* ---------- daily reminder ---------- */
 const KEY = "dilim.nativeReminder.v1";
 export const REMINDER_HOUR = 19;

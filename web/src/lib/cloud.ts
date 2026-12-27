@@ -1,6 +1,7 @@
 // The only file that imports supabase-js. Loaded with import() and only in
 // builds that have the keys (see CLOUD in config.ts).
 import { createClient } from "@supabase/supabase-js";
+import { isNative, NATIVE_REDIRECT, nativeAuthorize } from "./native";
 import type { CloudApi, SaveResult } from "../store/syncEngine";
 
 export function createCloud(): CloudApi {
@@ -10,6 +11,20 @@ export function createCloud(): CloudApi {
   const signOut = async () => {
     // `local` removes the session even when the server cannot be reached.
     await client.auth.signOut({ scope: "local" });
+  };
+  // iOS: the page stays where it is; the system sheet does the visit to Google.
+  const signInNative = async () => {
+    const { data, error } = await client.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: NATIVE_REDIRECT, skipBrowserRedirect: true },
+    });
+    if (error) throw error;
+    const back = await nativeAuthorize(data.url);
+    if (back === null) return; // closed by the learner
+    const code = new URL(back).searchParams.get("code");
+    if (!code) throw new Error("sign-in returned no code");
+    const exchanged = await client.auth.exchangeCodeForSession(code);
+    if (exchanged.error) throw exchanged.error;
   };
   return {
     async getUser() {
@@ -25,6 +40,7 @@ export function createCloud(): CloudApi {
     },
     async signIn() {
       if (!navigator.onLine) throw new Error("offline");
+      if (isNative()) return signInNative();
       const { error } = await client.auth.signInWithOAuth({
         provider: "google",
         options: { redirectTo: location.origin + import.meta.env.BASE_URL },

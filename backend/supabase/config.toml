@@ -17,6 +17,7 @@ enabled = false
 site_url = "https://mshatunov.github.io/dilim/"
 additional_redirect_urls = [
   "https://mshatunov.github.io/dilim/",
+  "dilim://auth",
   "http://localhost:5173/",
   "http://localhost:4173/",
   "http://localhost:5173/dilim/",

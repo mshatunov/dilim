@@ -59,7 +59,7 @@ function ProfileImpl() {
 
       {CLOUD && <AccountCard />}
 
-      <div className="grid grid-cols-2 gap-2.5 my-4">
+      <div className="wide-3 grid grid-cols-2 gap-2.5 my-4">
         <Tile label={t("pr_totalXp")} value={state.xp.total} />
         <StreakTile current={state.streak.current} freezes={state.streak.freezesAvailable} />
         <Tile label={t("pr_longestStreak")} value={state.streak.longest} />
@@ -132,7 +132,7 @@ function ProfileImpl() {
 
       <Card className="mb-3">
         <h3 className="font-display">{t("pr_badges")}</h3>
-        <div className="grid grid-cols-2 gap-2 mt-2">
+        <div className="wide-3 grid grid-cols-2 gap-2 mt-2">
           {BADGES.map((b) => {
             const earned = !!state.achievements[b.id];
             return (

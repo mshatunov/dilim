@@ -111,6 +111,11 @@ function Shell() {
   // Anonymous telemetry: the Words screen was opened. Keyed on the active tab so it
   // fires once per entry (not per render) — the dep only changes on a tab switch.
   const activeTab = route.name === "tab" ? route.tab : null;
+  // The page itself scrolls, so each tab must start at its own top. Runs before the
+  // screens' effects: Home then scrolls on to the next lesson.
+  useLayoutEffect(() => {
+    if (activeTab) window.scrollTo(0, 0);
+  }, [activeTab]);
   useEffect(() => {
     if (activeTab === "words") track({ name: "words_screen_open" });
   }, [activeTab]);

@@ -63,6 +63,17 @@ extension WebAppController: WKNavigationDelegate {
 }
 
 extension WebAppController: WKUIDelegate {
+    /// A dialog can be asked for while the sign-in sheet is still closing; UIKit would drop it,
+    /// and WebKit crashes when its completion handler is never called.
+    private func show(_ alert: UIAlertController) {
+        guard let top = presentedViewController else { return present(alert, animated: true) }
+        if top.isBeingDismissed {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { self.show(alert) }
+        } else {
+            top.present(alert, animated: true)
+        }
+    }
+
     func webView(_ webView: WKWebView, createWebViewWith configuration: WKWebViewConfiguration,
                  for action: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
         if let url = action.request.url, ["https", "mailto"].contains(url.scheme) { UIApplication.shared.open(url) }
@@ -74,7 +85,7 @@ extension WebAppController: WKUIDelegate {
                  initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping @MainActor () -> Void) {
         let alert = UIAlertController(title: nil, message: message, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default) { _ in completionHandler() })
-        present(alert, animated: true)
+        show(alert)
     }
 
     func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String,
@@ -82,7 +93,7 @@ extension WebAppController: WKUIDelegate {
         let alert = UIAlertController(title: nil, message: message, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: NSLocalizedString("Cancel", comment: ""), style: .cancel) { _ in completionHandler(false) })
         alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .default) { _ in completionHandler(true) })
-        present(alert, animated: true)
+        show(alert)
     }
 
     // The page is our own bundle, so skip WebKit's per-origin prompt; iOS still asks for the microphone.

@@ -125,7 +125,7 @@ function WordsImpl({ topic }: { topic?: string }) {
           {grouped.map((g) => (
             <section key={g.title}>
               <h2 className="font-display font-extrabold text-[13px] uppercase tracking-wide mb-1.5" style={{ color: "var(--muted)" }}>{g.title}</h2>
-              <div className="flex flex-col gap-1.5">
+              <div className="wide-2 flex flex-col gap-1.5">
                 {g.rows.map((r) => (
                   <WordItem key={`${r.unitId}-${r.item.az}`} row={r} />
                 ))}

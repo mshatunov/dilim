@@ -623,3 +623,53 @@ input:focus-visible,
   .wf9-claim-pop { animation: none !important; transform: none !important; opacity: 1 !important; }
 }
 .reduce-motion .wf9-claim-pop { animation: none !important; transform: none !important; opacity: 1 !important; }
+
+/* ===== WF10: desktop layout ===== */
+/* From 1000px the bottom bar becomes a left column and the content gets room. The
+   markup is the same; phones and tablets keep the layout above. */
+@media (min-width: 1000px) {
+  .app-shell { padding-left: 15rem; }
+  .app-frame {
+    max-width: 46rem;
+    margin-top: 0;
+    min-height: 100dvh;
+    border-top: none;
+    border-radius: 0;
+  }
+  nav[role="tablist"].app-nav {
+    top: 0;
+    right: auto;
+    width: 15rem;
+    max-width: none;
+    margin: 0;
+    padding: 1.5rem 0.75rem;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 0.25rem;
+    border-width: 0 2px 0 0;
+    box-shadow: none;
+  }
+  .app-nav::before {
+    content: "Dilim";
+    padding: 0 0.75rem 1rem;
+    font: 800 2rem/1 "Baloo 2", system-ui, sans-serif;
+    color: var(--brand);
+  }
+  .app-nav > button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.625rem 0.75rem;
+    font-size: 0.875rem;
+  }
+  .app-nav > button:hover { background: var(--sky-soft) !important; }
+  .app-nav > button > span:last-child:not(:nth-child(2)) { top: 50%; right: 0.75rem; transform: translateY(-50%); }
+  .app-frame main { padding-left: 1.5rem; padding-right: 1.5rem; padding-bottom: 3rem; }
+  .app-frame main.wide-narrow { max-width: 32rem; margin: 0 auto; }
+  .wide-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .wide-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  /* Bottom sheets become centred dialogs. */
+  [role="dialog"].items-end { align-items: center; }
+  [role="dialog"].items-end > .rounded-t-3xl { border-radius: 1.5rem; }
+}

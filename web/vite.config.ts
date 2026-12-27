@@ -61,10 +61,10 @@ function iosBundle(): Plugin {
 }
 
 // https://vite.dev/config/
-// Sign-in and sync exist only with both keys, and never in the iOS shell.
+// Sign-in and sync exist only with both keys.
 function cloudEnabled(mode: string): boolean {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
-  return mode !== 'ios' && !!env.VITE_SUPABASE_URL && !!env.VITE_SUPABASE_KEY
+  return !!env.VITE_SUPABASE_URL && !!env.VITE_SUPABASE_KEY
 }
 
 export default defineConfig(({ mode }) => ({
