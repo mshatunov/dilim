@@ -32,6 +32,9 @@ jobs:
         working-directory: web
       - run: npm run build:ios
         working-directory: web
+        env:
+          VITE_SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          VITE_SUPABASE_KEY: ${{ vars.SUPABASE_KEY }}
       - run: >-
           xcodebuild -project ios/Dilim.xcodeproj -scheme Dilim -configuration Debug
           -destination 'generic/platform=iOS Simulator'

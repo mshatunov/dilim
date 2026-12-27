@@ -125,13 +125,16 @@ export function BottomNav({ active, onNav }: { active: Tab; onNav: (t: Tab) => v
   // inactive tabs are unreachable by Tab alone — Arrow/Home/End move focus
   // (and selection) across them. Without this they'd be keyboard-dead.
   const onKeyDown = (e: React.KeyboardEvent) => {
-    const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
-    if (!keys.includes(e.key)) return;
+    // On wide screens the bar is a column (index.css, WF10): Up/Down move there.
+    const column = window.matchMedia?.("(min-width: 1000px)")?.matches;
+    const forward = e.key === "ArrowRight" || (column && e.key === "ArrowDown");
+    const back = e.key === "ArrowLeft" || (column && e.key === "ArrowUp");
+    if (!forward && !back && !["Home", "End"].includes(e.key)) return;
     e.preventDefault();
     const i = tabs.findIndex((tab) => tab.id === active);
     let next = i;
-    if (e.key === "ArrowRight") next = (i + 1) % tabs.length;
-    else if (e.key === "ArrowLeft") next = (i - 1 + tabs.length) % tabs.length;
+    if (forward) next = (i + 1) % tabs.length;
+    else if (back) next = (i - 1 + tabs.length) % tabs.length;
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = tabs.length - 1;
     onNav(tabs[next].id);
@@ -145,7 +148,7 @@ export function BottomNav({ active, onNav }: { active: Tab; onNav: (t: Tab) => v
       role="tablist"
       aria-label={t("nav_main")}
       onKeyDown={onKeyDown}
-      className="fixed left-0 right-0 bottom-0 max-w-[480px] mx-auto flex justify-around pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] border-t-2 z-10"
+      className="app-nav fixed left-0 right-0 bottom-0 max-w-[480px] mx-auto flex justify-around pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] border-t-2 z-10"
       style={{ background: "var(--surface)", borderColor: "var(--line)" }}
     >
       {tabs.map((tab) => (

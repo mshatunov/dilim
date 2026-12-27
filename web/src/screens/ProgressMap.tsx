@@ -76,7 +76,7 @@ function ProgressMapImpl({ onStartPractice }: { onStartPractice?: (exercises: Ex
         </div>
       </Card>
 
-      <div className="flex flex-col gap-2.5">
+      <div className="wide-2 flex flex-col gap-2.5">
         {course.units.map((unit, ui) => {
           const unlocked = P.isUnitUnlocked(state, course.units, ui);
           const prog = P.unitProgress(state, unit);

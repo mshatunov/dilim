@@ -61,7 +61,7 @@ Until Google verifies the brand, the consent screen shows the domain instead of 
 
 - **Authentication → Sign In / Providers → Google**: enable, paste the client ID and secret.
 - On the same page turn the **Email** provider off: the app does not use it, and it is on by default.
-- **Authentication → URL Configuration**: Site URL `https://mshatunov.github.io/dilim/`; add the same address, with the trailing slash, to Redirect URLs.
+- **Authentication → URL Configuration**: Site URL `https://mshatunov.github.io/dilim/`; add the same address, with the trailing slash, and `dilim://auth` (the iOS app) to Redirect URLs.
 
 ### 5. GitHub variables and secrets
 

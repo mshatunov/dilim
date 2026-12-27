@@ -60,7 +60,7 @@ function PracticeImpl({
   const canPractice = session.length >= 1;
 
   return (
-    <main className="pb-24 pt-3 px-5 flex flex-col items-center text-center">
+    <main className="wide-narrow pb-24 pt-3 px-5 flex flex-col items-center text-center">
       <Mascot size={104} />
       <h1 tabIndex={-1} className="font-display text-2xl mt-1 outline-none">
         {t("pa_title")}

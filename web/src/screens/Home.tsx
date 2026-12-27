@@ -418,7 +418,7 @@ function HomeImpl({
   };
 
   return (
-    <main className="pb-24 pt-2">
+    <main className="wide-narrow pb-24 pt-2">
       <h1 className="sr-only" tabIndex={-1}>{t("nav_learn")}</h1>
 
       {showCoachmark && (
