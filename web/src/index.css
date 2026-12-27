@@ -1,0 +1,625 @@
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- semantic tokens (light) ---- */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --card: #ffffff;
+  --ink: #2b2d31;
+  --muted: #5b626d;        /* a touch darker → clears AA on --surface */
+  --line: #e6e8eb;
+  --line-strong: #d2d6db;
+
+  --brand: #c0143c;        /* pomegranate */
+  --brand-soft: #ffe3ea;
+
+  --green: #1aa34a;        /* unit/fill green (decorative) */
+  --green-d: #127336;      /* deeper green — used as primary CTA face (white text AA) */
+  --green-soft: #e7f8ec;
+  --sky: #2bb0e0;          /* info / listen */
+  --sky-d: #1c8fbb;
+  --sky-soft: #e4f6fd;
+  --gold: #f4b400;         /* xp / streak */
+  --gold-d: #d49a00;       /* gold 3D shadow / fill — NOT for text on light (2.49:1) */
+  /* TEXT on tinted surfaces; the -d tokens are button faces and fail contrast in dark. */
+  --green-text: #127336;
+  --danger-text: #bb2f2b;
+  --sky-text: #14708f;
+  --gold-text: #8a6d00;    /* gold TEXT on light surfaces (streak counter) — 4.9:1 AA */
+  --gold-soft: #fff7df;    /* gold tint surface (goal banner) — themed, flips in .dark */
+  --danger: #d83833;       /* wrong / hearts — white text clears AA */
+  --danger-d: #bb2f2b;
+  --danger-soft: #fdecec;
+  --violet: #7c5cff;
+  --violet-d: #5f3fe0;
+  --violet-soft: #ece6ff;
+  /* unit accent palette — every base carries white text, so all clear WCAG AA */
+  --crimson: #cf1340;
+  --crimson-d: #a60f33;
+  --crimson-soft: #fde3ea;
+  --orange: #b35309;
+  --orange-d: #8f4208;
+  --orange-soft: #ffe9d6;
+  --teal: #0e807a;
+  --teal-d: #0a615c;
+  --teal-soft: #dcf3f1;
+  --rose: #cf2f7d;
+  --rose-d: #a72563;
+  --rose-soft: #fce0ee;
+  --lime: #477e1a;
+  --lime-d: #386514;
+  --lime-soft: #e9f6dc;
+  --indigo: #4b43d6;
+  --indigo-d: #3a34a8;
+  --indigo-soft: #e6e7fb;
+
+  --radius: 16px;
+}
+
+/* ---- dark ---- */
+.dark {
+  --bg: #16171b;
+  --surface: #1d1f24;
+  --card: #23262c;
+  --ink: #ecedf0;
+  --muted: #a7adb7;        /* lighter on dark surface → clears AA */
+  --line: #2e323a;
+  --line-strong: #3a3f49;
+  --brand: #ff5c7c;
+  --brand-soft: #3a1822;
+  --green: #34c45f;        /* unit/fill green (decorative) */
+  --green-d: #1c8742;      /* deeper green — used as primary CTA face (white text AA) */
+  --green-soft: #16321f;
+  --sky: #45c0ee;
+  --sky-d: #2188b3;
+  --sky-soft: #11313d;
+  --gold: #ffc933;
+  --gold-d: #b98b00;
+  --green-text: #5ddc85;
+  --danger-text: #ff8f8a;
+  --sky-text: #6fd0f5;
+  --gold-text: #ffc933;    /* on dark surfaces the bright gold already clears AA */
+  --gold-soft: #2e2710;    /* dark gold tint surface */
+  --danger: #d83b36;       /* white text clears AA */
+  --danger-d: #b22a26;
+  --danger-soft: #3a1c1b;
+  --violet: #9d86ff;
+  --violet-d: #5f3fe0;
+  --violet-soft: #241a40;
+  /* unit accent palette (dark) — every base carries white text, all clear WCAG AA */
+  --crimson: #cc2752;
+  --crimson-d: #a8324e;
+  --crimson-soft: #3a1822;
+  --orange: #bf590c;
+  --orange-d: #984509;
+  --orange-soft: #3a2415;
+  --teal: #0d7d76;
+  --teal-d: #0c6f69;
+  --teal-soft: #11302e;
+  --rose: #cc3380;
+  --rose-d: #a83468;
+  --rose-soft: #34172a;
+  --lime: #477e1a;
+  --lime-d: #3f7018;
+  --lime-soft: #1a3110;
+  --indigo: #5750dd;
+  --indigo-d: #3f3aa8;
+  --indigo-soft: #1a1840;
+}
+
+/* expose tokens to Tailwind utilities (bg-bg, text-ink, border-line, ...) */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-brand: var(--brand);
+  --color-brand-soft: var(--brand-soft);
+  --color-green: var(--green);
+  --color-green-d: var(--green-d);
+  --color-green-soft: var(--green-soft);
+  --color-sky: var(--sky);
+  --color-sky-d: var(--sky-d);
+  --color-sky-soft: var(--sky-soft);
+  --color-gold: var(--gold);
+  --color-gold-d: var(--gold-d);
+  --color-gold-text: var(--gold-text);
+  --color-gold-soft: var(--gold-soft);
+  --color-danger: var(--danger);
+  --color-danger-d: var(--danger-d);
+  --color-danger-soft: var(--danger-soft);
+  --color-violet: var(--violet);
+  --color-violet-d: var(--violet-d);
+  --color-violet-soft: var(--violet-soft);
+  --color-crimson: var(--crimson);
+  --color-crimson-d: var(--crimson-d);
+  --color-crimson-soft: var(--crimson-soft);
+  --color-orange: var(--orange);
+  --color-orange-d: var(--orange-d);
+  --color-orange-soft: var(--orange-soft);
+  --color-teal: var(--teal);
+  --color-teal-d: var(--teal-d);
+  --color-teal-soft: var(--teal-soft);
+  --color-rose: var(--rose);
+  --color-rose-d: var(--rose-d);
+  --color-rose-soft: var(--rose-soft);
+  --color-lime: var(--lime);
+  --color-lime-d: var(--lime-d);
+  --color-lime-soft: var(--lime-soft);
+  --color-indigo: var(--indigo);
+  --color-indigo-d: var(--indigo-d);
+  --color-indigo-soft: var(--indigo-soft);
+  --font-display: "Baloo 2", "Nunito", system-ui, sans-serif;
+  --font-sans: "Nunito", system-ui, -apple-system, sans-serif;
+}
+
+html, body, #root { height: 100%; }
+html { background: var(--bg); color-scheme: light; }
+html.dark { color-scheme: dark; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 700;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+h1, h2, h3, .font-display { font-family: var(--font-display); }
+* { box-sizing: border-box; }
+
+/* tactile 3D button: solid blur-free bottom shadow + translateY on press */
+.btn3d {
+  border: none;
+  border-radius: var(--radius);
+  color: #fff;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.06s ease, box-shadow 0.06s ease, filter 0.12s ease;
+}
+.btn3d:hover:not(:disabled) { filter: brightness(1.05); }
+.btn3d:active:not(:disabled) { transform: translateY(4px); box-shadow: none !important; }
+.btn3d:disabled { cursor: not-allowed; opacity: 0.7; filter: grayscale(0.3) brightness(0.97); }
+
+/* accessible focus ring. Authored as a real rule (not :where) so it wins over a
+   utility-applied `outline-none` on a programmatic focus target (e.g. the lesson
+   container): keyboard focus must always show the ring. Mouse/programmatic focus
+   that is NOT :focus-visible still gets no ring, so call sites can keep
+   `focus:outline-none` for mouse without killing the keyboard indicator. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* safe-area inset utilities (standalone PWA: HUD under the notch, nav + Check
+   button under the home indicator). Each pads to AT LEAST the base value, more
+   when the device reports an inset. Compose with normal padding utilities. */
+.pt-safe { padding-top: max(0.75rem, env(safe-area-inset-top)); }
+.pb-safe { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+.pb-safe-lg { padding-bottom: max(1.25rem, env(safe-area-inset-bottom)); }
+.pl-safe { padding-left: env(safe-area-inset-left); }
+.pr-safe { padding-right: env(safe-area-inset-right); }
+/* bottom clearance for scroll content so it isn't hidden behind the fixed nav */
+.pb-nav-safe { padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
+
+@keyframes pop { 0% { transform: scale(0.9); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes qEnter { from { transform: translateX(48px); opacity: 0; } to { transform: none; opacity: 1; } }
+.q-enter { animation: qEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes bob { 50% { transform: translateY(-4px); } }
+@keyframes shake { 10%,90% { transform: translateX(-2px);} 30%,70%{transform:translateX(4px);} 50%{transform:translateX(-4px);} }
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); opacity: 0.9; } }
+@keyframes floaty { 50% { transform: translateY(-6px); } }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+.anim-pop { animation: pop 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.anim-slideup { animation: slideUp 0.25s ease both; }
+.anim-bob { animation: bob 1.1s ease-in-out infinite; }
+.anim-shake { animation: shake 0.4s; }
+.anim-floaty { animation: floaty 3s ease-in-out infinite; }
+.anim-fadein { animation: fadeIn 0.25s ease-out both; }
+.anim-fadein-up { animation: fadeInUp 0.4s ease-out both; animation-delay: calc(45ms * var(--i, 0)); }
+
+/* anim-shake is a pure side-to-side transform that starts AND ends at
+   translateX(0); zeroing its duration would erase the "wrong" cue entirely.
+   Under reduced motion, swap the shake for a static danger outline so the error
+   signal survives without oscillation. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .anim-shake { animation: none !important; outline: 2px solid var(--danger); outline-offset: 2px; }
+}
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+}
+.reduce-motion .anim-shake { animation: none !important; outline: 2px solid var(--danger); outline-offset: 2px; }
+
+/* ===== WF1: motion ===== */
+/* Native View Transitions for route changes (App.tsx → withTransition). The
+   browser auto-assigns `view-transition-name: root` to the document element, so
+   the default `root` snapshot pair captures the whole app frame. We cross-fade
+   the outgoing/incoming snapshots and let the new view drift up a few px — a
+   subtle, direction-neutral "step forward" that reads well for both entering a
+   lesson/complete and returning to a tab, without per-route naming groups. */
+@keyframes vt-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes vt-rise-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Both snapshots are translucent mid-fade: back them with the app colour. */
+::view-transition { background: var(--surface); }
+::view-transition-old(root) {
+  animation: vt-fade-out 200ms ease both;
+}
+::view-transition-new(root) {
+  animation: vt-rise-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Reduced motion — neutralize the transition. These pseudo-elements attach to
+   the document root (:root), NOT to <body>, so the global `.reduce-motion *`
+   rules above (and a plain `.reduce-motion ...` prefix, since the class sits on
+   <body>) do NOT reach them. Snap both snapshots to a hard cut via the media
+   query and a :root:has(body.reduce-motion) guard for the in-app toggle.
+   (withTransition already skips startViewTransition when reduce-motion is on, so
+   in practice no snapshot tree is created — this is the belt-and-suspenders /
+   OS-flip-mid-transition safety net.) */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+:root:has(body.reduce-motion)::view-transition-old(root),
+:root:has(body.reduce-motion)::view-transition-new(root) {
+  animation: none !important;
+}
+
+/* ===== WF2: reactive HUD ===== */
+/* Reward feedback for the persistent HUD stat chips (Chrome.tsx). Each cue is a
+   one-shot class toggled on for ~600ms by useBump(), then removed so it can
+   replay on the next change. The COUNT-UP itself (gems / today-XP) is a JS rAF
+   tween in useCountUp — snaps on first mount and under reduced motion — so there
+   is no CSS for the number roll here; these rules are only the accompanying
+   pulse / shake / flame emphasis. All are reduced-motion-gated at the bottom. */
+
+/* soft pulse on a chip that just increased (gems earned, hearts refilled, XP up) */
+@keyframes hud-pop-kf {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+.hud-pop {
+  animation: hud-pop-kf 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* heart lost: a short shake plus a danger flash on the chip. Shake starts AND
+   ends at translateX(0) (like the global .anim-shake), so zeroing its duration
+   erases the cue — reduced motion swaps it for a static danger tint instead. */
+@keyframes hud-heart-hit-kf {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-3px); }
+  40% { transform: translateX(3px); }
+  60% { transform: translateX(-2px); }
+  80% { transform: translateX(2px); }
+}
+@keyframes hud-heart-flash-kf {
+  0% { background: transparent; }
+  30% { background: var(--danger-soft); }
+  100% { background: transparent; }
+}
+.hud-heart-hit {
+  animation:
+    hud-heart-hit-kf 0.4s ease,
+    hud-heart-flash-kf 0.55s ease both;
+  border-radius: 10px;
+  will-change: transform;
+}
+
+/* streak tick-up: a subtle emphasis pulse on the counter with a warm glow on the
+   flame glyph, so extending the streak reads without a garish bounce. */
+@keyframes hud-flame-kf {
+  0% { transform: scale(1); }
+  30% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}
+@keyframes hud-flame-icon-kf {
+  0%, 100% { filter: none; transform: translateY(0) scale(1); }
+  40% { filter: drop-shadow(0 0 6px var(--gold)); transform: translateY(-1px) scale(1.22); }
+}
+.hud-flame {
+  animation: hud-flame-kf 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transform-origin: center;
+}
+.hud-flame .hud-flame-icon {
+  display: inline-block;
+  animation: hud-flame-icon-kf 0.6s ease both;
+}
+
+/* Reduced motion (in-app .reduce-motion on <body> AND the OS media query): snap
+   every WF2 cue to its final resting state — no scale, no shake, no oscillation.
+   The heart chip keeps a brief static danger tint so the "you lost a heart"
+   signal survives without movement (parallels .anim-shake's static outline). */
+@media (prefers-reduced-motion: reduce) {
+  .hud-pop,
+  .hud-flame,
+  .hud-flame .hud-flame-icon,
+  .hud-heart-hit {
+    animation: none !important;
+    transform: none !important;
+    filter: none !important;
+  }
+  .hud-heart-hit { background: var(--danger-soft); border-radius: 10px; }
+}
+.reduce-motion .hud-pop,
+.reduce-motion .hud-flame,
+.reduce-motion .hud-flame .hud-flame-icon,
+.reduce-motion .hud-heart-hit {
+  animation: none !important;
+  transform: none !important;
+  filter: none !important;
+}
+.reduce-motion .hud-heart-hit { background: var(--danger-soft); border-radius: 10px; }
+
+/* ===== WF3: learning path ===== */
+/* Serpentine learning path (Home.tsx). Three pieces, all reduced-motion-gated at
+   the bottom:
+     .path-trail   — the SVG overlay woven behind the nodes (static geometry,
+                     measured in JS; here we only soften its edges).
+     .path-pulse   — a soft halo ring behind the ACTIVE node that expands + fades
+                     on a slow loop; snaps to a faint static ring under reduce.
+     .path-node-done — a subtle gold ring/glow on COMPLETED (★) nodes.
+   Colors are all semantic var() tokens so light/dark both work. Geometry stays
+   inside the section's overflow-x-clip + the ±56 offset clamp, so nothing spills
+   at 320px. */
+
+/* trail: sit behind the nodes; the SVG itself is aria-hidden + pointer-events
+   none (set inline). Only a whisper of softening so the tinted/muted strokes
+   don't look like a hard technical line. */
+.path-trail {
+  z-index: 0;
+  filter: drop-shadow(0 1px 0 rgba(0, 0, 0, 0.04));
+}
+
+/* active-node halo: a filled circle (unit color, passed inline) matched to the
+   68px node, gently expanding and fading on a loop so the current step reads as
+   "you are here" without a garish bounce. Centered on the node via the
+   translate(-50%,-50%) that the scale composes with, so centering holds every
+   frame. Behind the button (button is position:relative → paints above). */
+@keyframes path-pulse-kf {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.32; }
+  70% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+  100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; }
+}
+.path-pulse {
+  position: absolute;
+  top: 34px; /* center of the 68px node from the wrapper top (button is first in flow) */
+  left: 50%;
+  width: 68px;
+  height: 68px;
+  border-radius: 9999px;
+  z-index: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  animation: path-pulse-kf 1.8s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+/* completed node: a soft gold ring hugging the circle plus a faint outer glow,
+   layered on top of the existing 3D drop shadow (which stays inline). Static — no
+   animation — so it costs nothing and needs no reduce gating of its own. */
+.path-node-done {
+  box-shadow:
+    0 6px 0 0 var(--gold-d),
+    0 0 0 3px var(--gold-soft),
+    0 0 12px 2px color-mix(in srgb, var(--gold) 35%, transparent) !important;
+}
+
+/* Reduced motion — OS media query AND the in-app .reduce-motion body class: the
+   pulse must not loop. Snap it to a faint STATIC halo so "active" still reads as a
+   soft ring, just without movement (parallels the WF2 static-tint pattern). */
+@media (prefers-reduced-motion: reduce) {
+  .path-pulse {
+    animation: none !important;
+    transform: translate(-50%, -50%) scale(1.12) !important;
+    opacity: 0.18 !important;
+  }
+}
+.reduce-motion .path-pulse {
+  animation: none !important;
+  transform: translate(-50%, -50%) scale(1.12) !important;
+  opacity: 0.18 !important;
+}
+
+/* ===== WF4: exercise feedback ===== */
+/* Answer-feedback polish for the lesson loop (LessonPlayer.tsx + ExerciseView.tsx).
+   Two one-shot flourishes, both reduced-motion-gated at the bottom:
+     .wf4-banner-glyph — the ✅/❌ verdict glyph in the reveal footer gives a small
+                         satisfying bounce as the banner slides up.
+     .wf4-combo        — the "🔥 ×N" correct-streak badge pops in each time it
+                         climbs (it's React-keyed on the count, so the element
+                         remounts and the animation re-fires per tick).
+   The graded TILE colors (green correct / red wrong) are inline var() tokens on
+   the buttons — no CSS needed here — and the wrong tile reuses the existing global
+   .anim-shake (already degrades to a static outline under reduce). The footer
+   banner uses the shared .anim-slideup, itself already reduce-gated above. Colors
+   throughout are semantic tokens, so light + dark both work. */
+
+/* verdict glyph: a brief overshoot-settle so the emoji "lands". Starts small and
+   settles at scale(1); the settle frame is the resting state, so zeroing the
+   duration under reduce simply shows it at full size (no missing cue). */
+@keyframes wf4-glyph-pop-kf {
+  0% { transform: scale(0.4); opacity: 0; }
+  60% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.wf4-banner-glyph {
+  display: inline-block;
+  animation: wf4-glyph-pop-kf 0.34s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* combo badge: pop in from slightly small; resting state is scale(1)/opacity(1)
+   so the reduced-motion snap leaves the badge fully visible and legible. */
+@keyframes wf4-combo-pop-kf {
+  0% { transform: scale(0.6); opacity: 0; }
+  55% { transform: scale(1.15); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.wf4-combo {
+  animation: wf4-combo-pop-kf 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transform-origin: center;
+  will-change: transform;
+}
+
+/* Reduced motion — OS media query AND the in-app .reduce-motion body class: snap
+   both flourishes to their final resting state (full size, fully opaque). The
+   verdict/tile SEMANTICS (color, correct-answer reveal, the .anim-shake static
+   outline) all survive without any movement. */
+@media (prefers-reduced-motion: reduce) {
+  .wf4-banner-glyph,
+  .wf4-combo {
+    animation: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+}
+.reduce-motion .wf4-banner-glyph,
+.reduce-motion .wf4-combo {
+  animation: none !important;
+  transform: none !important;
+  opacity: 1 !important;
+}
+
+/* ===== WF5: responsive shell ===== */
+/* Mobile (< 520px): the app column is full-bleed. .app-shell is an inert
+   pass-through wrapper — no backdrop, no frame, and it must NOT create a
+   containing block (no transform/filter/contain), so the fixed BottomNav still
+   pins to the viewport and its max-w-[480px] mx-auto centering is untouched.
+   Safe-area insets stay entirely on the Hud / BottomNav as before. */
+
+/* Wide viewports (>= 520px): the narrow column would otherwise float in flat
+   --bg. Paint a branded pomegranate ambient backdrop behind it and lift the
+   column into an intentional device frame. */
+@media (min-width: 520px) {
+  /* Ambient brand backdrop. A position:fixed ::before covers the viewport
+     BEHIND the app frame (isolation:isolate on .app-shell scopes the negative
+     z-index so it can't slip under the page). Fixed — not a transform/filter —
+     so .app-shell never becomes a containing block for the fixed BottomNav.
+     Two soft pomegranate-tint radials over --bg; large blur reads as a glow. */
+  .app-shell {
+    isolation: isolate;
+  }
+  .app-shell::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        60rem 60rem at 15% -10%,
+        color-mix(in srgb, var(--brand) 14%, transparent) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        55rem 55rem at 100% 110%,
+        color-mix(in srgb, var(--brand) 11%, transparent) 0%,
+        transparent 62%
+      ),
+      var(--bg);
+  }
+
+  /* Device-frame elevation on the column. Rounded top corners + hairline border
+     + soft shadow; the fixed BottomNav (below) carries the matching side/bottom
+     treatment so the seam is continuous and the whole thing reads as one framed
+     device with a pinned bottom nav. Top gap lets the backdrop breathe above. */
+  .app-frame {
+    margin-top: 1.5rem;
+    border: 1px solid var(--line);
+    border-bottom: none;
+    border-radius: var(--radius) var(--radius) 0 0;
+    box-shadow:
+      0 1px 2px color-mix(in srgb, var(--ink) 6%, transparent),
+      0 18px 50px -12px color-mix(in srgb, var(--ink) 22%, transparent);
+    /* Leave room for the pinned BottomNav so content never hides under it and
+       the framed column ends exactly where the nav begins. */
+    min-height: calc(100dvh - 1.5rem);
+  }
+
+  /* Continue the frame edge across the fixed bottom nav so the column reads as a
+     single device. .app-frame is centered at max-w-[480px]; the nav uses the
+     same width + mx-auto, so the side borders line up pixel-for-pixel. */
+  nav[role="tablist"] {
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    box-shadow: 0 18px 50px -12px color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+}
+
+/* Dark mode: mute the glow so it stays a whisper, not a wash. --brand is already
+   a lighter pomegranate in dark; drop the mix percentages further. */
+@media (min-width: 520px) {
+  .dark .app-shell::before {
+    background:
+      radial-gradient(
+        60rem 60rem at 15% -10%,
+        color-mix(in srgb, var(--brand) 9%, transparent) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        55rem 55rem at 100% 110%,
+        color-mix(in srgb, var(--brand) 7%, transparent) 0%,
+        transparent 62%
+      ),
+      var(--bg);
+  }
+}
+
+/* WF5 is a static layout (no animation/transition), so it needs no
+   reduced-motion handling — nothing moves under either the OS media query or the
+   in-app .reduce-motion body class. */
+
+/* ===== WF08: Android TWA / install UX ===== */
+/* The iOS "Add to Home Screen" hint (components/IosInstallHint.tsx) introduces NO
+   new keyframes: its only motion is the shared `.anim-fadein-up` entrance, already
+   reduced-motion-gated above (OS media query + in-app .reduce-motion body class). It
+   is styled entirely with existing semantic tokens (light/dark aware), so there is
+   nothing to add here. Banner kept for the stage-isolation audit trail. */
+
+/* ===== WF09: retention v2 (daily quests + streak repair) ===== */
+/* The quest card, repair interstitial, and Profile repair entry reuse existing,
+   already reduced-motion-gated flourishes (.anim-pop / .anim-bob / .anim-slideup)
+   and semantic tokens (light/dark aware), so almost nothing new is needed here.
+   The ONE new cue is the per-quest claim pop below — a brief scale bounce on the
+   "✓ Claimed" label the instant a reward is banked. Gated to snap under both the
+   OS media query and the in-app .reduce-motion body class, matching every prior WF. */
+@keyframes wf9-claim-pop-kf {
+  0% { transform: scale(0.8); opacity: 0.4; }
+  55% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+.wf9-claim-pop {
+  display: inline-block;
+  animation: wf9-claim-pop-kf 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  transform-origin: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wf9-claim-pop { animation: none !important; transform: none !important; opacity: 1 !important; }
+}
+.reduce-motion .wf9-claim-pop { animation: none !important; transform: none !important; opacity: 1 !important; }

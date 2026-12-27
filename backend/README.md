@@ -1,0 +1,86 @@
+# Dilim backend
+
+Supabase (Postgres + Auth) that keeps one progress blob per signed-in user. There is no server code of our own.
+
+## How sync works
+
+1. The app is local-first: progress lives in the browser and everything works without an account.
+2. After Google sign-in the client reads its row in `public.progress` (`data`, `revision`).
+3. It merges local, remote and the last synced copy (three-way) on the device.
+4. It writes with `save_progress(data, expected_revision)`; `0` means "no row yet".
+5. If someone else wrote first, the call returns `saved = false` with the current row; the client merges again and retries.
+6. Row level security limits every user to their own row; anonymous requests get nothing.
+7. `data` must be a JSON object of at most 256 KiB.
+8. `delete_account()` removes the caller's auth user; the progress row goes with it.
+9. Offline or on errors the app stays local and tries again later.
+
+## Run locally
+
+Needs Docker and Node.js 22+. In this folder:
+
+```bash
+npm ci
+npx supabase@3.8.0 start
+npx supabase@3.8.0 test db                     # pgTAP: supabase/tests
+set -a; eval "$(npx supabase@3.8.0 status -o env)"; set +a
+npm test                                       # HTTP API tests, local stack only
+npx supabase@3.8.0 stop
+```
+
+To try Google sign-in against the local stack, put `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID` and `SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_SECRET` in `supabase/.env` (git-ignored), add `http://127.0.0.1:54321/auth/v1/callback` to the Google client's redirect URIs, set `VITE_SUPABASE_URL=http://127.0.0.1:54321` and `VITE_SUPABASE_KEY=<publishable key>` in `web/.env.local`, and restart the stack.
+
+A schema change is a new file in `supabase/migrations/`; never edit one that has been applied to the hosted project.
+
+## One-time setup
+
+`supabase/config.toml` configures only the local stack. The hosted project is configured by hand, as follows.
+
+### 1. GitHub Pages source
+
+Do this before the first merge of this layout into `main`: **Settings → Pages → Build and deployment → Source: GitHub Actions**. Publishing from the branch would serve the repository root, which no longer holds the site.
+
+### 2. Supabase project
+
+At https://supabase.com/dashboard create a project in an **EU region** (the app tells users their data is stored in the EU). Keep the database password. Note the **project ref** (the `<ref>` in `https://<ref>.supabase.co`) and the **publishable key** (**Connect** dialog, or **Settings → API Keys**). In the SQL editor, `show server_version;` must report version 17, as in `config.toml`.
+
+### 3. Google OAuth client
+
+In https://console.cloud.google.com create or pick a project, then open **Google Auth Platform**:
+
+1. **Branding → Get started**: app name, support e-mail, audience **External**, contact e-mail.
+2. **Data access → Add or remove scopes**: only `openid`, `.../auth/userinfo.email`, `.../auth/userinfo.profile`.
+3. **Audience → Publish app**. While the status is "Testing", only listed test users can be relied on to sign in.
+4. **Clients → Create client → Web application**:
+   - Authorized JavaScript origins: `https://mshatunov.github.io`
+   - Authorized redirect URIs: `https://<ref>.supabase.co/auth/v1/callback`
+5. Copy the client ID and the secret; the secret is shown only once.
+
+Until Google verifies the brand, the consent screen shows the domain instead of the app name. Brand verification needs a home page and a privacy policy on a verified domain.
+
+### 4. Supabase Auth
+
+- **Authentication → Sign In / Providers → Google**: enable, paste the client ID and secret.
+- On the same page turn the **Email** provider off: the app does not use it, and it is on by default.
+- **Authentication → URL Configuration**: Site URL `https://mshatunov.github.io/dilim/`; add the same address, with the trailing slash, to Redirect URLs.
+
+### 5. GitHub variables and secrets
+
+Create an access token at https://supabase.com/dashboard/account/tokens. Then **Settings → Secrets and variables → Actions**:
+
+| Tab | Name | Value |
+|---|---|---|
+| Variables | `SUPABASE_PROJECT_ID` | project ref |
+| Variables | `SUPABASE_URL` | `https://<ref>.supabase.co` |
+| Variables | `SUPABASE_KEY` | publishable key (never the secret one: this value ships to browsers) |
+| Secrets | `SUPABASE_ACCESS_TOKEN` | the access token |
+| Secrets | `SUPABASE_DB_PASSWORD` | the database password |
+
+### 6. Deploy
+
+In **Actions**, run on `main`, in this order: **backend** (applies the migrations), then **web** (rebuilds the site with sign-in).
+
+### 7. Check
+
+Open the site, go to **Profile → Account**, sign in, and see the sync status. Sign in on a second device and confirm the progress appears. **Delete account and synced data** must remove the user under **Authentication → Users**.
+
+A project on the Free plan is paused after a week of low activity; sync then fails quietly until it is resumed in the dashboard.
