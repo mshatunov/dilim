@@ -1,0 +1,11 @@
+.DS_Store
+node_modules/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+
+# Supabase CLI state
+backend/supabase/.temp/
+backend/supabase/.branches/

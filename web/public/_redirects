@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects. Dilim has no URL-based routing (state-based routes
+# only), so this SPA fallback is a safety net + room for future static site pages
+# (WF07). Serve index.html with a 200 for any path that isn't a real asset.
+/*    /index.html    200

@@ -1,0 +1,25 @@
+# Cloudflare Pages response headers.
+#
+# Caching: content-hashed build assets are immutable and cached for a year; the
+# service worker and the app shell must always revalidate so a new deploy is
+# picked up immediately (autoUpdate SW + fresh index.html chunk hashes).
+#
+# Security: conservative, header-only hardening. Deliberately NO Content-Security-
+# Policy — Vite/vite-plugin-pwa inject inline module + registerSW scripts and a CSP
+# tight enough to matter would break them; revisit with hashes/nonces if needed.
+# Permissions-Policy denies sensors the app never uses but leaves `microphone` on
+# self-origin (the Speak exercise uses SpeechRecognition / MediaRecorder).
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/sw.js
+  Cache-Control: no-cache
+
+/index.html
+  Cache-Control: no-cache
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(), camera=(), payment=(), usb=(), microphone=(self)

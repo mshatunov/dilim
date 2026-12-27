@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <!-- Dilim Open Graph cover — 1200×630. Brand pomegranate red field, Nar mascot
+       (same artwork as public/icon.svg), wordmark + tagline. No external assets. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d0184a"/>
+      <stop offset="100%" stop-color="#a5102f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#ff6f8a" stop-opacity=".55"/>
+      <stop offset="60%" stop-color="#c0143c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="cheek" cx="38%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#ff6f8a" stop-opacity=".8"/>
+      <stop offset="55%" stop-color="#c0143c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- Nar (pomegranate) mascot on a soft rounded card, left of the wordmark -->
+  <g transform="translate(300 315)">
+    <rect x="-190" y="-190" width="380" height="380" rx="72" fill="#FFF1F4"/>
+    <g transform="translate(0 6) scale(0.92)">
+      <path d="M0 -150 C0 -178 26 -196 52 -184 C44 -150 24 -130 0 -126 Z" fill="#1AA34A"/>
+      <path d="M-26 -156 C-34 -184 -64 -196 -82 -176 C-64 -150 -42 -136 -22 -140 Z" fill="#15813B"/>
+      <circle cx="0" cy="36" r="150" fill="#C0143C"/>
+      <circle cx="0" cy="36" r="150" fill="url(#cheek)"/>
+      <circle cx="-44" cy="20" r="22" fill="#fff"/>
+      <circle cx="44" cy="20" r="22" fill="#fff"/>
+      <circle cx="-42" cy="24" r="11" fill="#2b2030"/>
+      <circle cx="46" cy="24" r="11" fill="#2b2030"/>
+      <circle cx="-58" cy="52" r="14" fill="#ff7d98" opacity=".55"/>
+      <circle cx="60" cy="52" r="14" fill="#ff7d98" opacity=".55"/>
+      <path d="M-34 56 q34 36 68 0" stroke="#7a1228" stroke-width="10" fill="none" stroke-linecap="round"/>
+    </g>
+  </g>
+
+  <!-- Wordmark + tagline -->
+  <g transform="translate(560 315)" fill="#ffffff" font-family="'Baloo 2','Nunito','Trebuchet MS',system-ui,sans-serif">
+    <text x="0" y="-42" font-size="150" font-weight="800" letter-spacing="-2">Dilim</text>
+    <text x="4" y="34" font-size="52" font-weight="700">Learn Azerbaijani</text>
+    <text x="4" y="96" font-size="30" font-weight="600" fill="#ffd7df">Free · offline · bite-sized lessons</text>
+  </g>
+</svg>

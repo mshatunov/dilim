@@ -1,0 +1,33 @@
+# Local stack and CI only: hosted auth settings are set in the dashboard (see ../README.md).
+project_id = "dilim"
+
+[api]
+schemas = ["public"]
+# New tables and functions are not exposed until a migration grants access.
+auto_expose_new_tables = false
+
+[db]
+# Must match the hosted project (`show server_version;`).
+major_version = 17
+
+[db.seed]
+enabled = false
+
+[auth]
+site_url = "https://mshatunov.github.io/dilim/"
+additional_redirect_urls = [
+  "https://mshatunov.github.io/dilim/",
+  "http://localhost:5173/",
+  "http://localhost:4173/",
+  "http://localhost:5173/dilim/",
+  "http://localhost:4173/dilim/",
+]
+
+# The app offers Google only; e-mail stays on locally so tests can create users.
+[auth.email]
+enabled = true
+
+[auth.external.google]
+enabled = true
+client_id = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_ID)"
+secret = "env(SUPABASE_AUTH_EXTERNAL_GOOGLE_CLIENT_SECRET)"

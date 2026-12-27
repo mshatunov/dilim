@@ -1,0 +1,6 @@
+# Built by `npm run build:ios` in ../web
+www/
+build/
+xcuserdata/
+*.xcarchive
+Local.xcconfig

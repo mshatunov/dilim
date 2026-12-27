@@ -1,0 +1,5 @@
+// Signing team: put `DEVELOPMENT_TEAM = XXXXXXXXXX` in Local.xcconfig (not in git).
+#include? "Local.xcconfig"
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+PRODUCT_BUNDLE_IDENTIFIER = az.dilim.app

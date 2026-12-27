@@ -1,0 +1,2389 @@
+{
+  "voice": "az-AZ-BanuNeural",
+  "rate": 0.92,
+  "generatedAt": "2026-07-02",
+  "count": 476,
+  "chars": 4024,
+  "entries": [
+    {
+      "text": "Salam",
+      "unit": "u1",
+      "url": "/audio/b1d5f2eafbbd8a63.mp3"
+    },
+    {
+      "text": "Sabahınız xeyir",
+      "unit": "u1",
+      "url": "/audio/4f0f15906034a83e.mp3"
+    },
+    {
+      "text": "Axşamınız xeyir",
+      "unit": "u1",
+      "url": "/audio/b16fbf8905ef0db6.mp3"
+    },
+    {
+      "text": "Gecəniz xeyir",
+      "unit": "u1",
+      "url": "/audio/9c005e267dbf06b4.mp3"
+    },
+    {
+      "text": "Sağ ol",
+      "unit": "u1",
+      "url": "/audio/babb29bc565caf5b.mp3"
+    },
+    {
+      "text": "Çox sağ olun",
+      "unit": "u1",
+      "url": "/audio/3a38c2cfaf97ca9b.mp3"
+    },
+    {
+      "text": "Zəhmət olmasa",
+      "unit": "u1",
+      "url": "/audio/e0d3352457d9848a.mp3"
+    },
+    {
+      "text": "Xahiş edirəm",
+      "unit": "u1",
+      "url": "/audio/410e95c1e672e285.mp3"
+    },
+    {
+      "text": "Bağışlayın",
+      "unit": "u1",
+      "url": "/audio/aef33de5ea84dd46.mp3"
+    },
+    {
+      "text": "Bəli",
+      "unit": "u1",
+      "url": "/audio/a85b92a334668619.mp3"
+    },
+    {
+      "text": "Hə",
+      "unit": "u1",
+      "url": "/audio/70e43e85a4bc7dd3.mp3"
+    },
+    {
+      "text": "Xeyr",
+      "unit": "u1",
+      "url": "/audio/de189dd360c68709.mp3"
+    },
+    {
+      "text": "Xudahafiz",
+      "unit": "u1",
+      "url": "/audio/44f8d35ab130ba2b.mp3"
+    },
+    {
+      "text": "Görüşərik",
+      "unit": "u1",
+      "url": "/audio/ceabfbf4cf74fd18.mp3"
+    },
+    {
+      "text": "Hələlik",
+      "unit": "u1",
+      "url": "/audio/6a47a2c6ea65376d.mp3"
+    },
+    {
+      "text": "Salam, necəsən?",
+      "unit": "u1",
+      "url": "/audio/50e44b3b961c4a47.mp3"
+    },
+    {
+      "text": "Yaxşıyam, sağ ol",
+      "unit": "u1",
+      "url": "/audio/64eda57c84488737.mp3"
+    },
+    {
+      "text": "Çox şadam",
+      "unit": "u1",
+      "url": "/audio/7cf06047aff95992.mp3"
+    },
+    {
+      "text": "Pis deyil",
+      "unit": "u1",
+      "url": "/audio/b95d96b78a3fb278.mp3"
+    },
+    {
+      "text": "Bağışlayın, başa düşmürəm",
+      "unit": "u1",
+      "url": "/audio/b0474aaf11e99cc3.mp3"
+    },
+    {
+      "text": "Xoş gəlmisiniz",
+      "unit": "u1",
+      "url": "/audio/b0c951871fe5d84c.mp3"
+    },
+    {
+      "text": "mən",
+      "unit": "u2",
+      "url": "/audio/39a6834a5baada51.mp3"
+    },
+    {
+      "text": "sən",
+      "unit": "u2",
+      "url": "/audio/a389fea147107afe.mp3"
+    },
+    {
+      "text": "o",
+      "unit": "u2",
+      "url": "/audio/96b16d8b77aeb9b0.mp3"
+    },
+    {
+      "text": "biz",
+      "unit": "u2",
+      "url": "/audio/bc5898e510d8d733.mp3"
+    },
+    {
+      "text": "siz",
+      "unit": "u2",
+      "url": "/audio/b253220d70b71703.mp3"
+    },
+    {
+      "text": "onlar",
+      "unit": "u2",
+      "url": "/audio/31fa8ae85e7d456d.mp3"
+    },
+    {
+      "text": "dost",
+      "unit": "u2",
+      "url": "/audio/5420a1cad3fcb747.mp3"
+    },
+    {
+      "text": "adam",
+      "unit": "u2",
+      "url": "/audio/ee66ed5f72ff6faa.mp3"
+    },
+    {
+      "text": "bəy",
+      "unit": "u2",
+      "url": "/audio/ddfdca9f03bc93cd.mp3"
+    },
+    {
+      "text": "xanım",
+      "unit": "u2",
+      "url": "/audio/f038c42d28d15f34.mp3"
+    },
+    {
+      "text": "oğlan",
+      "unit": "u2",
+      "url": "/audio/f2f54089e2eb555c.mp3"
+    },
+    {
+      "text": "azərbaycanlı",
+      "unit": "u2",
+      "url": "/audio/27c70fc4130bcbc3.mp3"
+    },
+    {
+      "text": "Adınız nədir?",
+      "unit": "u2",
+      "url": "/audio/25f79b62f4cf8326.mp3"
+    },
+    {
+      "text": "Mənim adım Nar",
+      "unit": "u2",
+      "url": "/audio/0c9cb51636dcde12.mp3"
+    },
+    {
+      "text": "O mənim dostumdur",
+      "unit": "u2",
+      "url": "/audio/726a4621ebccb7f2.mp3"
+    },
+    {
+      "text": "Mən azərbaycanlıyam",
+      "unit": "u2",
+      "url": "/audio/c2b47abcb917b3a6.mp3"
+    },
+    {
+      "text": "Siz haralısınız?",
+      "unit": "u2",
+      "url": "/audio/2d9997d07da5f279.mp3"
+    },
+    {
+      "text": "nə",
+      "unit": "u3",
+      "url": "/audio/b55d85a9fd74b1df.mp3"
+    },
+    {
+      "text": "kim",
+      "unit": "u3",
+      "url": "/audio/761299c74ffdccdb.mp3"
+    },
+    {
+      "text": "harada",
+      "unit": "u3",
+      "url": "/audio/b7a31bcd2b028d9d.mp3"
+    },
+    {
+      "text": "hara",
+      "unit": "u3",
+      "url": "/audio/761c856bfed4b25c.mp3"
+    },
+    {
+      "text": "neçə",
+      "unit": "u3",
+      "url": "/audio/20bd9a3f0d8757e4.mp3"
+    },
+    {
+      "text": "nə vaxt",
+      "unit": "u3",
+      "url": "/audio/bb9a631531686c78.mp3"
+    },
+    {
+      "text": "niyə",
+      "unit": "u3",
+      "url": "/audio/2189522715c71afa.mp3"
+    },
+    {
+      "text": "necə",
+      "unit": "u3",
+      "url": "/audio/a84ee8d8dd1c7c28.mp3"
+    },
+    {
+      "text": "hansı",
+      "unit": "u3",
+      "url": "/audio/d08a964c2598427a.mp3"
+    },
+    {
+      "text": "müəllim",
+      "unit": "u3",
+      "url": "/audio/8fa8d87b12679fd3.mp3"
+    },
+    {
+      "text": "tələbə",
+      "unit": "u3",
+      "url": "/audio/3aabb1822e01e5b4.mp3"
+    },
+    {
+      "text": "həkim",
+      "unit": "u3",
+      "url": "/audio/a1074bd03d3293ac.mp3"
+    },
+    {
+      "text": "deyil",
+      "unit": "u3",
+      "url": "/audio/01d2a44ec6b2f736.mp3"
+    },
+    {
+      "text": "Bu nədir?",
+      "unit": "u3",
+      "url": "/audio/2f8e8a700ab2013f.mp3"
+    },
+    {
+      "text": "O kimdir?",
+      "unit": "u3",
+      "url": "/audio/1e992f7356b6898c.mp3"
+    },
+    {
+      "text": "Mən tələbəyəm",
+      "unit": "u3",
+      "url": "/audio/cce2622b9a07f550.mp3"
+    },
+    {
+      "text": "O müəllimdir",
+      "unit": "u3",
+      "url": "/audio/34e368f646cef15a.mp3"
+    },
+    {
+      "text": "Bu mənim kitabım deyil",
+      "unit": "u3",
+      "url": "/audio/57061a8d9925b7f8.mp3"
+    },
+    {
+      "text": "Sən hazırsan?",
+      "unit": "u3",
+      "url": "/audio/064fbd48ad633d39.mp3"
+    },
+    {
+      "text": "sıfır",
+      "unit": "u4",
+      "url": "/audio/8339eaec3928c323.mp3"
+    },
+    {
+      "text": "bir",
+      "unit": "u4",
+      "url": "/audio/80bd6e599e098a69.mp3"
+    },
+    {
+      "text": "iki",
+      "unit": "u4",
+      "url": "/audio/c0f84e60e2c33e35.mp3"
+    },
+    {
+      "text": "üç",
+      "unit": "u4",
+      "url": "/audio/168909f6063e3956.mp3"
+    },
+    {
+      "text": "dörd",
+      "unit": "u4",
+      "url": "/audio/ce80d5119f816021.mp3"
+    },
+    {
+      "text": "beş",
+      "unit": "u4",
+      "url": "/audio/b8ff2daf5a14825a.mp3"
+    },
+    {
+      "text": "altı",
+      "unit": "u4",
+      "url": "/audio/3ab3b1a2c15c9a5e.mp3"
+    },
+    {
+      "text": "yeddi",
+      "unit": "u4",
+      "url": "/audio/656bdd17b9d08ddc.mp3"
+    },
+    {
+      "text": "səkkiz",
+      "unit": "u4",
+      "url": "/audio/5a9b6a3e6bdf5ee6.mp3"
+    },
+    {
+      "text": "doqquz",
+      "unit": "u4",
+      "url": "/audio/f4d0a18060af93ac.mp3"
+    },
+    {
+      "text": "on",
+      "unit": "u4",
+      "url": "/audio/a3e7d72900f9e3f2.mp3"
+    },
+    {
+      "text": "iyirmi",
+      "unit": "u4",
+      "url": "/audio/d58de8a490ec704a.mp3"
+    },
+    {
+      "text": "otuz",
+      "unit": "u4",
+      "url": "/audio/b212f46baa2bd907.mp3"
+    },
+    {
+      "text": "qırx",
+      "unit": "u4",
+      "url": "/audio/3101311aff969c6c.mp3"
+    },
+    {
+      "text": "əlli",
+      "unit": "u4",
+      "url": "/audio/715d29de2fc963f4.mp3"
+    },
+    {
+      "text": "altmış",
+      "unit": "u4",
+      "url": "/audio/fec83eb122d27f4f.mp3"
+    },
+    {
+      "text": "yetmiş",
+      "unit": "u4",
+      "url": "/audio/796a21b6a7551fe3.mp3"
+    },
+    {
+      "text": "səksən",
+      "unit": "u4",
+      "url": "/audio/fb6835c799a0ebd5.mp3"
+    },
+    {
+      "text": "doxsan",
+      "unit": "u4",
+      "url": "/audio/a57f62b7778cf387.mp3"
+    },
+    {
+      "text": "yüz",
+      "unit": "u4",
+      "url": "/audio/64dfab97d70f3e8c.mp3"
+    },
+    {
+      "text": "Bu neçəyədir?",
+      "unit": "u4",
+      "url": "/audio/449be6dbd0ba506e.mp3"
+    },
+    {
+      "text": "on bir",
+      "unit": "u4",
+      "url": "/audio/2b76d1a771066d18.mp3"
+    },
+    {
+      "text": "iyirmi beş",
+      "unit": "u4",
+      "url": "/audio/2a45a7127dc8b9f8.mp3"
+    },
+    {
+      "text": "Neçə yaşınız var?",
+      "unit": "u4",
+      "url": "/audio/2dc1789269de371c.mp3"
+    },
+    {
+      "text": "ailə",
+      "unit": "u5",
+      "url": "/audio/2886bc38b9c3de23.mp3"
+    },
+    {
+      "text": "ana",
+      "unit": "u5",
+      "url": "/audio/9e07e9106bd3dbef.mp3"
+    },
+    {
+      "text": "ata",
+      "unit": "u5",
+      "url": "/audio/653536e2679cf109.mp3"
+    },
+    {
+      "text": "qardaş",
+      "unit": "u5",
+      "url": "/audio/676bf289880463dc.mp3"
+    },
+    {
+      "text": "bacı",
+      "unit": "u5",
+      "url": "/audio/f8182ddcdaf2de56.mp3"
+    },
+    {
+      "text": "oğul",
+      "unit": "u5",
+      "url": "/audio/7f686a441a098490.mp3"
+    },
+    {
+      "text": "qız",
+      "unit": "u5",
+      "url": "/audio/7da47e51f3a68c70.mp3"
+    },
+    {
+      "text": "uşaq",
+      "unit": "u5",
+      "url": "/audio/7a11667cc7ee223b.mp3"
+    },
+    {
+      "text": "nənə",
+      "unit": "u5",
+      "url": "/audio/f44e63257c631231.mp3"
+    },
+    {
+      "text": "baba",
+      "unit": "u5",
+      "url": "/audio/e380809bc1dc6172.mp3"
+    },
+    {
+      "text": "ər",
+      "unit": "u5",
+      "url": "/audio/1404c24c9dab8db1.mp3"
+    },
+    {
+      "text": "arvad",
+      "unit": "u5",
+      "url": "/audio/9cb944e9e2d56056.mp3"
+    },
+    {
+      "text": "Bu mənim anamdır",
+      "unit": "u5",
+      "url": "/audio/3fbdf119848cd0f3.mp3"
+    },
+    {
+      "text": "Mənim bir bacım var",
+      "unit": "u5",
+      "url": "/audio/3bb01c68073c3ddf.mp3"
+    },
+    {
+      "text": "Onun iki qardaşı var",
+      "unit": "u5",
+      "url": "/audio/65dd9eb295190017.mp3"
+    },
+    {
+      "text": "Bizim ailə böyükdür",
+      "unit": "u5",
+      "url": "/audio/ba7aa1267b36a491.mp3"
+    },
+    {
+      "text": "Mənim pulum yoxdur",
+      "unit": "u5",
+      "url": "/audio/998d7faf956d3004.mp3"
+    },
+    {
+      "text": "su",
+      "unit": "u6",
+      "url": "/audio/77f53cf050755f37.mp3"
+    },
+    {
+      "text": "çay",
+      "unit": "u6",
+      "url": "/audio/257b4083d5317ada.mp3"
+    },
+    {
+      "text": "qəhvə",
+      "unit": "u6",
+      "url": "/audio/eb08766046683fe4.mp3"
+    },
+    {
+      "text": "süd",
+      "unit": "u6",
+      "url": "/audio/03d1db17f5d2d6a2.mp3"
+    },
+    {
+      "text": "çörək",
+      "unit": "u6",
+      "url": "/audio/3ebbae0b54ecf45b.mp3"
+    },
+    {
+      "text": "pendir",
+      "unit": "u6",
+      "url": "/audio/baa80141858f9346.mp3"
+    },
+    {
+      "text": "ət",
+      "unit": "u6",
+      "url": "/audio/5b4ac794410a140e.mp3"
+    },
+    {
+      "text": "balıq",
+      "unit": "u6",
+      "url": "/audio/0cba32bfd5ccd513.mp3"
+    },
+    {
+      "text": "toyuq",
+      "unit": "u6",
+      "url": "/audio/1181770169fe5ce0.mp3"
+    },
+    {
+      "text": "alma",
+      "unit": "u6",
+      "url": "/audio/98fd15afd66aa02e.mp3"
+    },
+    {
+      "text": "meyvə",
+      "unit": "u6",
+      "url": "/audio/dc301f2c4037a120.mp3"
+    },
+    {
+      "text": "plov",
+      "unit": "u6",
+      "url": "/audio/5b5005c4d08db386.mp3"
+    },
+    {
+      "text": "yumurta",
+      "unit": "u6",
+      "url": "/audio/2e2e02b37993727d.mp3"
+    },
+    {
+      "text": "yemək",
+      "unit": "u6",
+      "url": "/audio/9c70de70efc33e09.mp3"
+    },
+    {
+      "text": "Mən su içirəm",
+      "unit": "u6",
+      "url": "/audio/c8b6523f52df5a5a.mp3"
+    },
+    {
+      "text": "Çay istəyirəm",
+      "unit": "u6",
+      "url": "/audio/b35f4ae50e006719.mp3"
+    },
+    {
+      "text": "Bu dadlıdır",
+      "unit": "u6",
+      "url": "/audio/149a36b61fd83534.mp3"
+    },
+    {
+      "text": "Hesab, zəhmət olmasa",
+      "unit": "u6",
+      "url": "/audio/b23382148e025062.mp3"
+    },
+    {
+      "text": "bazar ertəsi",
+      "unit": "u7",
+      "url": "/audio/2de9385664845b27.mp3"
+    },
+    {
+      "text": "çərşənbə axşamı",
+      "unit": "u7",
+      "url": "/audio/d545d6a50bf9df02.mp3"
+    },
+    {
+      "text": "çərşənbə",
+      "unit": "u7",
+      "url": "/audio/4dcbd11dc1bcde87.mp3"
+    },
+    {
+      "text": "cümə axşamı",
+      "unit": "u7",
+      "url": "/audio/95f7019eda8203c9.mp3"
+    },
+    {
+      "text": "cümə",
+      "unit": "u7",
+      "url": "/audio/2c1610e710829858.mp3"
+    },
+    {
+      "text": "şənbə",
+      "unit": "u7",
+      "url": "/audio/c19221d475ddb594.mp3"
+    },
+    {
+      "text": "bazar",
+      "unit": "u7",
+      "url": "/audio/9697311e53da3509.mp3"
+    },
+    {
+      "text": "bu gün",
+      "unit": "u7",
+      "url": "/audio/3197cd4b395c5892.mp3"
+    },
+    {
+      "text": "sabah",
+      "unit": "u7",
+      "url": "/audio/279d9004b153d281.mp3"
+    },
+    {
+      "text": "dünən",
+      "unit": "u7",
+      "url": "/audio/4853408d05c6fe27.mp3"
+    },
+    {
+      "text": "həftə",
+      "unit": "u7",
+      "url": "/audio/b3e9fc6dfba026bd.mp3"
+    },
+    {
+      "text": "səhər",
+      "unit": "u7",
+      "url": "/audio/6339cbc94bdd701e.mp3"
+    },
+    {
+      "text": "günorta",
+      "unit": "u7",
+      "url": "/audio/005f92a50925827d.mp3"
+    },
+    {
+      "text": "axşam",
+      "unit": "u7",
+      "url": "/audio/c173881b813f14ce.mp3"
+    },
+    {
+      "text": "gecə",
+      "unit": "u7",
+      "url": "/audio/8d0f8e28942d2f11.mp3"
+    },
+    {
+      "text": "indi",
+      "unit": "u7",
+      "url": "/audio/e3c436d1833a50ba.mp3"
+    },
+    {
+      "text": "Bu gün bazar ertəsidir",
+      "unit": "u7",
+      "url": "/audio/5f4ca5ea9da8ad60.mp3"
+    },
+    {
+      "text": "Sabah cümədir",
+      "unit": "u7",
+      "url": "/audio/0322cd85e70e0888.mp3"
+    },
+    {
+      "text": "Saat neçədir?",
+      "unit": "u7",
+      "url": "/audio/49f46dfebea345de.mp3"
+    },
+    {
+      "text": "İndi səhərdir",
+      "unit": "u7",
+      "url": "/audio/6f59857539096613.mp3"
+    },
+    {
+      "text": "Sabah görüşərik",
+      "unit": "u7",
+      "url": "/audio/9cf8bd535a582e91.mp3"
+    },
+    {
+      "text": "qırmızı",
+      "unit": "u8",
+      "url": "/audio/760931f306ccc6b4.mp3"
+    },
+    {
+      "text": "mavi",
+      "unit": "u8",
+      "url": "/audio/82cbc42910c6014f.mp3"
+    },
+    {
+      "text": "yaşıl",
+      "unit": "u8",
+      "url": "/audio/ddca003c1e8a2015.mp3"
+    },
+    {
+      "text": "sarı",
+      "unit": "u8",
+      "url": "/audio/75ab328243cb953d.mp3"
+    },
+    {
+      "text": "narıncı",
+      "unit": "u8",
+      "url": "/audio/fe69e777a9829a11.mp3"
+    },
+    {
+      "text": "qara",
+      "unit": "u8",
+      "url": "/audio/53094f573bd8f883.mp3"
+    },
+    {
+      "text": "ağ",
+      "unit": "u8",
+      "url": "/audio/9ba42cf1f50db84b.mp3"
+    },
+    {
+      "text": "yaxşı",
+      "unit": "u8",
+      "url": "/audio/22005711e9d37bff.mp3"
+    },
+    {
+      "text": "pis",
+      "unit": "u8",
+      "url": "/audio/d476b7bba368ab26.mp3"
+    },
+    {
+      "text": "böyük",
+      "unit": "u8",
+      "url": "/audio/f71775c5b1ef8d37.mp3"
+    },
+    {
+      "text": "kiçik",
+      "unit": "u8",
+      "url": "/audio/72ad5fe1add128a5.mp3"
+    },
+    {
+      "text": "yeni",
+      "unit": "u8",
+      "url": "/audio/c6539d15e27e81e1.mp3"
+    },
+    {
+      "text": "köhnə",
+      "unit": "u8",
+      "url": "/audio/a874863b96287238.mp3"
+    },
+    {
+      "text": "gözəl",
+      "unit": "u8",
+      "url": "/audio/bef660fc22838a51.mp3"
+    },
+    {
+      "text": "qırmızı alma",
+      "unit": "u8",
+      "url": "/audio/d02d7c5abece3531.mp3"
+    },
+    {
+      "text": "Bu ev böyükdür",
+      "unit": "u8",
+      "url": "/audio/ab8cccdc0d7b1561.mp3"
+    },
+    {
+      "text": "Yeni maşın gözəldir",
+      "unit": "u8",
+      "url": "/audio/2b194cf4b0b141ce.mp3"
+    },
+    {
+      "text": "Bu yaxşıdır",
+      "unit": "u8",
+      "url": "/audio/0b6d3b73648a5fa7.mp3"
+    },
+    {
+      "text": "şəhər",
+      "unit": "u9",
+      "url": "/audio/df198cbb73c43638.mp3"
+    },
+    {
+      "text": "ev",
+      "unit": "u9",
+      "url": "/audio/e62a6317a9e94f15.mp3"
+    },
+    {
+      "text": "küçə",
+      "unit": "u9",
+      "url": "/audio/728f93d5d768843f.mp3"
+    },
+    {
+      "text": "mağaza",
+      "unit": "u9",
+      "url": "/audio/ca79facbfc5ea4b5.mp3"
+    },
+    {
+      "text": "otel",
+      "unit": "u9",
+      "url": "/audio/8b54de8ca32636c2.mp3"
+    },
+    {
+      "text": "bilet",
+      "unit": "u9",
+      "url": "/audio/35c6e356162ecbf7.mp3"
+    },
+    {
+      "text": "pul",
+      "unit": "u9",
+      "url": "/audio/ee379550011c549d.mp3"
+    },
+    {
+      "text": "taksi",
+      "unit": "u9",
+      "url": "/audio/260de6a773bbba4f.mp3"
+    },
+    {
+      "text": "avtobus",
+      "unit": "u9",
+      "url": "/audio/271b8f174d7013a1.mp3"
+    },
+    {
+      "text": "sağ",
+      "unit": "u9",
+      "url": "/audio/7bed11b05a798e95.mp3"
+    },
+    {
+      "text": "sol",
+      "unit": "u9",
+      "url": "/audio/ac791b7070c0bfd8.mp3"
+    },
+    {
+      "text": "düz",
+      "unit": "u9",
+      "url": "/audio/7afe6abfdba35b44.mp3"
+    },
+    {
+      "text": "burada",
+      "unit": "u9",
+      "url": "/audio/8609bd037017a67b.mp3"
+    },
+    {
+      "text": "hava",
+      "unit": "u9",
+      "url": "/audio/d4879e27d4f55e22.mp3"
+    },
+    {
+      "text": "isti",
+      "unit": "u9",
+      "url": "/audio/22cf2d971c4c2631.mp3"
+    },
+    {
+      "text": "soyuq",
+      "unit": "u9",
+      "url": "/audio/f3014fd3dc501117.mp3"
+    },
+    {
+      "text": "yağış",
+      "unit": "u9",
+      "url": "/audio/fff91156f4885a63.mp3"
+    },
+    {
+      "text": "qar",
+      "unit": "u9",
+      "url": "/audio/26789ee0b2c84968.mp3"
+    },
+    {
+      "text": "Otel haradadır?",
+      "unit": "u9",
+      "url": "/audio/f046921b536d3fe1.mp3"
+    },
+    {
+      "text": "Burada kafe var?",
+      "unit": "u9",
+      "url": "/audio/a9aed4e7ad294f6d.mp3"
+    },
+    {
+      "text": "Bilet neçəyədir?",
+      "unit": "u9",
+      "url": "/audio/117d3923fccb5b19.mp3"
+    },
+    {
+      "text": "Taksi lazımdır",
+      "unit": "u9",
+      "url": "/audio/6adb4f69a3b8dcd4.mp3"
+    },
+    {
+      "text": "Hava bu gün soyuqdur",
+      "unit": "u9",
+      "url": "/audio/e848dcb5e96cb8e7.mp3"
+    },
+    {
+      "text": "getmək",
+      "unit": "u10",
+      "url": "/audio/d55f495b93b98348.mp3"
+    },
+    {
+      "text": "gəlmək",
+      "unit": "u10",
+      "url": "/audio/1f8640d0f845c1b0.mp3"
+    },
+    {
+      "text": "içmək",
+      "unit": "u10",
+      "url": "/audio/f0ef311a32100ce0.mp3"
+    },
+    {
+      "text": "istəmək",
+      "unit": "u10",
+      "url": "/audio/29a230e49ebab965.mp3"
+    },
+    {
+      "text": "sevmək",
+      "unit": "u10",
+      "url": "/audio/3e43b0923cc8709d.mp3"
+    },
+    {
+      "text": "bilmək",
+      "unit": "u10",
+      "url": "/audio/ad263df9bea5b2c1.mp3"
+    },
+    {
+      "text": "danışmaq",
+      "unit": "u10",
+      "url": "/audio/6314fc6b92cf3708.mp3"
+    },
+    {
+      "text": "görmək",
+      "unit": "u10",
+      "url": "/audio/05fb2ad08b4412ef.mp3"
+    },
+    {
+      "text": "almaq",
+      "unit": "u10",
+      "url": "/audio/5dec7eb619fde1f1.mp3"
+    },
+    {
+      "text": "oxumaq",
+      "unit": "u10",
+      "url": "/audio/233d227ec3268d6e.mp3"
+    },
+    {
+      "text": "yazmaq",
+      "unit": "u10",
+      "url": "/audio/af12bc1a24773a7d.mp3"
+    },
+    {
+      "text": "işləmək",
+      "unit": "u10",
+      "url": "/audio/73507bb40b6a7aa9.mp3"
+    },
+    {
+      "text": "Mən gedirəm",
+      "unit": "u10",
+      "url": "/audio/b0fa9733da7f99f6.mp3"
+    },
+    {
+      "text": "Səni sevirəm",
+      "unit": "u10",
+      "url": "/audio/14997e1cbd4c0017.mp3"
+    },
+    {
+      "text": "Bilmirəm",
+      "unit": "u10",
+      "url": "/audio/02a77c1cf456c366.mp3"
+    },
+    {
+      "text": "İngiliscə danışırsınız?",
+      "unit": "u10",
+      "url": "/audio/ed84f8ec46f92f37.mp3"
+    },
+    {
+      "text": "O gəlmir",
+      "unit": "u10",
+      "url": "/audio/fb98964c8495e8ec.mp3"
+    },
+    {
+      "text": "baş",
+      "unit": "u11",
+      "url": "/audio/c5de5539612b2db5.mp3"
+    },
+    {
+      "text": "göz",
+      "unit": "u11",
+      "url": "/audio/c0dcea3239e5e3af.mp3"
+    },
+    {
+      "text": "burun",
+      "unit": "u11",
+      "url": "/audio/73014534286e6141.mp3"
+    },
+    {
+      "text": "ağız",
+      "unit": "u11",
+      "url": "/audio/f499942a85b0cecd.mp3"
+    },
+    {
+      "text": "diş",
+      "unit": "u11",
+      "url": "/audio/98d496f577a0a338.mp3"
+    },
+    {
+      "text": "qulaq",
+      "unit": "u11",
+      "url": "/audio/479b93e36f6806ec.mp3"
+    },
+    {
+      "text": "əl",
+      "unit": "u11",
+      "url": "/audio/02f3434b2e9833bf.mp3"
+    },
+    {
+      "text": "ayaq",
+      "unit": "u11",
+      "url": "/audio/ad868ccf491ff0b8.mp3"
+    },
+    {
+      "text": "ürək",
+      "unit": "u11",
+      "url": "/audio/db6ab59af57d2d30.mp3"
+    },
+    {
+      "text": "tibb bacısı",
+      "unit": "u11",
+      "url": "/audio/3da010ac8007884d.mp3"
+    },
+    {
+      "text": "dərman",
+      "unit": "u11",
+      "url": "/audio/3ece2f9fee81591a.mp3"
+    },
+    {
+      "text": "xəstə",
+      "unit": "u11",
+      "url": "/audio/8be371a03d7f9863.mp3"
+    },
+    {
+      "text": "qızdırma",
+      "unit": "u11",
+      "url": "/audio/8eb14f7593eca58e.mp3"
+    },
+    {
+      "text": "ağrı",
+      "unit": "u11",
+      "url": "/audio/78b662456d769434.mp3"
+    },
+    {
+      "text": "Başım ağrıyır.",
+      "unit": "u11",
+      "url": "/audio/5c74ae283e23c4d3.mp3"
+    },
+    {
+      "text": "Mən xəstəyəm.",
+      "unit": "u11",
+      "url": "/audio/6fdd76b4fd48427f.mp3"
+    },
+    {
+      "text": "Mənim qızdırmam var.",
+      "unit": "u11",
+      "url": "/audio/c6dac30acdb2bb93.mp3"
+    },
+    {
+      "text": "Tibb bacısı haradadır?",
+      "unit": "u11",
+      "url": "/audio/f709eed8264b19f5.mp3"
+    },
+    {
+      "text": "Bu dərman yaxşıdır.",
+      "unit": "u11",
+      "url": "/audio/d407b558134cd1ef.mp3"
+    },
+    {
+      "text": "Dişim ağrıyır.",
+      "unit": "u11",
+      "url": "/audio/15f5041685ed73a8.mp3"
+    },
+    {
+      "text": "paltar",
+      "unit": "u12",
+      "url": "/audio/d73174adb76324a9.mp3"
+    },
+    {
+      "text": "köynək",
+      "unit": "u12",
+      "url": "/audio/5385826757c61662.mp3"
+    },
+    {
+      "text": "şalvar",
+      "unit": "u12",
+      "url": "/audio/be2b96e1708257d9.mp3"
+    },
+    {
+      "text": "don",
+      "unit": "u12",
+      "url": "/audio/b9a6889166527411.mp3"
+    },
+    {
+      "text": "ətək",
+      "unit": "u12",
+      "url": "/audio/b5a05858f200ed8d.mp3"
+    },
+    {
+      "text": "pencək",
+      "unit": "u12",
+      "url": "/audio/1cce4a37bb805e09.mp3"
+    },
+    {
+      "text": "palto",
+      "unit": "u12",
+      "url": "/audio/135002f27adb676d.mp3"
+    },
+    {
+      "text": "ayaqqabı",
+      "unit": "u12",
+      "url": "/audio/bdc4d2b44c44789b.mp3"
+    },
+    {
+      "text": "corab",
+      "unit": "u12",
+      "url": "/audio/8271fef4b9be4d47.mp3"
+    },
+    {
+      "text": "papaq",
+      "unit": "u12",
+      "url": "/audio/5be6c5cce607c27a.mp3"
+    },
+    {
+      "text": "əlcək",
+      "unit": "u12",
+      "url": "/audio/b769545b91afec68.mp3"
+    },
+    {
+      "text": "eynək",
+      "unit": "u12",
+      "url": "/audio/455a0624fdee691f.mp3"
+    },
+    {
+      "text": "geymək",
+      "unit": "u12",
+      "url": "/audio/8a9db94127bd7394.mp3"
+    },
+    {
+      "text": "geyinmək",
+      "unit": "u12",
+      "url": "/audio/9d55ecc3a489ce95.mp3"
+    },
+    {
+      "text": "Mən köynək geyirəm",
+      "unit": "u12",
+      "url": "/audio/ffbaaec7f5034cc8.mp3"
+    },
+    {
+      "text": "Bu papaq qırmızıdır",
+      "unit": "u12",
+      "url": "/audio/286cb1a2d678868f.mp3"
+    },
+    {
+      "text": "Mənim yeni ayaqqabım var",
+      "unit": "u12",
+      "url": "/audio/7cb81cc3ff16e940.mp3"
+    },
+    {
+      "text": "O palto geyir",
+      "unit": "u12",
+      "url": "/audio/4aa0aa69a05f6a2d.mp3"
+    },
+    {
+      "text": "Bu şalvar mavidir",
+      "unit": "u12",
+      "url": "/audio/365d811476165833.mp3"
+    },
+    {
+      "text": "pişik",
+      "unit": "u13",
+      "url": "/audio/4036c7b20884e109.mp3"
+    },
+    {
+      "text": "it",
+      "unit": "u13",
+      "url": "/audio/d34bb6830fffc81a.mp3"
+    },
+    {
+      "text": "at",
+      "unit": "u13",
+      "url": "/audio/0a41c73bb33362f6.mp3"
+    },
+    {
+      "text": "inək",
+      "unit": "u13",
+      "url": "/audio/e7995b0c78899465.mp3"
+    },
+    {
+      "text": "qoyun",
+      "unit": "u13",
+      "url": "/audio/9dd5cb6793f4490f.mp3"
+    },
+    {
+      "text": "quzu",
+      "unit": "u13",
+      "url": "/audio/53b97948c551541a.mp3"
+    },
+    {
+      "text": "keçi",
+      "unit": "u13",
+      "url": "/audio/1ce592cdbd8cca54.mp3"
+    },
+    {
+      "text": "dovşan",
+      "unit": "u13",
+      "url": "/audio/ff75b4a2f23a59a8.mp3"
+    },
+    {
+      "text": "siçan",
+      "unit": "u13",
+      "url": "/audio/f54bf57b9fd76c97.mp3"
+    },
+    {
+      "text": "quş",
+      "unit": "u13",
+      "url": "/audio/84dd7832c43efd8a.mp3"
+    },
+    {
+      "text": "ördək",
+      "unit": "u13",
+      "url": "/audio/8333929bb073aa64.mp3"
+    },
+    {
+      "text": "tülkü",
+      "unit": "u13",
+      "url": "/audio/03ce45c0d660b07a.mp3"
+    },
+    {
+      "text": "ayı",
+      "unit": "u13",
+      "url": "/audio/bbf02c00676bb0dc.mp3"
+    },
+    {
+      "text": "aslan",
+      "unit": "u13",
+      "url": "/audio/749978d76ab1e078.mp3"
+    },
+    {
+      "text": "Mənim bir pişiyim var.",
+      "unit": "u13",
+      "url": "/audio/5c3370ba4fe1b1ad.mp3"
+    },
+    {
+      "text": "Bu it çox böyükdür.",
+      "unit": "u13",
+      "url": "/audio/446538d6aa8575ea.mp3"
+    },
+    {
+      "text": "Bağda iki at var.",
+      "unit": "u13",
+      "url": "/audio/4e3af48abf081930.mp3"
+    },
+    {
+      "text": "Mən heyvanları sevirəm.",
+      "unit": "u13",
+      "url": "/audio/67358aa648214d8a.mp3"
+    },
+    {
+      "text": "Quş göydə uçur.",
+      "unit": "u13",
+      "url": "/audio/18d10850e6d620e0.mp3"
+    },
+    {
+      "text": "Bu ördək kiçikdir.",
+      "unit": "u13",
+      "url": "/audio/23300316c5431a8f.mp3"
+    },
+    {
+      "text": "otaq",
+      "unit": "u14",
+      "url": "/audio/65c26c4c0c91c3a9.mp3"
+    },
+    {
+      "text": "qapı",
+      "unit": "u14",
+      "url": "/audio/11ecd51f9e6bb71e.mp3"
+    },
+    {
+      "text": "pəncərə",
+      "unit": "u14",
+      "url": "/audio/1021505b96b755af.mp3"
+    },
+    {
+      "text": "stol",
+      "unit": "u14",
+      "url": "/audio/c22d192f723063d3.mp3"
+    },
+    {
+      "text": "stul",
+      "unit": "u14",
+      "url": "/audio/c94041dcca19f008.mp3"
+    },
+    {
+      "text": "divan",
+      "unit": "u14",
+      "url": "/audio/41529140cc6624cc.mp3"
+    },
+    {
+      "text": "yataq",
+      "unit": "u14",
+      "url": "/audio/abbe06798adc2e9a.mp3"
+    },
+    {
+      "text": "xalça",
+      "unit": "u14",
+      "url": "/audio/5ee5464b17c51748.mp3"
+    },
+    {
+      "text": "pərdə",
+      "unit": "u14",
+      "url": "/audio/c66332ec605897c2.mp3"
+    },
+    {
+      "text": "güzgü",
+      "unit": "u14",
+      "url": "/audio/63ad4e493b7b50db.mp3"
+    },
+    {
+      "text": "soyuducu",
+      "unit": "u14",
+      "url": "/audio/8fb277b22f01169b.mp3"
+    },
+    {
+      "text": "işıq",
+      "unit": "u14",
+      "url": "/audio/e0b40d5e2a07f1d5.mp3"
+    },
+    {
+      "text": "açar",
+      "unit": "u14",
+      "url": "/audio/79eb6ec5458344ed.mp3"
+    },
+    {
+      "text": "Mən evdəyəm",
+      "unit": "u14",
+      "url": "/audio/4558d04048054405.mp3"
+    },
+    {
+      "text": "Bu mənim otağımdır",
+      "unit": "u14",
+      "url": "/audio/12a8d16989b53eae.mp3"
+    },
+    {
+      "text": "Stol böyükdür",
+      "unit": "u14",
+      "url": "/audio/8080d046e613190b.mp3"
+    },
+    {
+      "text": "Açar haradadır?",
+      "unit": "u14",
+      "url": "/audio/38264520605e5d8d.mp3"
+    },
+    {
+      "text": "Qapını aç",
+      "unit": "u14",
+      "url": "/audio/3dae529eccc5461a.mp3"
+    },
+    {
+      "text": "Otaqda divan var",
+      "unit": "u14",
+      "url": "/audio/2cb3a7286d01c4eb.mp3"
+    },
+    {
+      "text": "Bakı",
+      "unit": "u15",
+      "url": "/audio/570751f4ef631c88.mp3"
+    },
+    {
+      "text": "kənd",
+      "unit": "u15",
+      "url": "/audio/b142c12216cce83c.mp3"
+    },
+    {
+      "text": "məktəb",
+      "unit": "u15",
+      "url": "/audio/e42adf3d45111e86.mp3"
+    },
+    {
+      "text": "iş",
+      "unit": "u15",
+      "url": "/audio/9fd9ac0751e2a9c0.mp3"
+    },
+    {
+      "text": "bağ",
+      "unit": "u15",
+      "url": "/audio/90131b08e2f4a26e.mp3"
+    },
+    {
+      "text": "aeroport",
+      "unit": "u15",
+      "url": "/audio/860d0c524e578fd0.mp3"
+    },
+    {
+      "text": "vağzal",
+      "unit": "u15",
+      "url": "/audio/8699277e35ebf0f7.mp3"
+    },
+    {
+      "text": "restoran",
+      "unit": "u15",
+      "url": "/audio/200294cf395c1dcf.mp3"
+    },
+    {
+      "text": "dəniz",
+      "unit": "u15",
+      "url": "/audio/63de31b6ae06009e.mp3"
+    },
+    {
+      "text": "dağ",
+      "unit": "u15",
+      "url": "/audio/5f1d64451cd13f1d.mp3"
+    },
+    {
+      "text": "yol",
+      "unit": "u15",
+      "url": "/audio/1393d5e6c19afc0c.mp3"
+    },
+    {
+      "text": "xəstəxana",
+      "unit": "u15",
+      "url": "/audio/7d6539922f40dc1f.mp3"
+    },
+    {
+      "text": "Hara gedirsən?",
+      "unit": "u15",
+      "url": "/audio/b27016423184f680.mp3"
+    },
+    {
+      "text": "Mən Bakıya gedirəm",
+      "unit": "u15",
+      "url": "/audio/55505a4ecfdc6cbf.mp3"
+    },
+    {
+      "text": "Evə gedirəm",
+      "unit": "u15",
+      "url": "/audio/09bea079b3d4b1ce.mp3"
+    },
+    {
+      "text": "Biz mağazaya gedirik",
+      "unit": "u15",
+      "url": "/audio/c1b4fb82be0804a1.mp3"
+    },
+    {
+      "text": "İşə gedirəm",
+      "unit": "u15",
+      "url": "/audio/99967a8b969f87c7.mp3"
+    },
+    {
+      "text": "Mən dənizə gedirəm",
+      "unit": "u15",
+      "url": "/audio/b7d37516d88a3f69.mp3"
+    },
+    {
+      "text": "yanvar",
+      "unit": "u16",
+      "url": "/audio/ecdc6355a7860903.mp3"
+    },
+    {
+      "text": "fevral",
+      "unit": "u16",
+      "url": "/audio/8d86ece96a148ca4.mp3"
+    },
+    {
+      "text": "mart",
+      "unit": "u16",
+      "url": "/audio/1a7efda01bc1dd34.mp3"
+    },
+    {
+      "text": "aprel",
+      "unit": "u16",
+      "url": "/audio/767c71c4091dc40f.mp3"
+    },
+    {
+      "text": "may",
+      "unit": "u16",
+      "url": "/audio/dcbbd050966dfe0d.mp3"
+    },
+    {
+      "text": "iyun",
+      "unit": "u16",
+      "url": "/audio/7d8b8d3bd4ba3341.mp3"
+    },
+    {
+      "text": "iyul",
+      "unit": "u16",
+      "url": "/audio/d23ae1c942b9dd2d.mp3"
+    },
+    {
+      "text": "avqust",
+      "unit": "u16",
+      "url": "/audio/ac61f14e43194861.mp3"
+    },
+    {
+      "text": "sentyabr",
+      "unit": "u16",
+      "url": "/audio/6a245b6eb84b9c25.mp3"
+    },
+    {
+      "text": "oktyabr",
+      "unit": "u16",
+      "url": "/audio/41fa1ae7d8a587b8.mp3"
+    },
+    {
+      "text": "noyabr",
+      "unit": "u16",
+      "url": "/audio/c86c5676f168f1cc.mp3"
+    },
+    {
+      "text": "dekabr",
+      "unit": "u16",
+      "url": "/audio/50e1ff82ececeed4.mp3"
+    },
+    {
+      "text": "yaz",
+      "unit": "u16",
+      "url": "/audio/925eba6fa5fd96d0.mp3"
+    },
+    {
+      "text": "yay",
+      "unit": "u16",
+      "url": "/audio/635997c06f08058a.mp3"
+    },
+    {
+      "text": "payız",
+      "unit": "u16",
+      "url": "/audio/ef1def32cee0f10f.mp3"
+    },
+    {
+      "text": "qış",
+      "unit": "u16",
+      "url": "/audio/129ff5b82d0e24b1.mp3"
+    },
+    {
+      "text": "İndi yaydır",
+      "unit": "u16",
+      "url": "/audio/d218f34f1d0e38a1.mp3"
+    },
+    {
+      "text": "Qışda hava soyuqdur",
+      "unit": "u16",
+      "url": "/audio/27a5930e87227341.mp3"
+    },
+    {
+      "text": "Yaz gözəldir",
+      "unit": "u16",
+      "url": "/audio/22cc40a6b0969b7e.mp3"
+    },
+    {
+      "text": "Mənim ad günüm iyundadır",
+      "unit": "u16",
+      "url": "/audio/7da14fb1103ca5ed.mp3"
+    },
+    {
+      "text": "Avqust istidir",
+      "unit": "u16",
+      "url": "/audio/ba3a5792331d9a4d.mp3"
+    },
+    {
+      "text": "olar",
+      "unit": "u17",
+      "url": "/audio/05d46e22778849d1.mp3"
+    },
+    {
+      "text": "olmaz",
+      "unit": "u17",
+      "url": "/audio/1b0ffdf2ddf746a4.mp3"
+    },
+    {
+      "text": "lazımdır",
+      "unit": "u17",
+      "url": "/audio/b162bc893302ddd7.mp3"
+    },
+    {
+      "text": "mümkündür",
+      "unit": "u17",
+      "url": "/audio/2d5f7986f7d0baf8.mp3"
+    },
+    {
+      "text": "kömək",
+      "unit": "u17",
+      "url": "/audio/287966550b394eb7.mp3"
+    },
+    {
+      "text": "oturmaq",
+      "unit": "u17",
+      "url": "/audio/72186fb7a9d3bcce.mp3"
+    },
+    {
+      "text": "girmək",
+      "unit": "u17",
+      "url": "/audio/a8fffb97b4d1a0eb.mp3"
+    },
+    {
+      "text": "siqaret",
+      "unit": "u17",
+      "url": "/audio/d4a10af7270536e9.mp3"
+    },
+    {
+      "text": "şəkil",
+      "unit": "u17",
+      "url": "/audio/a203498db3ecb2cd.mp3"
+    },
+    {
+      "text": "kart",
+      "unit": "u17",
+      "url": "/audio/78b6ab2f41ec3102.mp3"
+    },
+    {
+      "text": "Olar?",
+      "unit": "u17",
+      "url": "/audio/e5e9179c94b59490.mp3"
+    },
+    {
+      "text": "Bura oturmaq olar?",
+      "unit": "u17",
+      "url": "/audio/4fd44958e0d6fe49.mp3"
+    },
+    {
+      "text": "Kartla olar?",
+      "unit": "u17",
+      "url": "/audio/d5e3023d4d85d3a3.mp3"
+    },
+    {
+      "text": "Kömək lazımdır",
+      "unit": "u17",
+      "url": "/audio/02b73acfa6416fdb.mp3"
+    },
+    {
+      "text": "Bu mümkündür",
+      "unit": "u17",
+      "url": "/audio/30fc4be31ddcf028.mp3"
+    },
+    {
+      "text": "Burada olmaz",
+      "unit": "u17",
+      "url": "/audio/9c74f8738559d73f.mp3"
+    },
+    {
+      "text": "yaşamaq",
+      "unit": "u18",
+      "url": "/audio/17d9356d309ddb5d.mp3"
+    },
+    {
+      "text": "baxmaq",
+      "unit": "u18",
+      "url": "/audio/821f864fe94895d2.mp3"
+    },
+    {
+      "text": "qalmaq",
+      "unit": "u18",
+      "url": "/audio/baead28301f97bf5.mp3"
+    },
+    {
+      "text": "başlamaq",
+      "unit": "u18",
+      "url": "/audio/23f35633e288a3d0.mp3"
+    },
+    {
+      "text": "öyrənmək",
+      "unit": "u18",
+      "url": "/audio/17062ad8d7791e03.mp3"
+    },
+    {
+      "text": "gəzmək",
+      "unit": "u18",
+      "url": "/audio/8cd47f258c4d8cd8.mp3"
+    },
+    {
+      "text": "qaçmaq",
+      "unit": "u18",
+      "url": "/audio/279bc53b8bbacda5.mp3"
+    },
+    {
+      "text": "vermək",
+      "unit": "u18",
+      "url": "/audio/e435a20d5d4f6bb6.mp3"
+    },
+    {
+      "text": "açmaq",
+      "unit": "u18",
+      "url": "/audio/9c32c31bcbf6a07f.mp3"
+    },
+    {
+      "text": "bağlamaq",
+      "unit": "u18",
+      "url": "/audio/67e23f7e086d853a.mp3"
+    },
+    {
+      "text": "yatmaq",
+      "unit": "u18",
+      "url": "/audio/39a1bb0a9a076066.mp3"
+    },
+    {
+      "text": "Sən hara gedirsən?",
+      "unit": "u18",
+      "url": "/audio/ab73916face6a7eb.mp3"
+    },
+    {
+      "text": "Biz evə gedirik",
+      "unit": "u18",
+      "url": "/audio/7f86bb23ec014276.mp3"
+    },
+    {
+      "text": "Onlar gəlirlər",
+      "unit": "u18",
+      "url": "/audio/bacaac1a390ec993.mp3"
+    },
+    {
+      "text": "Mən Bakıda yaşayıram",
+      "unit": "u18",
+      "url": "/audio/76f645de24e7909d.mp3"
+    },
+    {
+      "text": "Siz nə oxuyursunuz?",
+      "unit": "u18",
+      "url": "/audio/6994ad8b199316f7.mp3"
+    },
+    {
+      "text": "Uşaqlar bağda qaçır",
+      "unit": "u18",
+      "url": "/audio/f1e3796515650883.mp3"
+    },
+    {
+      "text": "manat",
+      "unit": "u19",
+      "url": "/audio/28eab06261cb42fb.mp3"
+    },
+    {
+      "text": "qəpik",
+      "unit": "u19",
+      "url": "/audio/16deb05bc989a1bb.mp3"
+    },
+    {
+      "text": "hesab",
+      "unit": "u19",
+      "url": "/audio/044fbd71b8884f7b.mp3"
+    },
+    {
+      "text": "qiymət",
+      "unit": "u19",
+      "url": "/audio/17e727b704da1915.mp3"
+    },
+    {
+      "text": "baha",
+      "unit": "u19",
+      "url": "/audio/00705f2119e78f3c.mp3"
+    },
+    {
+      "text": "ucuz",
+      "unit": "u19",
+      "url": "/audio/92888550e1e82735.mp3"
+    },
+    {
+      "text": "satıcı",
+      "unit": "u19",
+      "url": "/audio/f8172fe06312a4de.mp3"
+    },
+    {
+      "text": "müştəri",
+      "unit": "u19",
+      "url": "/audio/3ea10d28f0490731.mp3"
+    },
+    {
+      "text": "kassa",
+      "unit": "u19",
+      "url": "/audio/aa17c1e3960ec053.mp3"
+    },
+    {
+      "text": "torba",
+      "unit": "u19",
+      "url": "/audio/867ffc15dcb403d6.mp3"
+    },
+    {
+      "text": "nağd",
+      "unit": "u19",
+      "url": "/audio/638c50c42cdfa955.mp3"
+    },
+    {
+      "text": "Çay var?",
+      "unit": "u19",
+      "url": "/audio/ccd0cd1c1c20af5d.mp3"
+    },
+    {
+      "text": "Bir çay, zəhmət olmasa",
+      "unit": "u19",
+      "url": "/audio/3a23a7393629c667.mp3"
+    },
+    {
+      "text": "Bu beş manatdır",
+      "unit": "u19",
+      "url": "/audio/c759ef4b36a0b3d6.mp3"
+    },
+    {
+      "text": "Bunu alıram",
+      "unit": "u19",
+      "url": "/audio/34601b79ec84e639.mp3"
+    },
+    {
+      "text": "Çox bahadır",
+      "unit": "u19",
+      "url": "/audio/2a6a537ce5b4a173.mp3"
+    },
+    {
+      "text": "etmək",
+      "unit": "u20",
+      "url": "/audio/f6c2993f419e2fe6.mp3"
+    },
+    {
+      "text": "olmaq",
+      "unit": "u20",
+      "url": "/audio/fbdb0de0b940e22d.mp3"
+    },
+    {
+      "text": "soruşmaq",
+      "unit": "u20",
+      "url": "/audio/027c94bfb0a4a800.mp3"
+    },
+    {
+      "text": "cavab vermək",
+      "unit": "u20",
+      "url": "/audio/a730ad1642d53012.mp3"
+    },
+    {
+      "text": "tapmaq",
+      "unit": "u20",
+      "url": "/audio/13e67949faa75aad.mp3"
+    },
+    {
+      "text": "itirmək",
+      "unit": "u20",
+      "url": "/audio/390f506022b8160f.mp3"
+    },
+    {
+      "text": "bitirmək",
+      "unit": "u20",
+      "url": "/audio/de76304a5a3ac0fa.mp3"
+    },
+    {
+      "text": "görüşmək",
+      "unit": "u20",
+      "url": "/audio/3f05b1b9079cb856.mp3"
+    },
+    {
+      "text": "qayıtmaq",
+      "unit": "u20",
+      "url": "/audio/d7612472f00e358c.mp3"
+    },
+    {
+      "text": "düşünmək",
+      "unit": "u20",
+      "url": "/audio/33a7ed2aca155775.mp3"
+    },
+    {
+      "text": "keçən",
+      "unit": "u20",
+      "url": "/audio/ea1ce797199f7c63.mp3"
+    },
+    {
+      "text": "əvvəl",
+      "unit": "u20",
+      "url": "/audio/a56f61c3a244c8f7.mp3"
+    },
+    {
+      "text": "sonra",
+      "unit": "u20",
+      "url": "/audio/01ecb3b65f1eba54.mp3"
+    },
+    {
+      "text": "birdən",
+      "unit": "u20",
+      "url": "/audio/0ddef700a88edfa8.mp3"
+    },
+    {
+      "text": "səfər",
+      "unit": "u20",
+      "url": "/audio/e90303008e75a734.mp3"
+    },
+    {
+      "text": "hadisə",
+      "unit": "u20",
+      "url": "/audio/bea3396a44202e3d.mp3"
+    },
+    {
+      "text": "xəbər",
+      "unit": "u20",
+      "url": "/audio/79d0d256c7dbe334.mp3"
+    },
+    {
+      "text": "dünənki",
+      "unit": "u20",
+      "url": "/audio/eb1af6d3d2af6d62.mp3"
+    },
+    {
+      "text": "Dünən nə etdin?",
+      "unit": "u20",
+      "url": "/audio/52a879a466c40a53.mp3"
+    },
+    {
+      "text": "Mən evə getdim",
+      "unit": "u20",
+      "url": "/audio/56ee1b683e24b982.mp3"
+    },
+    {
+      "text": "Onu bazarda gördüm",
+      "unit": "u20",
+      "url": "/audio/de2eefeb2733bd77.mp3"
+    },
+    {
+      "text": "Biz dünən görüşdük",
+      "unit": "u20",
+      "url": "/audio/738244df71ced70f.mp3"
+    },
+    {
+      "text": "İşimi bitirdim",
+      "unit": "u20",
+      "url": "/audio/fd933281da00af0a.mp3"
+    },
+    {
+      "text": "Keçən həftə Bakıya getdik",
+      "unit": "u20",
+      "url": "/audio/552af014677ec5eb.mp3"
+    },
+    {
+      "text": "peşə",
+      "unit": "u21",
+      "url": "/audio/41b2f7e30d710ca8.mp3"
+    },
+    {
+      "text": "işçi",
+      "unit": "u21",
+      "url": "/audio/c54cb9324965bf40.mp3"
+    },
+    {
+      "text": "mühəndis",
+      "unit": "u21",
+      "url": "/audio/e3672366d359478a.mp3"
+    },
+    {
+      "text": "mühasib",
+      "unit": "u21",
+      "url": "/audio/4ed7d9547d49ff2f.mp3"
+    },
+    {
+      "text": "proqramçı",
+      "unit": "u21",
+      "url": "/audio/0f64a101b45132ea.mp3"
+    },
+    {
+      "text": "hüquqşünas",
+      "unit": "u21",
+      "url": "/audio/85d105714efe302d.mp3"
+    },
+    {
+      "text": "aşpaz",
+      "unit": "u21",
+      "url": "/audio/91e6003bab504785.mp3"
+    },
+    {
+      "text": "memar",
+      "unit": "u21",
+      "url": "/audio/b6b34c1070f39c75.mp3"
+    },
+    {
+      "text": "jurnalist",
+      "unit": "u21",
+      "url": "/audio/227f00f2ad3ca7fb.mp3"
+    },
+    {
+      "text": "polis",
+      "unit": "u21",
+      "url": "/audio/360d2ba28868bace.mp3"
+    },
+    {
+      "text": "rəis",
+      "unit": "u21",
+      "url": "/audio/041aa3f9b5cbd63d.mp3"
+    },
+    {
+      "text": "ofis",
+      "unit": "u21",
+      "url": "/audio/1682aff5cffdfa37.mp3"
+    },
+    {
+      "text": "iclas",
+      "unit": "u21",
+      "url": "/audio/ea06c435317f57b1.mp3"
+    },
+    {
+      "text": "maaş",
+      "unit": "u21",
+      "url": "/audio/55ccbf373f469059.mp3"
+    },
+    {
+      "text": "vəzifə",
+      "unit": "u21",
+      "url": "/audio/24a1d89a8f4ff3f1.mp3"
+    },
+    {
+      "text": "şirkət",
+      "unit": "u21",
+      "url": "/audio/a70631abaf362784.mp3"
+    },
+    {
+      "text": "sənəd",
+      "unit": "u21",
+      "url": "/audio/07bed7417849c4fb.mp3"
+    },
+    {
+      "text": "kompüter",
+      "unit": "u21",
+      "url": "/audio/c87a4092a828259e.mp3"
+    },
+    {
+      "text": "Sən kim işləyirsən?",
+      "unit": "u21",
+      "url": "/audio/c815f32320c6deed.mp3"
+    },
+    {
+      "text": "Mən mühəndis işləyirəm",
+      "unit": "u21",
+      "url": "/audio/bc65bf1f75584536.mp3"
+    },
+    {
+      "text": "O, ofisdə işləyir",
+      "unit": "u21",
+      "url": "/audio/263248760be876da.mp3"
+    },
+    {
+      "text": "Mənim rəisim yaxşıdır",
+      "unit": "u21",
+      "url": "/audio/27225eac95185b32.mp3"
+    },
+    {
+      "text": "İclas saat üçdədir",
+      "unit": "u21",
+      "url": "/audio/fdfc32448e7febc6.mp3"
+    },
+    {
+      "text": "Bu mənim işimdir",
+      "unit": "u21",
+      "url": "/audio/37687891ae79d58e.mp3"
+    },
+    {
+      "text": "səhhət",
+      "unit": "u22",
+      "url": "/audio/bd86615413c6e382.mp3"
+    },
+    {
+      "text": "aptek",
+      "unit": "u22",
+      "url": "/audio/108e0420c7d4c6f3.mp3"
+    },
+    {
+      "text": "əczaçı",
+      "unit": "u22",
+      "url": "/audio/358e9b8df748382e.mp3"
+    },
+    {
+      "text": "resept",
+      "unit": "u22",
+      "url": "/audio/f39ce30a6e30e355.mp3"
+    },
+    {
+      "text": "həb",
+      "unit": "u22",
+      "url": "/audio/39ee77260fc022e1.mp3"
+    },
+    {
+      "text": "ağrıkəsici",
+      "unit": "u22",
+      "url": "/audio/12b73e3dce2f36a0.mp3"
+    },
+    {
+      "text": "soyuqdəymə",
+      "unit": "u22",
+      "url": "/audio/e957de4a6e8d704c.mp3"
+    },
+    {
+      "text": "öskürək",
+      "unit": "u22",
+      "url": "/audio/3b6089fa7f9d6bc9.mp3"
+    },
+    {
+      "text": "yara",
+      "unit": "u22",
+      "url": "/audio/109cad49fc6d68f3.mp3"
+    },
+    {
+      "text": "qan",
+      "unit": "u22",
+      "url": "/audio/8d4b383c17a53184.mp3"
+    },
+    {
+      "text": "boğaz",
+      "unit": "u22",
+      "url": "/audio/91d2b38da753839f.mp3"
+    },
+    {
+      "text": "mədə",
+      "unit": "u22",
+      "url": "/audio/fd818d2a30f536a8.mp3"
+    },
+    {
+      "text": "təcili",
+      "unit": "u22",
+      "url": "/audio/8490b08e3401cb57.mp3"
+    },
+    {
+      "text": "çağırmaq",
+      "unit": "u22",
+      "url": "/audio/a25f223d4b5bbbd0.mp3"
+    },
+    {
+      "text": "sağalmaq",
+      "unit": "u22",
+      "url": "/audio/090dd61edc64003d.mp3"
+    },
+    {
+      "text": "istirahət",
+      "unit": "u22",
+      "url": "/audio/92bdc8515c7e5252.mp3"
+    },
+    {
+      "text": "Kömək edin!",
+      "unit": "u22",
+      "url": "/audio/ab999ef677a4aafa.mp3"
+    },
+    {
+      "text": "Həkim çağırın!",
+      "unit": "u22",
+      "url": "/audio/5986a9d752a35b09.mp3"
+    },
+    {
+      "text": "Təcili yardım lazımdır",
+      "unit": "u22",
+      "url": "/audio/3d2562f627388841.mp3"
+    },
+    {
+      "text": "Boğazım ağrıyır",
+      "unit": "u22",
+      "url": "/audio/69c308d1b95e6793.mp3"
+    },
+    {
+      "text": "Aptek haradadır?",
+      "unit": "u22",
+      "url": "/audio/2f70f9bee104a0ce.mp3"
+    },
+    {
+      "text": "Ağrıkəsici var?",
+      "unit": "u22",
+      "url": "/audio/5f4ea9704ba4ff04.mp3"
+    },
+    {
+      "text": "Mənim soyuqdəyməm var",
+      "unit": "u22",
+      "url": "/audio/fd88ffae966ea41c.mp3"
+    },
+    {
+      "text": "nəqliyyat",
+      "unit": "u23",
+      "url": "/audio/8986126b6750d664.mp3"
+    },
+    {
+      "text": "avtomobil",
+      "unit": "u23",
+      "url": "/audio/f442b95f9969d6c0.mp3"
+    },
+    {
+      "text": "qatar",
+      "unit": "u23",
+      "url": "/audio/247dedb2bcdbac29.mp3"
+    },
+    {
+      "text": "metro",
+      "unit": "u23",
+      "url": "/audio/20457d852edf30e3.mp3"
+    },
+    {
+      "text": "təyyarə",
+      "unit": "u23",
+      "url": "/audio/0d94446900c74e96.mp3"
+    },
+    {
+      "text": "gəmi",
+      "unit": "u23",
+      "url": "/audio/8185b3a1bfc04558.mp3"
+    },
+    {
+      "text": "velosiped",
+      "unit": "u23",
+      "url": "/audio/688b2055df4d5105.mp3"
+    },
+    {
+      "text": "dayanacaq",
+      "unit": "u23",
+      "url": "/audio/7fb1069010b34814.mp3"
+    },
+    {
+      "text": "sərnişin",
+      "unit": "u23",
+      "url": "/audio/e0bcb16149c946a9.mp3"
+    },
+    {
+      "text": "sürmək",
+      "unit": "u23",
+      "url": "/audio/6da1a934235dfbe3.mp3"
+    },
+    {
+      "text": "saxlamaq",
+      "unit": "u23",
+      "url": "/audio/fa82a6d4c2a8bfb6.mp3"
+    },
+    {
+      "text": "minmək",
+      "unit": "u23",
+      "url": "/audio/4a3615ae81b9f335.mp3"
+    },
+    {
+      "text": "düşmək",
+      "unit": "u23",
+      "url": "/audio/20f7460c0016703a.mp3"
+    },
+    {
+      "text": "gecikmək",
+      "unit": "u23",
+      "url": "/audio/19dada152b877145.mp3"
+    },
+    {
+      "text": "sürət",
+      "unit": "u23",
+      "url": "/audio/6b998032b10dc401.mp3"
+    },
+    {
+      "text": "xəritə",
+      "unit": "u23",
+      "url": "/audio/720080956e83e414.mp3"
+    },
+    {
+      "text": "Taksi çağırın, zəhmət olmasa",
+      "unit": "u23",
+      "url": "/audio/3e3bab83689e3975.mp3"
+    },
+    {
+      "text": "Burada saxlayın",
+      "unit": "u23",
+      "url": "/audio/6ca3f0fbea2da318.mp3"
+    },
+    {
+      "text": "Vağzala neçəyədir?",
+      "unit": "u23",
+      "url": "/audio/06ef411d12c038cc.mp3"
+    },
+    {
+      "text": "Qatar gecikir",
+      "unit": "u23",
+      "url": "/audio/807abd2efe6b9331.mp3"
+    },
+    {
+      "text": "Biz metroda gedirik",
+      "unit": "u23",
+      "url": "/audio/f50d7fe71101895d.mp3"
+    },
+    {
+      "text": "Növbəti dayanacaqda düşürəm",
+      "unit": "u23",
+      "url": "/audio/cb592cd7eade4ec9.mp3"
+    },
+    {
+      "text": "mənzil",
+      "unit": "u24",
+      "url": "/audio/8038f6e409c6f34b.mp3"
+    },
+    {
+      "text": "mətbəx",
+      "unit": "u24",
+      "url": "/audio/8af4091c6fdf6ae5.mp3"
+    },
+    {
+      "text": "hamam",
+      "unit": "u24",
+      "url": "/audio/944a71b433e0fe66.mp3"
+    },
+    {
+      "text": "həyət",
+      "unit": "u24",
+      "url": "/audio/417e1a65777a600f.mp3"
+    },
+    {
+      "text": "mərtəbə",
+      "unit": "u24",
+      "url": "/audio/d82fb012f495f336.mp3"
+    },
+    {
+      "text": "qonşu",
+      "unit": "u24",
+      "url": "/audio/9e372951afe190bd.mp3"
+    },
+    {
+      "text": "oyanmaq",
+      "unit": "u24",
+      "url": "/audio/212b42a922e9a0fa.mp3"
+    },
+    {
+      "text": "durmaq",
+      "unit": "u24",
+      "url": "/audio/80ea5a4d7b72cdd2.mp3"
+    },
+    {
+      "text": "yumaq",
+      "unit": "u24",
+      "url": "/audio/9c48090c434cb940.mp3"
+    },
+    {
+      "text": "bişirmək",
+      "unit": "u24",
+      "url": "/audio/3e77326a31f86431.mp3"
+    },
+    {
+      "text": "hazırlamaq",
+      "unit": "u24",
+      "url": "/audio/24ebf04d93721819.mp3"
+    },
+    {
+      "text": "təmizləmək",
+      "unit": "u24",
+      "url": "/audio/e1647561bcc3ce01.mp3"
+    },
+    {
+      "text": "süpürmək",
+      "unit": "u24",
+      "url": "/audio/25ab510d2a90fdd5.mp3"
+    },
+    {
+      "text": "dincəlmək",
+      "unit": "u24",
+      "url": "/audio/7b0685c48019cb2a.mp3"
+    },
+    {
+      "text": "gözləmək",
+      "unit": "u24",
+      "url": "/audio/e2ebe4ec8703e7af.mp3"
+    },
+    {
+      "text": "dayanmaq",
+      "unit": "u24",
+      "url": "/audio/9cf822778c882e0c.mp3"
+    },
+    {
+      "text": "Səhər tez oyandım",
+      "unit": "u24",
+      "url": "/audio/9b4b056097fccfba.mp3"
+    },
+    {
+      "text": "Hər gün mətbəxi təmizləyirəm",
+      "unit": "u24",
+      "url": "/audio/8cffb7ded7928795.mp3"
+    },
+    {
+      "text": "Bir dəqiqə gözləyin",
+      "unit": "u24",
+      "url": "/audio/bcde6bad1115c1c2.mp3"
+    },
+    {
+      "text": "Su verin, zəhmət olmasa",
+      "unit": "u24",
+      "url": "/audio/ab6a92fc8a12558d.mp3"
+    },
+    {
+      "text": "Bizim mənzil ikinci mərtəbədədir",
+      "unit": "u24",
+      "url": "/audio/8102276f779c1990.mp3"
+    },
+    {
+      "text": "Qonşum çox mehribandır",
+      "unit": "u24",
+      "url": "/audio/bc02c1c2ef6274e7.mp3"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+# Dilim — allow all crawlers. Swap the Sitemap host for the custom domain once it
+# is attached (see WF01 runbook); dilim.pages.dev is the default CF Pages origin.
+User-agent: *
+Allow: /
+
+Sitemap: https://dilim.pages.dev/sitemap.xml

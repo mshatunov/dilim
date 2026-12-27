@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+    <title>About Dilim — Dilim</title>
+    <meta name="description" content="Dilim is a free app for learning Azerbaijani at the A1 (beginner) level. It teaches the language the way you actually use it — greetings, numbers, family, food, getting around Baku, the pharmacy, the market — in short lessons you can do in five minutes."/>
+    <link rel="canonical" href="https://dilim.pages.dev/about/"/>
+    <link rel="alternate" hreflang="en" href="https://dilim.pages.dev/about/"/>
+    <link rel="alternate" hreflang="ru" href="https://dilim.pages.dev/ru/about/"/>
+    <link rel="alternate" hreflang="x-default" href="https://dilim.pages.dev/about/"/>
+    <link rel="icon" type="image/svg+xml" href="/icon.svg"/>
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png"/>
+    <meta name="theme-color" content="#C0143C" media="(prefers-color-scheme: light)"/>
+    <meta name="theme-color" content="#16171b" media="(prefers-color-scheme: dark)"/>
+    <meta property="og:type" content="website"/>
+    <meta property="og:site_name" content="Dilim"/>
+    <meta property="og:title" content="About Dilim — Dilim"/>
+    <meta property="og:description" content="Dilim is a free app for learning Azerbaijani at the A1 (beginner) level. It teaches the language the way you actually use it — greetings, numbers, family, food, getting around Baku, the pharmacy, the market — in short lessons you can do in five minutes."/>
+    <meta property="og:url" content="https://dilim.pages.dev/about/"/>
+    <meta property="og:image" content="https://dilim.pages.dev/og-cover.png"/>
+    <meta property="og:image:width" content="1200"/>
+    <meta property="og:image:height" content="630"/>
+    <meta name="twitter:card" content="summary_large_image"/>
+    <meta name="twitter:image" content="https://dilim.pages.dev/og-cover.png"/>
+    <link rel="stylesheet" href="/site.css"/>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Dilim","url":"https://dilim.pages.dev/start/","inLanguage":"en","description":"The free, offline language app for Azerbaijani. Bite-sized A1 lessons, real audio, no account. 5 minutes a day."}</script>
+    
+  </head>
+  <body>
+<header class="site-header"><div class="wrap">
+  <a class="brand" href="/start/"><svg class="nar" width="34" height="34" viewBox="0 0 100 100" role="img" aria-label="Nar the pomegranate">
+<path d="M50 6 C50 -2 64 -6 74 2 C68 16 58 22 50 20 Z" fill="#1AA34A"/>
+<circle cx="50" cy="56" r="40" fill="#C0143C"/>
+<circle cx="38" cy="50" r="6" fill="#fff"/><circle cx="62" cy="50" r="6" fill="#fff"/>
+<circle cx="39" cy="51" r="3" fill="#2b2030"/><circle cx="63" cy="51" r="3" fill="#2b2030"/>
+<path d="M41 64 q9 9 18 0" stroke="#7a1228" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span>Dilim</span></a>
+  <nav>
+    <a href="/phrases/">Phrasebook</a>
+    <a class="langswitch" href="/ru/" hreflang="ru">Рус</a>
+    <a class="btn btn-primary" href="/" style="min-height:40px;padding:8px 18px;font-size:0.95rem">Open the app</a>
+  </nav>
+</div></header>
+<main class="wrap">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="/start/">Home</a> › About</nav>
+  <h1>About Dilim</h1>
+  <p>Dilim is a free app for learning Azerbaijani at the A1 (beginner) level. It teaches the language the way you actually use it — greetings, numbers, family, food, getting around Baku, the pharmacy, the market — in short lessons you can do in five minutes.</p>
+  <p>It exists because there wasn’t a good, structured, free Azerbaijani course anywhere. Most big apps skip Azerbaijani entirely. Dilim fills that gap: a full A1 curriculum with native audio, spaced repetition, and streaks — the mechanics that make daily practice work — with no account and no cost.</p>
+  <p>Your progress stays on your device. There is no login, no personal data collection, and no ads. The app works offline once installed. We keep anonymous, cookieless counts of which lessons are used so we can improve them; nothing identifies you.</p>
+  <p>Dilim is made by a small independent team. Mascot: Nar, the pomegranate — Azerbaijan’s national fruit.</p>
+  <h2>Feedback</h2>
+  <p>Found a mistake in a translation, or want a topic added? Email <a href="mailto:hello.dilim@proton.me">hello.dilim@proton.me</a>.</p>
+  <section class="cta-card">
+    <h2>Start learning — free</h2>
+    <p>The free, offline language app for Azerbaijani. Bite-sized A1 lessons, real audio, no account. 5 minutes a day.</p>
+    <a class="btn btn-ghost" href="/">Open the app</a>
+  </section>
+</main>
+<footer class="site-footer"><div class="wrap">
+  <div>© Dilim · Learn Azerbaijani, free and offline.</div>
+  <nav>
+    <a href="/about/">About</a>
+    <a href="/phrases/">Phrasebook</a>
+    <a href="mailto:hello.dilim@proton.me">Feedback</a>
+    <a href="/">Open the app</a>
+    <a class="langswitch" href="/ru/" hreflang="ru">Рус</a>
+  </nav>
+</div></footer>
+<script>
+(function(){
+  // Play a phrase clip on click (data-audio holds the /audio/<hash>.mp3 url).
+  document.addEventListener('click',function(e){
+    var b=e.target.closest('[data-audio]'); if(!b) return;
+    try{ var a=new Audio(b.getAttribute('data-audio')); a.play(); }catch(_){}
+  });
+  // Install-CTA: if the browser fires beforeinstallprompt, reveal the button.
+  var dp=null, btn=document.getElementById('installBtn');
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); dp=e; if(btn) btn.hidden=false; });
+  if(btn) btn.addEventListener('click',function(){ if(dp){ dp.prompt(); dp=null; btn.hidden=true; } });
+})();
+</script>
+  </body>
+</html>
