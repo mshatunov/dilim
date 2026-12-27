@@ -178,7 +178,7 @@ export const UNITS: UnitDef[] = [
     ],
     phrases: [
       { az: "Bu mənim anamdır", en: "This is my mother", ru: "Это моя мама" },
-      { az: "Mənim bir bacım var", en: "I have one sister", ru: "У меня есть сестра" },
+      { az: "Mənim bir bacım var", en: "I have a sister", ru: "У меня есть сестра" },
       { az: "Onun iki qardaşı var", en: "He/She has two brothers", ru: "У него/неё два брата" },
       { az: "Bizim ailə böyükdür", en: "Our family is big", ru: "Наша семья большая" },
       { az: "Mənim pulum yoxdur", en: "I have no money", ru: "У меня нет денег" },
@@ -354,7 +354,7 @@ export const UNITS: UnitDef[] = [
       { az: "Səni sevirəm", en: "I love you", ru: "Я тебя люблю" },
       { az: "Bilmirəm", en: "I don't know", ru: "Я не знаю" },
       { az: "İngiliscə danışırsınız?", en: "Do you speak English? (formal)", ru: "Вы говорите по-английски? (вежл.)" },
-      { az: "O gəlmir", en: "He/She is not coming", ru: "Он/Она не идёт" },
+      { az: "O gəlmir", en: "He/She is not coming", ru: "Он/Она не приходит" },
     ],
   },
   {
@@ -444,7 +444,7 @@ export const UNITS: UnitDef[] = [
       { az: "qoyun", en: "sheep", ru: "овца", emoji: "🐑" },
       { az: "quzu", en: "lamb", ru: "ягнёнок", emoji: "🐏" },
       { az: "keçi", en: "goat", ru: "коза", emoji: "🐐" },
-      { az: "dovşan", en: "rabbit", ru: "кролик", emoji: "🐰" },
+      { az: "dovşan", en: "rabbit", ru: "кролик", emoji: "🐰", alt: ["заяц"] },
       { az: "siçan", en: "mouse", ru: "мышь", emoji: "🐭" },
       { az: "quş", en: "bird", ru: "птица", emoji: "🐦" },
       { az: "ördək", en: "duck", ru: "утка", emoji: "🦆" },
@@ -502,9 +502,9 @@ export const UNITS: UnitDef[] = [
     subtitleRu: "Куда идём (направление)",
     icon: "🧭",
     grammar:
-      "To say where you are going (motion-towards), add the dative ending to the destination: after a consonant -a/-ə (ev → evə = “to home”), after a vowel a buffer -y- comes first → -ya/-yə (Bakı → Bakıya = “to Baku”, mağaza → mağazaya). It harmonizes: back vowels take -a/-ya, front vowels -ə/-yə. This is the answer to hara? (“where to?”). It also introduces the 1st-plural verb ending -ik: gedirik = “we go”.",
+      "To say where you are going (motion-towards), add the dative ending to the destination: after a consonant -a/-ə (ev → evə = “to home”), after a vowel a buffer -y- comes first → -ya/-yə (Bakı → Bakıya = “to Baku”, mağaza → mağazaya). It harmonizes: back vowels take -a/-ya, front vowels -ə/-yə. This is the answer to hara? (“where to?”). It also introduces the 1st-plural verb ending -ıq/-ik/-uq/-ük (vowel harmony): gedirik = “we go”.",
     grammarRu:
-      "Чтобы сказать, КУДА идёте (направление), к месту назначения добавляется дательный падеж: после согласной -a/-ə (ev → evə = «домой»), после гласной сначала вставляется буфер -y- → -ya/-yə (Bakı → Bakıya = «в Баку», mağaza → mağazaya). Гармония: задние гласные берут -a/-ya, передние -ə/-yə. Это ответ на hara? («куда?»). Здесь же вводится окончание 1-го лица мн. ч. -ik: gedirik = «мы идём».",
+      "Чтобы сказать, КУДА идёте (направление), к месту назначения добавляется дательный падеж: после согласной -a/-ə (ev → evə = «домой»), после гласной сначала вставляется буфер -y- → -ya/-yə (Bakı → Bakıya = «в Баку», mağaza → mağazaya). Гармония: задние гласные берут -a/-ya, передние -ə/-yə. Это ответ на hara? («куда?»). Здесь же вводится окончание 1-го лица мн. ч. -ıq/-ik/-uq/-ük (гармония гласных): gedirik = «мы идём».",
     vocab: [
       { az: "Bakı", en: "Baku", ru: "Баку", emoji: "🏙️" },
       { az: "kənd", en: "village", ru: "деревня", emoji: "🏡" },
@@ -535,9 +535,9 @@ export const UNITS: UnitDef[] = [
     subtitleRu: "Месяцы и времена года",
     icon: "🗓️",
     grammar:
-      "The 12 months are Latin-script borrowings, easy to recognise: yanvar, fevral, mart, aprel, may, iyun, iyul, avqust, sentyabr, oktyabr, noyabr, dekabr. False-friend warning: AZ yaz = SPRING (not summer!) — the opposite of Turkish. Summer is yay. To say “in winter / in summer” use the locative -da/-də: qışda, yayda.",
+      "The names of the 12 months are borrowings of Latin origin, easy to recognise: yanvar, fevral, mart, aprel, may, iyun, iyul, avqust, sentyabr, oktyabr, noyabr, dekabr. False-friend warning: AZ yaz = SPRING (not summer!) — the opposite of Turkish. Summer is yay. To say “in winter / in summer” use the locative -da/-də: qışda, yayda.",
     grammarRu:
-      "12 месяцев — это латинские заимствования, легко узнаются: yanvar, fevral, mart, aprel, may, iyun, iyul, avqust, sentyabr, oktyabr, noyabr, dekabr. Ложный друг: AZ yaz = ВЕСНА (не лето!) — наоборот по сравнению с турецким. Лето — yay. Чтобы сказать «зимой / летом», используйте местный падеж -da/-də: qışda, yayda.",
+      "Названия 12 месяцев пришли из латыни, легко узнаются: yanvar, fevral, mart, aprel, may, iyun, iyul, avqust, sentyabr, oktyabr, noyabr, dekabr. Ложный друг: AZ yaz = ВЕСНА (не лето!) — наоборот по сравнению с турецким. Лето — yay. Чтобы сказать «зимой / летом», используйте местный падеж -da/-də: qışda, yayda.",
     vocab: [
       { az: "yanvar", en: "January", ru: "январь", emoji: "❄️" },
       { az: "fevral", en: "February", ru: "февраль", emoji: "🌨️" },
@@ -635,9 +635,9 @@ export const UNITS: UnitDef[] = [
     subtitleRu: "На базаре (покупки)",
     icon: "🛒",
     grammar:
-      "Putting it together: var? asks “is there / do you have?” (Çay var? = “Do you have tea?”). The currency is manat (1 manat = 100 qəpik). Prices use the copula -dır: Bu beş manatdır = “This is five manat”. To say “I’ll take this” use almaq + the accusative -nı (u10): Bunu alıram. Note: bazar here means MARKET — the same word also means “Sunday” (u7), so context decides.",
+      "Putting it together: var? asks “is there / do you have?” (Çay var? = “Do you have tea?”). The currency is manat (1 manat = 100 qəpik). Prices use the copula -dır: Bu beş manatdır = “This is five manat”. To say “I’ll take this” use almaq + the accusative (u10; here -nu, by vowel harmony): Bunu alıram. Note: bazar here means MARKET — the same word also means “Sunday” (u7), so context decides.",
     grammarRu:
-      "Собираем всё вместе: var? спрашивает «есть ли / у вас есть?» (Çay var? = «Чай есть?»). Валюта — manat (1 манат = 100 qəpik). Цены берут связку -dır: Bu beş manatdır = «Это пять манат». Чтобы сказать «я возьму это», используйте almaq + винительный -nı (u10): Bunu alıram. Внимание: bazar здесь значит БАЗАР / РЫНОК — то же слово значит и «воскресенье» (u7), различает контекст.",
+      "Собираем всё вместе: var? спрашивает «есть ли / у вас есть?» (Çay var? = «Чай есть?»). Валюта — manat (1 манат = 100 qəpik). Цены берут связку -dır: Bu beş manatdır = «Это пять манатов». Чтобы сказать «я возьму это», используйте almaq + винительный (u10; здесь -nu, по гармонии гласных): Bunu alıram. Внимание: bazar здесь значит БАЗАР / РЫНОК — то же слово значит и «воскресенье» (u7), различает контекст.",
     vocab: [
       { az: "bazar", en: "market", ru: "базар / рынок", emoji: "🛒", lex: "bazar#market" },
       { az: "manat", en: "manat (currency)", ru: "манат (валюта)", emoji: "💵" },
@@ -656,7 +656,7 @@ export const UNITS: UnitDef[] = [
       { az: "Çay var?", en: "Do you have tea?", ru: "Чай есть?" },
       { az: "Bir çay, zəhmət olmasa", en: "One tea, please", ru: "Один чай, пожалуйста" },
       { az: "Bu neçəyədir?", en: "How much is this?", ru: "Сколько это стоит?" },
-      { az: "Bu beş manatdır", en: "This is five manat", ru: "Это пять манат" },
+      { az: "Bu beş manatdır", en: "This is five manat", ru: "Это пять манатов" },
       { az: "Bunu alıram", en: "I'll take this", ru: "Я беру это" },
       { az: "Çox bahadır", en: "It is very expensive", ru: "Очень дорого" },
     ],
@@ -668,9 +668,9 @@ export const UNITS: UnitDef[] = [
     subtitleRu: "Прошлое (вчера)",
     icon: "⏪",
     grammar:
-      "The simple past: stem + -dı/-di/-du/-dü (vowel harmony) + person ending -m/-n/none/-q or -k/-nız/-lar (the last two harmonize too). From getmək (to go): getdim (I went), getdin (you went), getdi (he/she went), getdik (we went), getdiniz (you-pl went), getdilər (they went). For “we”, use -q after a/ı/o/u (aldıq = we took) and -k after e/ə/i/ö/ü (getdik). Rounded stems round the marker too: görmək → gördüm (I saw), olmaq → oldu (it happened). Ask about the past by intonation: Dünən nə etdin? = “What did you do yesterday?”. (Receptive only, don't drill yet: the future is -acaq/-əcək — gedəcəyəm = “I will go”; you'll just meet it in reading.)",
+      "The simple past: stem + -dı/-di/-du/-dü (vowel harmony) + person ending -m/-n/none/-q or -k/-nız/-lar (the last two harmonize too). From getmək (to go): getdim (I went), getdin (you went), getdi (he/she went), getdik (we went), getdiniz (you-pl went), getdilər (they went). For “we”, use -q after a/ı/o/u (aldıq = we took) and -k after e/ə/i/ö/ü (getdik). Rounded stems round the marker too: görmək → gördüm (I saw), olmaq → oldu (it happened). Ask with a question word (Dünən nə etdin? = “What did you do yesterday?”) or, for yes/no, by intonation: Evə getdin? = “Did you go home?”. (Receptive only, don't drill yet: the future is -acaq/-əcək — gedəcəyəm = “I will go”; you'll just meet it in reading.)",
     grammarRu:
-      "Простое прошедшее: основа + -dı/-di/-du/-dü (гармония гласных) + личное окончание -m/-n/нет/-q или -k/-nız/-lar (последние два тоже меняют гласную). От getmək (идти): getdim (я пошёл), getdin (ты пошёл), getdi (он/она пошёл), getdik (мы пошли), getdiniz (вы пошли), getdilər (они пошли). Для «мы»: -q после a/ı/o/u (aldıq = мы взяли) и -k после e/ə/i/ö/ü (getdik). После огублённых основ огубляется и показатель: görmək → gördüm (я увидел), olmaq → oldu (случилось). Вопрос о прошлом — интонацией: Dünən nə etdin? = «Что ты вчера делал?». (Только для узнавания, пока не заучивайте: будущее — -acaq/-əcək — gedəcəyəm = «я пойду»; просто встретите это при чтении.)",
+      "Простое прошедшее: основа + -dı/-di/-du/-dü (гармония гласных) + личное окончание -m/-n/нет/-q или -k/-nız/-lar (последние два тоже меняют гласную). От getmək (идти): getdim (я пошёл), getdin (ты пошёл), getdi (он/она пошёл), getdik (мы пошли), getdiniz (вы пошли), getdilər (они пошли). Для «мы»: -q после a/ı/o/u (aldıq = мы взяли) и -k после e/ə/i/ö/ü (getdik). После огублённых основ огубляется и показатель: görmək → gördüm (я увидел), olmaq → oldu (случилось). Спрашивайте вопросительным словом (Dünən nə etdin? = «Что ты вчера делал?») или, если ответ да/нет, интонацией: Evə getdin? = «Ты пошёл домой?». (Только для узнавания, пока не заучивайте: будущее — -acaq/-əcək — gedəcəyəm = «я пойду»; просто встретите это при чтении.)",
     vocab: [
       { az: "etmək", en: "to do", ru: "делать", emoji: "🛠️" },
       { az: "olmaq", en: "to be / to happen", ru: "быть / случаться", emoji: "🔵" },
@@ -707,9 +707,9 @@ export const UNITS: UnitDef[] = [
     subtitleRu: "Профессии и работа",
     icon: "💼",
     grammar:
-      "To say your job, put the profession before işləyirəm (“I work”): Mən müəllim işləyirəm = “I work as a teacher”. Or use the copula (u3): Mən mühəndisəm = “I am an engineer”. Many jobs come in a male/female pair with -ə: müəllim / müəllimə. Ask with kim (u3): Sən kim işləyirsən? = “What do you do?”.",
+      "To say your job, put the profession before işləyirəm (“I work”): Mən müəllim işləyirəm = “I work as a teacher”. Or use the copula (u3): Mən mühəndisəm = “I am an engineer”. There is no grammatical gender; only a few words of Arabic origin have a female form in -ə: müəllim / müəllimə. Ask with kim (u3): Sən kim işləyirsən? = “What do you do?”.",
     grammarRu:
-      "Чтобы назвать профессию, поставьте её перед işləyirəm («я работаю»): Mən müəllim işləyirəm = «я работаю учителем». Или используйте связку (u3): Mən mühəndisəm = «я инженер». Многие профессии образуют пару муж./жен. на -ə: müəllim / müəllimə. Спрашивайте через kim (u3): Sən kim işləyirsən? = «Кем ты работаешь?».",
+      "Чтобы назвать профессию, поставьте её перед işləyirəm («я работаю»): Mən müəllim işləyirəm = «я работаю учителем». Или используйте связку (u3): Mən mühəndisəm = «я инженер». Грамматического рода нет; женская форма на -ə есть только у некоторых слов арабского происхождения: müəllim / müəllimə. Спрашивайте через kim (u3): Sən kim işləyirsən? = «Кем ты работаешь?».",
     vocab: [
       { az: "peşə", en: "profession", ru: "профессия", emoji: "🪪" },
       { az: "işçi", en: "worker / employee", ru: "работник / сотрудник", emoji: "🧑‍🏭" },
@@ -761,7 +761,7 @@ export const UNITS: UnitDef[] = [
       { az: "yara", en: "wound", ru: "рана", emoji: "🩹" },
       { az: "qan", en: "blood", ru: "кровь", emoji: "🩸" },
       { az: "boğaz", en: "throat", ru: "горло", emoji: "👄" },
-      { az: "mədə", en: "stomach", ru: "живот / желудок", emoji: "🫃" },
+      { az: "mədə", en: "stomach", ru: "желудок", emoji: "🫃" },
       { az: "təcili", en: "urgent", ru: "срочный", emoji: "🚨" },
       { az: "çağırmaq", en: "to call (summon)", ru: "вызывать", emoji: "📣" },
       { az: "sağalmaq", en: "to recover", ru: "выздоравливать", emoji: "🌈" },
@@ -860,7 +860,7 @@ export const UNITS: UnitDef[] = [
     grammar:
       "“Let's” is the verb stem + -aq/-ək, with a -y- after a vowel: oynamaq → oynayaq (let's play), getmək → gedək (let's go). “Won't” is the stem + -ma/-mə + -yacaq/-yəcək + the person ending: gəlməyəcəyik (we won't come; -k softens to -y- before the ending).",
     grammarRu:
-      "«Давай(те)» — это основа глагола + -aq/-ək, после гласной вставляется -y-: oynamaq → oynayaq (давай поиграем), getmək → gedək (пойдем). «Не будем» — это основа + -ma/-mə + -yacaq/-yəcək + личное окончание: gəlməyəcəyik (мы не придем; -k перед окончанием переходит в -y-).",
+      "«Давай(те)» — это основа глагола + -aq/-ək, после гласной вставляется -y-: oynamaq → oynayaq (давай поиграем), getmək → gedək (пойдем). «Не будем» — это основа + -ma/-mə + -yacaq/-yəcək + личное окончание: gəlməyəcəyik (мы не придём; -k перед окончанием переходит в -y-).",
     vocab: [
       { az: "bağça", en: "daycare", ru: "детский сад", emoji: "🏫" },
       { az: "tərbiyəçi", en: "daycare teacher", ru: "воспитатель", emoji: "👩‍🏫" },
@@ -876,10 +876,10 @@ export const UNITS: UnitDef[] = [
     ],
     phrases: [
       { az: "Gəl, birlikdə oynayaq", en: "Come, let's play together", ru: "Давай поиграем вместе" },
-      { az: "Uşağımı götürməyə gəlmişəm", en: "I've come to pick up my child", ru: "Я пришел(ла) забрать ребенка" },
-      { az: "Günü necə keçdi?", en: "How was his/her day?", ru: "Как прошел его/ее день?" },
+      { az: "Uşağımı götürməyə gəlmişəm", en: "I've come to pick up my child", ru: "Я пришёл / пришла забрать ребёнка" },
+      { az: "Günü necə keçdi?", en: "How was his/her day?", ru: "Как прошёл его/её день?" },
       { az: "Bu gün yaxşı yeyib?", en: "Did he/she eat well today?", ru: "Сегодня он(а) хорошо поел(а)?" },
-      { az: "Sabah gəlməyəcəyik", en: "We won't come tomorrow", ru: "Завтра мы не придем" },
+      { az: "Sabah gəlməyəcəyik", en: "We won't come tomorrow", ru: "Завтра мы не придём" },
       { az: "Ehtiyatlı ol!", en: "Be careful!", ru: "Осторожно!" },
     ],
   },
