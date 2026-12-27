@@ -203,7 +203,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
         </button>
       )}
       {CLOUD && cloud?.signedIn && (
-        <p role="status" className="px-3 text-sm font-extrabold break-all" style={{ color: "var(--green-text)" }}>
+        <p role="status" className="px-3 text-sm font-extrabold [overflow-wrap:anywhere]" style={{ color: "var(--green-text)" }}>
           {cloud.email ? tf("ob_signedIn", { email: cloud.email }) : t(`acct_status_${cloud.status}`)}
         </p>
       )}
