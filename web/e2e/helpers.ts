@@ -149,8 +149,8 @@ export function withCompletedLesson(
   });
 }
 
-// Picking an option submits it, so these types have no Check button.
-const CHOICE = new Set(["select_image", "multiple_choice", "listen_choose"]);
+// The last tap submits these, so there is no Check to press.
+const ONE_TAP = new Set(["select_image", "multiple_choice", "listen_choose", "match_pairs", "speak"]);
 
 // ---- The answering engine ---------------------------------------------------
 
@@ -252,9 +252,8 @@ export async function answerChoiceWrong(page: Page, ex: Exercise): Promise<strin
   return wrong;
 }
 
-// The lesson progressbar announces "Question A of B" via aria-valuetext. B is the
-// live queue length — it GROWS by one when a missed item is re-queued. Reading it
-// is a robust, id-free proxy for "the clone was inserted".
+// The lesson progressbar announces "Question A of B" via aria-valuetext. B counts
+// the lesson's own questions: a repeat of a missed one does not change it.
 export async function questionTotal(page: Page): Promise<number> {
   const vt = await page.getByRole("progressbar").getAttribute("aria-valuetext");
   const m = vt?.match(/(\d+)\D+(\d+)/); // "Question A of B" / "Вопрос A из B"
@@ -268,7 +267,7 @@ export async function playLessonCorrectly(page: Page, lesson: Lesson): Promise<v
   await passTeachStep(page);
   for (const ex of lesson.exercises) {
     await answerCorrectly(page, ex);
-    if (!CHOICE.has(ex.type)) await clickCheck(page);
+    if (!ONE_TAP.has(ex.type)) await clickCheck(page);
     await clickContinue(page);
   }
   // A clean run may still surface the mistakes-review only if there were misses;

@@ -40,14 +40,14 @@ describe("ExerciseView", () => {
     const onChange = vi.fn();
     render(<ExerciseView ex={mc} phase="input" onChange={onChange} />);
     fireEvent.click(screen.getByText("Hello"));
-    expect(onChange).toHaveBeenCalledWith("Hello", true);
+    expect(onChange).toHaveBeenCalledWith("Hello", true, true);
   });
 
   it("select-image reports the chosen choice id", () => {
     const onChange = vi.fn();
     render(<ExerciseView ex={si} phase="input" onChange={onChange} />);
     fireEvent.click(screen.getByText("alma"));
-    expect(onChange).toHaveBeenCalledWith("alma", true);
+    expect(onChange).toHaveBeenCalledWith("alma", true, true);
   });
 
   it("match-pairs becomes ready only when every pair is matched", () => {
@@ -66,10 +66,10 @@ describe("ExerciseView", () => {
     fireEvent.click(screen.getByText("Salam"));
     fireEvent.click(screen.getByText("Hello"));
     // one pair done -> not ready yet
-    expect(onChange).toHaveBeenLastCalledWith(["p0"], false);
+    expect(onChange).toHaveBeenLastCalledWith(["p0"], false, false);
     fireEvent.click(screen.getByText("Sağ ol"));
     fireEvent.click(screen.getByText("Thank you"));
-    expect(onChange).toHaveBeenLastCalledWith(expect.arrayContaining(["p0", "p1"]), true);
+    expect(onChange).toHaveBeenLastCalledWith(expect.arrayContaining(["p0", "p1"]), true, true);
   });
 });
 
@@ -176,12 +176,12 @@ describe("LessonPlayer a11y & safety", () => {
     exercises: [{ ...mc, id: "q1" }],
   };
 
-  it("confirms before quitting; cancel does not exit", () => {
+  it("practice confirms before quitting; cancel does not exit", () => {
     const onExit = vi.fn();
     const c = vi.spyOn(window, "confirm").mockReturnValue(false);
     render(
       <AppProvider>
-        <LessonPlayer lesson={oneExLesson} onExit={onExit} onComplete={vi.fn()} />
+        <LessonPlayer lesson={oneExLesson} isReview onExit={onExit} onComplete={vi.fn()} />
       </AppProvider>,
     );
     fireEvent.click(screen.getByLabelText("Quit lesson"));
@@ -190,12 +190,26 @@ describe("LessonPlayer a11y & safety", () => {
     c.mockRestore();
   });
 
-  it("quits when confirmed", () => {
+  it("a lesson is saved, so it closes without a question", () => {
+    const onExit = vi.fn();
+    const c = vi.spyOn(window, "confirm");
+    render(
+      <AppProvider>
+        <LessonPlayer lesson={oneExLesson} onExit={onExit} onComplete={vi.fn()} />
+      </AppProvider>,
+    );
+    fireEvent.click(screen.getByLabelText("Quit lesson"));
+    expect(c).not.toHaveBeenCalled();
+    expect(onExit).toHaveBeenCalledTimes(1);
+    c.mockRestore();
+  });
+
+  it("quits practice when confirmed", () => {
     const onExit = vi.fn();
     const c = vi.spyOn(window, "confirm").mockReturnValue(true);
     render(
       <AppProvider>
-        <LessonPlayer lesson={oneExLesson} onExit={onExit} onComplete={vi.fn()} />
+        <LessonPlayer lesson={oneExLesson} isReview onExit={onExit} onComplete={vi.fn()} />
       </AppProvider>,
     );
     fireEvent.click(screen.getByLabelText("Quit lesson"));

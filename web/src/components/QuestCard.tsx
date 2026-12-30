@@ -49,7 +49,7 @@ function QuestRow({
         ) : claimable ? (
           <button
             onClick={() => onClaim(quest.id)}
-            className="shrink-0 rounded-full px-3 py-1 text-[12px] font-extrabold anim-bob"
+            className="shrink-0 min-h-[44px] rounded-full px-3 py-1 text-[12px] font-extrabold anim-bob"
             style={{ background: "var(--gold-soft)", color: "var(--gold-text)", border: "2px solid var(--gold)" }}
             aria-label={`${t("quests_claim")} ${t(`quest_${quest.id}_title`)} · ${tf("quests_reward", { n: quest.reward })}`}
           >

@@ -44,8 +44,7 @@ test("keyboard-only: 1-4 selects, Enter checks + continues through choice exerci
     await pressInLesson(page, "Enter"); // continue
   }
 
-  // Bail out of the lesson (Escape -> confirm) — we've proven keyboard play.
-  page.once("dialog", (d) => d.accept()); // accept the quit confirm()
+  // Leave the lesson: it is saved, so there is no confirm.
   await pressInLesson(page, "Escape");
 
   // Back on Home, focus is restored to the (sr-only, tabIndex=-1) h1 — a11y

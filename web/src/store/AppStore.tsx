@@ -12,6 +12,7 @@ import { i18n, t } from "../domain/i18n";
 import { loadProgress, saveProgress, clearProgress, resetState } from "./storage";
 import { useCloudSync, useNoCloud, type CloudSync } from "./useCloudSync";
 import { CLOUD } from "../lib/config";
+import { clearLesson } from "../lib/lessonSave";
 import { syncNativeReminder } from "../lib/native";
 import { initAnalytics, track, cohortDay } from "../lib/analytics";
 
@@ -134,6 +135,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
 
   const resetAll = useCallback(() => {
     clearProgress();
+    clearLesson();
     setState(resetState);
   }, []);
 

@@ -159,7 +159,7 @@ export function BottomNav({ active, onNav }: { active: Tab; onNav: (t: Tab) => v
           aria-selected={active === tab.id}
           tabIndex={active === tab.id ? 0 : -1}
           onClick={() => onNav(tab.id)}
-          className="relative grid place-items-center gap-0.5 px-3 py-1 rounded-xl font-extrabold uppercase text-[11px] min-w-0"
+          className="relative grid place-items-center gap-0.5 px-3 max-[374px]:px-1 py-1 rounded-xl font-extrabold uppercase text-[11px] max-[374px]:text-[10px] min-w-0"
           style={{ color: active === tab.id ? "var(--sky-text)" : "var(--muted)", background: active === tab.id ? "var(--sky-soft)" : "transparent" }}
         >
           <span className="text-2xl" aria-hidden>{tab.icon}</span>

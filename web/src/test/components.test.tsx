@@ -83,7 +83,7 @@ describe("ExerciseView — keyboard forced selection", () => {
     expect(onChange).not.toHaveBeenCalled();
     // A genuinely NEW nonce on the still-mounted component DOES select choice 0.
     rerender(<ExerciseView ex={ex} phase="input" onChange={onChange} forced={{ i: 0, nonce: 2 }} />);
-    expect(onChange).toHaveBeenLastCalledWith("Hello", true);
+    expect(onChange).toHaveBeenLastCalledWith("Hello", true, true);
     onChange.mockClear();
     // disabled phase ignores forced
     rerender(<ExerciseView ex={ex} phase="correct" onChange={onChange} forced={{ i: 1, nonce: 3 }} />);

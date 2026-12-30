@@ -60,7 +60,8 @@ function SlowReplay({ text, big = false }: { text: string; big?: boolean }) {
 interface Props {
   ex: Exercise;
   phase: Phase;
-  onChange: (answer: Answer, ready: boolean) => void;
+  // submit: the tap itself is the answer, grade it without a Check button.
+  onChange: (answer: Answer, ready: boolean, submit?: boolean) => void;
   forced?: { i: number; nonce: number }; // keyboard 1-4 selection signal
 }
 
@@ -154,16 +155,17 @@ function gradedTileState(phase: Phase, selected: boolean, isCorrectTile: boolean
 function SelectImage({ ex, disabled, phase, onChange, forced }: { ex: Extract<Exercise, { type: "select_image" }>; disabled: boolean; phase: Phase; onChange: Props["onChange"]; forced?: { i: number; nonce: number } }) {
   const choose = (c: { id: string; label: string }) => {
     setSel(c.id);
+    onChange(c.id, true, true); // before the sound: a stuck voice must not hold the answer
     speak(c.label);
-    onChange(c.id, true);
   };
   const { sel, setSel } = useSingleChoice(ex.id, disabled, forced, ex.choices, choose);
   return (
     <div>
       <Instruction>{ex.instruction}</Instruction>
-      <div className="flex items-center gap-3 mb-5">
-        <Speaker text={ex.audio} />
+      <div className="flex items-center gap-3 mb-5 min-h-[52px]">
         <div className="text-xl font-extrabold">{ex.prompt}</div>
+        {/* The sound names the right tile, so while labels are printed it waits for the answer. */}
+        {(phase !== "input" || ex.choices.every((c) => !c.label)) && <Speaker text={ex.audio} />}
       </div>
       <div className="grid grid-cols-2 gap-3">
         {ex.choices.map((c) => {
@@ -175,14 +177,14 @@ function SelectImage({ ex, disabled, phase, onChange, forced }: { ex: Extract<Ex
               disabled={disabled}
               aria-pressed={active}
               onClick={() => choose(c)}
-              className={`rounded-2xl border-2 p-4 flex flex-col items-center gap-2 transition anim-pop ${ts.shake ? "anim-shake" : ""}`}
+              className={`rounded-2xl border-2 p-4 [@media(max-height:620px)]:p-2 flex flex-col items-center gap-2 [@media(max-height:620px)]:gap-1 transition anim-pop ${ts.shake ? "anim-shake" : ""}`}
               style={{
                 borderColor: ts.border,
                 borderBottomWidth: 4,
                 background: ts.bg,
               }}
             >
-              <span className="text-5xl leading-none" aria-hidden>{c.emoji}</span>
+              <span className="text-5xl [@media(max-height:620px)]:text-4xl leading-none" aria-hidden>{c.emoji}</span>
               {/* Later units blank the AZ label (emoji+audio only) — render nothing
                   rather than an empty box so the tile collapses cleanly. */}
               {c.label && <span className="font-extrabold" style={{ color: ts.color }}>{c.label}</span>}
@@ -201,8 +203,8 @@ function Choices({ ex, disabled, phase, onChange, kind, forced }: { ex: Extract<
   const prompt = ex.type === "multiple_choice" ? ex.prompt : "";
   const choose = (c: string) => {
     setSel(c);
+    onChange(c, true, true);
     if (kind === "listen" && !readInstead) speak(c);
-    onChange(c, true);
   };
   const { sel, setSel } = useSingleChoice(ex.id, disabled, forced, ex.choices, choose);
   // Without sound a listening task is a guess that costs a heart: ask for the meaning instead.
@@ -505,7 +507,7 @@ function SpeakExercise({ ex, disabled, onChange }: { ex: Extract<Exercise, { typ
     } catch {
       /* ignore */
     }
-    onChange(ex.accepted[0] ?? ex.prompt, true);
+    onChange(ex.accepted[0] ?? ex.prompt, true, true);
   };
 
   const startListening = () => {
@@ -584,7 +586,7 @@ function SpeakExercise({ ex, disabled, onChange }: { ex: Extract<Exercise, { typ
     // 1-2 emits a non-matching marker → graded a miss (normal heart/re-queue
     // flow). A future F8 graded-quality hook could consume the raw 1-5 instead.
     const accepted = n >= 3 ? (ex.accepted[0] ?? ex.prompt) : `selfrate:${n}`;
-    onChange(accepted, true);
+    onChange(accepted, true, true);
   };
 
   // Playback of the learner's OWN recording is gated on the global sound pref
@@ -721,6 +723,7 @@ function MatchPairs({ ex, disabled, onChange }: { ex: Extract<Exercise, { type: 
     }
     onChangeRef.current(
       [...done],
+      done.size === ex.pairs.length,
       done.size === ex.pairs.length,
     );
   }, [done, ex.pairs.length]);

@@ -7,6 +7,7 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 import { applyTheme } from "./lib/theme";
 import { withTransition } from "./lib/transitions";
 import { track } from "./lib/analytics";
+import { pendingLesson } from "./lib/lessonSave";
 import { Onboarding } from "./screens/Onboarding";
 import { Complete } from "./screens/Complete";
 
@@ -75,10 +76,13 @@ function focusHeadingWhenReady() {
 }
 
 function Shell() {
-  const { state } = useApp();
-  const [route, setRoute] = useState<Route>(() =>
-    state.onboarded ? { name: "tab", tab: "home" } : { name: "onboarding" },
-  );
+  const { state, course } = useApp();
+  const [route, setRoute] = useState<Route>(() => {
+    if (!state.onboarded) return { name: "onboarding" };
+    // iOS drops a backgrounded app, and an update reloads it: go back into the lesson.
+    const pending = pendingLesson(course, state.fromLang);
+    return pending?.auto ? { name: "lesson", lesson: pending.lesson, isReview: false } : { name: "tab", tab: "home" };
+  });
   const returningFromLesson = useRef(false);
 
   useLayoutEffect(() => {

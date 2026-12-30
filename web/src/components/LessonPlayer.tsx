@@ -14,8 +14,8 @@ import { Button } from "./ui";
 import { confetti, tone, haptic } from "./effects";
 import { nextCombo, comboVisible } from "../lib/combo";
 import { track } from "../lib/analytics";
-import { clearLesson, loadLesson, saveLesson } from "../lib/lessonSave";
-import { CHOICE_TYPES, useAutoAdvance } from "../lib/choice";
+import { clearLesson, exerciseIds, isRepeat, loadLesson, markLessonLeft, questionNo, saveLesson } from "../lib/lessonSave";
+import { CHOICE_TYPES, ONE_TAP_TYPES, useAutoAdvance } from "../lib/choice";
 
 interface Props {
   lesson: Lesson;
@@ -35,7 +35,7 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
   const unit = useMemo(() => course.units.find((u) => u.id === lesson.unitId), [course, lesson.unitId]);
   // The unit rule explains phrases; next to a single mistyped word it is only noise.
   const grammarSnippet = unit && lesson.kind === "phrases" ? pick(unit.grammar, unit.grammarRu) : undefined;
-  const baseIds = useMemo(() => baseItems.map((e) => e.id).join(), [baseItems]);
+  const baseIds = useMemo(() => exerciseIds(baseItems), [baseItems]);
   const [saved] = useState(() => (isReview ? null : loadLesson<Mistake>(lesson.id, state.fromLang, baseIds)));
 
   // Teach phase: meet the new words BEFORE the first graded exercise. Gated to a
@@ -79,7 +79,8 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
   const [mistakeCount, setMistakeCount] = useState(saved?.mistakeCount ?? 0);
   // In-lesson correct-STREAK combo: consecutive corrects, reset on any miss.
   // Surfaced as a "🔥 ×N" badge from 2-in-a-row (combo.ts owns the pure logic).
-  const [combo, setCombo] = useState(0);
+  const [combo, setCombo] = useState(saved?.combo ?? 0);
+  const [autoNext, setAutoNext] = useState(false); // answered by one tap: a right answer moves on by itself
   const [hearts, setHearts] = useState(state.hearts.current);
   const [showReview, setShowReview] = useState(false);
   const [showTips, setShowTips] = useState(false);
@@ -94,23 +95,24 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
   const finished = useRef(false);
   const lessonRef = useRef<HTMLDivElement>(null);
 
-  // Save at each step forward, so closing the app mid-lesson loses one question at most.
+  // Save on every answer: an answered question is behind the learner even if the app
+  // closes before the next one opens.
   useEffect(() => {
-    if (isReview || idx === 0 || finished.current) return;
+    const at = phase === "input" ? idx : idx + 1;
+    if (isReview || teaching || finished.current || at >= items.length) return;
     saveLesson<Mistake>({
-      lessonId: lesson.id, lang: state.fromLang, baseIds, items, idx, mistakeCount, heartSafe,
+      lessonId: lesson.id, lang: state.fromLang, baseIds, items, idx: at, mistakeCount, heartSafe, combo,
       mistakes: mistakeList.current, tally: [...tally.current], requeued: [...requeued.current], at: Date.now(),
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [idx]);
+  }, [idx, phase, teaching, items]);
 
   if (baseItems.length === 0) throw new Error("LessonPlayer: no exercises available");
 
   const ex = items[idx];
   const total = items.length;
-  const pct = (idx / total) * 100;
-  // A re-queued clone carries a "#rq" id suffix; it must not re-penalize accuracy.
-  const isRequeuedItem = (e: Exercise) => e.id.includes("#rq");
+  const pct = ((phase === "input" ? idx : idx + 1) / total) * 100;
+  const questionLabel = isRepeat(ex) ? t("lp_repeat") : tf("lp_question", questionNo(items, idx));
 
   // Split the verdict copy ("✅ Correct!" / "❌ Answer:") into its leading glyph and
   // the spoken words, so the glyph can be aria-hidden while the words are announced.
@@ -122,7 +124,10 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
   const showGrammarHint = phase === "wrong" && GRAMMAR_TYPES.has(ex.type) && !!grammarSnippet;
 
   const quit = () => {
-    if (confirm(t(!isReview && idx > 0 ? "lp_quitSaved" : "lp_quitConfirm"))) onExit();
+    // A lesson is saved, so leaving costs nothing and needs no question. Practice is not.
+    if (isReview && !confirm(t("lp_quitConfirm"))) return;
+    if (!isReview) markLessonLeft();
+    onExit();
   };
 
   const recordQuality = (lexemes: string[], ok: boolean) => {
@@ -148,7 +153,8 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
       setPhase("correct");
     } else {
       // First-try misses (not re-queued clones) drive the mistakes recap + score.
-      if (!isRequeuedItem(ex)) {
+      // A re-queued copy must not re-penalize accuracy.
+      if (!isRepeat(ex)) {
         mistakeList.current.push({ ex, userAnswer: curAnswer, correct: correctText(ex), grammar: grammarSnippet });
         setMistakeCount((m) => m + 1);
         // Re-queue this item once: a fresh-id clone ~3 positions ahead so the
@@ -194,7 +200,7 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
     setReady(false);
   };
 
-  useAutoAdvance(phase === "correct" && CHOICE_TYPES.has(ex.type) && !showTips, onContinue);
+  useAutoAdvance(phase === "correct" && autoNext && !showTips, onContinue);
 
   // Earning a heart (practice-to-earn / gem refill) resumes the lesson in place.
   const onHeartEarned = (left: number) => {
@@ -288,7 +294,7 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
         return;
       }
       if (showTips) return;
-      if (e.key === "r" && "audio" in ex && ex.audio) {
+      if (e.key === "r" && "audio" in ex && ex.audio && !(ex.type === "select_image" && phase === "input")) {
         speak(ex.audio as string);
         return;
       }
@@ -350,7 +356,7 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
           aria-valuenow={Math.round(pct)}
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-valuetext={tf("lp_question", { a: idx + 1, b: total })}
+          aria-valuetext={questionLabel}
           className="flex-1 h-4 rounded-full overflow-hidden"
           style={{ background: "var(--line)" }}
         >
@@ -386,17 +392,18 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
       <div className="flex-1 overflow-y-auto overflow-x-hidden">
         {/* Keyed: every question slides in, so it is clear a new one has started. */}
         <div key={ex.id} className="q-enter">
-        <p className="m-0 mb-1 text-[12px] font-extrabold" style={{ color: "var(--muted)" }}>{tf("lp_question", { a: idx + 1, b: total })}</p>
+        <p className="m-0 mb-1 text-[12px] font-extrabold" style={{ color: "var(--muted)" }}>{questionLabel}</p>
         <ExerciseView
           ex={ex}
           phase={phase}
           forced={forced}
-          onChange={(a, r) => {
+          onChange={(a, r, submit = false) => {
             setAnswer(a);
+            setAutoNext(submit);
             setReady(r);
             answerRef.current = a;
             readyRef.current = r;
-            if (r && CHOICE_TYPES.has(ex.type)) onCheck();
+            if (submit) onCheck();
           }}
         />
         </div>
@@ -441,7 +448,7 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
             </div>
           )}
         </div>
-        {phase === "input" ? !CHOICE_TYPES.has(ex.type) && (
+        {phase === "input" ? !ONE_TAP_TYPES.has(ex.type) && (
           <Button block size="lg" disabled={!ready} onClick={onCheck}>{t("lp_check")}</Button>
         ) : (
           <Button block size="lg" variant={phase === "correct" ? "green" : "danger"} onClick={onContinue}>
@@ -642,7 +649,8 @@ function MiniReview({ items, onDone, onQuit }: { items: Exercise[]; onDone: () =
   }, [idx]);
 
   const [right, setRight] = useState(false);
-  useAutoAdvance(phase === "done" && right && CHOICE_TYPES.has(items[idx]?.type), () => next());
+  const [autoNext, setAutoNext] = useState(false);
+  useAutoAdvance(phase === "done" && right && autoNext, () => next());
 
   if (items.length === 0) {
     // Nothing to drill (shouldn't happen) — grant immediately.
@@ -688,7 +696,7 @@ function MiniReview({ items, onDone, onQuit }: { items: Exercise[]; onDone: () =
         <div className="font-extrabold text-sm" style={{ color: "var(--sky-text)" }} aria-label={t("hearts_practiceEarn")}>🔁 {idx + 1}/{items.length}</div>
       </div>
       <div className="flex-1 overflow-y-auto overflow-x-hidden">
-        <ExerciseView key={ex.id} ex={ex} phase={phase === "input" ? "input" : right ? "correct" : "wrong"} onChange={(a, r) => { setAnswer(a); setReady(r); answerRef.current = a; readyRef.current = r; if (r && CHOICE_TYPES.has(ex.type)) check(); }} />
+        <ExerciseView key={ex.id} ex={ex} phase={phase === "input" ? "input" : right ? "correct" : "wrong"} onChange={(a, r, submit = false) => { setAnswer(a); setReady(r); setAutoNext(submit); answerRef.current = a; readyRef.current = r; if (submit) check(); }} />
       </div>
       <div className="mt-auto pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
         <div role="status" aria-live="polite">
@@ -699,7 +707,7 @@ function MiniReview({ items, onDone, onQuit }: { items: Exercise[]; onDone: () =
             </div>
           )}
         </div>
-        {phase === "input" ? !CHOICE_TYPES.has(ex.type) && (
+        {phase === "input" ? !ONE_TAP_TYPES.has(ex.type) && (
           <Button block size="lg" disabled={!ready} onClick={check}>{t("lp_check")}</Button>
         ) : (
           <Button block size="lg" variant={right ? "green" : "danger"} onClick={next}>{t("lp_continue")}</Button>

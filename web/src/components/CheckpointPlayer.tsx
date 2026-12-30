@@ -23,7 +23,7 @@ import { ExerciseView } from "./ExerciseView";
 import { Mascot } from "./Mascot";
 import { Button } from "./ui";
 import { confetti, tone, haptic } from "./effects";
-import { CHOICE_TYPES, useAutoAdvance } from "../lib/choice";
+import { CHOICE_TYPES, ONE_TAP_TYPES, useAutoAdvance } from "../lib/choice";
 
 
 interface Props {
@@ -46,6 +46,7 @@ export function CheckpointPlayer({ items, sectionIdx, variant = "checkpoint", on
   const [ready, setReady] = useState(false);
   const [correct, setCorrect] = useState(0);
   const [finished, setFinished] = useState(false);
+  const [autoNext, setAutoNext] = useState(false);
   const [forced, setForced] = useState<{ i: number; nonce: number } | undefined>();
   // Mirror answer/ready into refs so the keydown handler grades the freshest value
   // (matches LessonPlayer — multi-tile word banks need the current answer).
@@ -61,7 +62,7 @@ export function CheckpointPlayer({ items, sectionIdx, variant = "checkpoint", on
 
   const ex = items[idx];
   const total = items.length;
-  const pct = (idx / total) * 100;
+  const pct = ((phase === "input" ? idx : idx + 1) / total) * 100;
   const passed = isPass(correct, total);
 
   // Verdict copy split so the ✅/❌ glyph is aria-hidden while the words announce.
@@ -103,7 +104,7 @@ export function CheckpointPlayer({ items, sectionIdx, variant = "checkpoint", on
     setReady(false);
   };
 
-  useAutoAdvance(phase === "correct" && !finished && CHOICE_TYPES.has(ex.type), onContinue);
+  useAutoAdvance(phase === "correct" && !finished && autoNext, onContinue);
 
   // keyboard: Esc quit · Enter check/continue · 1-4 pick (choice types only).
   useEffect(() => {
@@ -232,12 +233,13 @@ export function CheckpointPlayer({ items, sectionIdx, variant = "checkpoint", on
           ex={ex}
           phase={phase}
           forced={forced}
-          onChange={(a, r) => {
+          onChange={(a, r, submit = false) => {
             setAnswer(a);
+            setAutoNext(submit);
             setReady(r);
             answerRef.current = a;
             readyRef.current = r;
-            if (r && CHOICE_TYPES.has(ex.type)) onCheck();
+            if (submit) onCheck();
           }}
         />
         </div>
@@ -272,7 +274,7 @@ export function CheckpointPlayer({ items, sectionIdx, variant = "checkpoint", on
         </div>
         {phase === "input" ? (
           <>
-            {!CHOICE_TYPES.has(ex.type) && <Button block size="lg" disabled={!ready} onClick={onCheck}>{t("lp_check")}</Button>}
+            {!ONE_TAP_TYPES.has(ex.type) && <Button block size="lg" disabled={!ready} onClick={onCheck}>{t("lp_check")}</Button>}
             <button onClick={() => setPhase("wrong")} className="block mx-auto mt-2 px-4 py-2 text-sm font-extrabold" style={{ color: "var(--muted)" }}>
               {t("ckpt_dontKnow")}
             </button>

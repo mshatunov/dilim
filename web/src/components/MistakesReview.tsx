@@ -33,6 +33,10 @@ const EXPLAIN: Record<Exercise["type"], string> = {
 // get the authored unit.grammar snippet instead of the generic per-type hint.
 const GRAMMAR_TYPES = new Set<Exercise["type"]>(["translate", "arrange", "type_answer"]);
 
+// A picture choice is stored by id; show the word that was printed on the tile.
+const shownAnswer = ({ ex, userAnswer }: Mistake): Answer =>
+  (ex.type === "select_image" && ex.choices.find((c) => c.id === userAnswer)?.label) || userAnswer;
+
 function tokenize(a: Answer): string[] {
   const s = Array.isArray(a) ? a.join(" ") : a;
   return s.trim().length ? s.trim().split(/\s+/) : [];
@@ -90,10 +94,10 @@ export function MistakesReview({ mistakes, onDone }: { mistakes: Mistake[]; onDo
             <div key={i} className="rounded-2xl border-2 p-4" style={{ background: "var(--card)", borderColor: "var(--danger)", borderBottomWidth: 4 }}>
               <div className="flex items-center justify-between gap-2 mb-2">
                 <div className="font-extrabold">{promptOf(m.ex)}</div>
-                <button aria-label={t("mr_playCorrect")} onClick={() => speak(m.correct)} className="text-xl" style={{ color: "var(--sky)" }}>🔊</button>
+                <button aria-label={t("mr_playCorrect")} onClick={() => speak(m.correct)} className="shrink-0 w-11 h-11 -m-2 grid place-items-center text-xl" style={{ color: "var(--sky)" }}>🔊</button>
               </div>
               <div className="text-sm" style={{ color: "var(--danger-text)" }}>
-                {t("mr_yourAnswer")} <TokenDiff user={m.userAnswer} correct={m.correct} />
+                {t("mr_yourAnswer")} <TokenDiff user={shownAnswer(m)} correct={m.correct} />
               </div>
               <div className="text-sm font-extrabold" style={{ color: "var(--green-text)" }}>
                 {t("mr_correct")}{m.correct}

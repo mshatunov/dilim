@@ -20,6 +20,7 @@ import { Coachmark } from "../components/Mascot";
 import { CheckpointPlayer } from "../components/CheckpointPlayer";
 import { QuestCard } from "../components/QuestCard";
 import { RepairSheet } from "../components/RepairSheet";
+import { pendingLesson } from "../lib/lessonSave";
 import { trailAccentPointCount } from "../lib/trail";
 
 // Serpentine zig-zag of the lesson nodes. Clamped to ±56 (was ±66) so the active
@@ -132,12 +133,14 @@ function UnitNodes({
   showCoachmark,
   isFirstActionableUnit,
   frontier,
+  pending,
   onStart,
 }: {
   unit: Unit;
   unlocked: boolean;
   showCoachmark: boolean;
   isFirstActionableUnit: boolean;
+  pending: ReturnType<typeof pendingLesson>;
   frontier: number; // count of completed lessons in this unit = index of the active node
   onStart: (unit: Unit, lesson: Lesson) => void;
 }) {
@@ -222,12 +225,12 @@ function UnitNodes({
             >
               <span aria-hidden>{icon}</span>
             </button>
-            {cls === "active" && (
+            {(cls === "active" || (lUnlocked && pending?.lesson.id === lesson.id)) && (
               <div
-                className="relative mt-1.5 text-[11px] font-extrabold tracking-wide px-2.5 py-0.5 rounded-full border-2 anim-bob"
-                style={{ background: "var(--surface)", borderColor: "var(--line)", color: `var(--${unit.color}-d)` }}
+                className="relative mt-1.5 whitespace-nowrap text-[11px] font-extrabold tracking-wide px-2.5 py-0.5 rounded-full border-2 anim-bob"
+                style={{ background: "var(--surface)", borderColor: "var(--line)", color: "var(--ink)" }}
               >
-                {t("home_start")}
+                {pending?.lesson.id === lesson.id ? tf("home_resume", { a: pending.a, b: pending.b }) : t("home_start")}
               </div>
             )}
           </div>
@@ -291,7 +294,7 @@ function SectionCheckpointNode({
       </button>
       {state === "available" && (
         <div
-          className="relative mt-1.5 text-[11px] font-extrabold tracking-wide px-2.5 py-0.5 rounded-full border-2 anim-bob"
+          className="relative mt-1.5 whitespace-nowrap text-[11px] font-extrabold tracking-wide px-2.5 py-0.5 rounded-full border-2 anim-bob"
           style={{ background: "var(--surface)", borderColor: "var(--line)", color: "var(--sky-text)" }}
         >
           {testOutLabel(sectionIdx)}
@@ -321,6 +324,7 @@ function HomeImpl({
 }) {
   const { state, course, lexemeIndex, commit } = useApp();
   useEffect(scrollToNext, []);
+  const pending = useMemo(() => pendingLesson(course, state.fromLang), [course, state.fromLang]);
   const stats = P.lexemeStats(state);
   const allDone = useMemo(
     () => course.units.every((u) => u.lessons.every((l) => P.isLessonDone(state, l.id))),
@@ -522,7 +526,7 @@ function HomeImpl({
                 <div>
                 <button
                   onClick={() => launchCheckpoint(sectionIdx)}
-                  className="mt-1 mb-1 inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1 text-[12px] font-extrabold"
+                  className="relative after:absolute after:-inset-y-2 after:inset-x-0 mt-1 mb-1 inline-flex items-center gap-1.5 rounded-full border-2 px-3 py-1 text-[12px] font-extrabold"
                   style={{ borderColor: "var(--sky)", background: "var(--card)", color: "var(--sky-text)" }}
                 >
                   🎯 {testOutLabel(sectionIdx)}
@@ -539,6 +543,7 @@ function HomeImpl({
                 showCoachmark={showCoachmark}
                 isFirstActionableUnit={isFirstActionableUnit}
                 frontier={prog.done}
+                pending={pending}
                 onStart={onStart}
               />
             </section>
