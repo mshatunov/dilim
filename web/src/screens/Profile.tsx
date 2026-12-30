@@ -169,7 +169,7 @@ function ProfileImpl() {
         <p className="text-sm" style={{ color: "var(--muted)" }}>
           {tf("pr_freeze", { n: state.streak.freezesAvailable })}
         </p>
-        <div className="flex items-center gap-1.5 my-1 text-lg" aria-label={tf("pr_freeze", { n: state.streak.freezesAvailable })}>
+        <div role="img" className="flex items-center gap-1.5 my-1 text-lg" aria-label={tf("pr_freeze", { n: state.streak.freezesAvailable })}>
           {Array.from({ length: CONFIG.maxFreezes }).map((_, i) => (
             <span key={i} aria-hidden style={{ filter: i < state.streak.freezesAvailable ? "none" : "grayscale(1)", opacity: i < state.streak.freezesAvailable ? 1 : 0.4 }}>❄️</span>
           ))}

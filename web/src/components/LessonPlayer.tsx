@@ -520,7 +520,7 @@ function TeachStep({
     >
       <div className="flex items-center gap-3 mb-2 pt-[env(safe-area-inset-top)]">
         <button onClick={onQuit} aria-label={t("lp_quitAria")} className="w-11 h-11 -ml-3 shrink-0 grid place-items-center text-2xl" style={{ color: "var(--muted)" }}>✕</button>
-        <h1 className="font-display text-2xl">{t("teach_title")}</h1>
+        <h1 className="font-display text-2xl min-w-0 [overflow-wrap:anywhere]">{t("teach_title")}</h1>
       </div>
       <p className="text-sm mb-4" style={{ color: "var(--muted)" }}>{t("teach_meet")}</p>
       <div className="flex-1 overflow-y-auto flex flex-col gap-3">
@@ -529,11 +529,11 @@ function TeachStep({
             key={w.lex ?? w.az}
             onClick={() => speak(w.az)}
             aria-label={`${w.az} — ${pick(w.en, w.ru)}`}
-            className="rounded-2xl border-2 p-4 flex items-center gap-4 text-left transition anim-pop"
+            className="rounded-2xl border-2 p-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-left transition anim-pop"
             style={{ background: "var(--card)", borderColor: "var(--line)", borderBottomWidth: 4 }}
           >
             <span className="text-4xl leading-none shrink-0" aria-hidden>{w.emoji ?? "🔤"}</span>
-            <span className="min-w-0 [overflow-wrap:anywhere]">
+            <span className="flex-1 basis-[7rem] min-w-0 [overflow-wrap:anywhere]">
               <span lang="az" className="block font-display text-xl font-extrabold" style={{ color: "var(--ink)" }}>{w.az}</span>
               <span className="block text-sm" style={{ color: "var(--muted)" }}>{pick(w.en, w.ru)}</span>
             </span>
