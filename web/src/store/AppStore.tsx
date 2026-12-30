@@ -2,7 +2,7 @@
 // AppStore — React context wrapping immutable course + mutable progress.
 // State changes go through commit(mutator): clone -> mutate via PURE progress
 // fns -> setState -> persist. Fixes the v1 global-mutable-state + re-render gap.
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode, type SetStateAction } from "react";
 import type { Course, Exercise, LexemeId, ProgressState } from "../domain/types";
 import * as P from "../domain/progress";
 import { buildLexemeIndex } from "../domain/generate";
@@ -31,7 +31,7 @@ const AppContext = createContext<AppContextValue | null>(null);
 const useCloud = CLOUD ? useCloudSync : useNoCloud;
 
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<ProgressState>(() => {
+  const [state, render] = useState<ProgressState>(() => {
     const loaded = loadProgress();
     // Prime the i18n singleton from the persisted language SYNCHRONOUSLY, during
     // this initializer (which runs before children render), so the very FIRST
@@ -39,6 +39,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     i18n.lang = loaded.fromLang;
     return loaded;
   });
+  // The latest state, ahead of the render. React runs an updater at once only when no other
+  // change is waiting, so a result read from inside one could be undefined: the lesson then
+  // did not finish and its last button stopped working.
+  const latest = useRef(state);
+  const setState = useCallback((next: SetStateAction<ProgressState>) => {
+    latest.current = typeof next === "function" ? next(latest.current) : next;
+    render(latest.current);
+  }, []);
   // Persistence-failure surface: when a write is dropped (Safari Private Mode /
   // quota exhausted) saveProgress returns false. Show a one-time dismissible,
   // non-blocking bar so the user knows this session may not survive a reload,
@@ -97,16 +105,11 @@ export function AppProvider({ children }: { children: ReactNode }) {
   }, [state.fromLang, state.streak, practicedToday, wordsDue]);
 
   const commit = useCallback(<T,>(mutator: (draft: ProgressState) => T): T => {
-    let result!: T;
-    // Keep the updater PURE (clone -> mutate -> return) so it's safe to run twice
-    // under StrictMode. Persistence happens in an effect keyed on `state`.
-    setState((prev) => {
-      const draft: ProgressState = structuredClone(prev);
-      result = mutator(draft);
-      return draft;
-    });
+    const draft: ProgressState = structuredClone(latest.current);
+    const result = mutator(draft);
+    setState(draft); // persistence happens in an effect keyed on `state`
     return result;
-  }, []);
+  }, [setState]);
 
   // Fold elapsed real time into hearts/streak/today-XP while the tab stays open:
   // a periodic tick plus a refresh when the tab becomes visible again. reconcile
@@ -137,7 +140,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
     clearProgress();
     clearLesson();
     setState(resetState);
-  }, []);
+  }, [setState]);
 
   const cloud = useCloud(state, setState);
 
