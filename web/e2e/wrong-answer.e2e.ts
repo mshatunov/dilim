@@ -51,10 +51,12 @@ test("wrong answer: tile goes red, verdict announced, item re-queued", async ({ 
   const wrongTile = page.getByRole("button", { name: new RegExp(`^${escapeReSpec(wrongLabel)}$`) }).first();
   await expect(wrongTile).toHaveCSS("border-top-color", dangerRGB);
 
-  // Continue — the re-queued clone grew the live queue by exactly one.
+  // Continue: the repeat is queued, and the visible total does not jump.
   await page.getByRole("button", { name: /^(Continue|Продолжить)$/ }).click();
   const totalAfter = await questionTotal(page);
-  expect(totalAfter).toBe(totalBefore + 1);
+  expect(totalAfter).toBe(totalBefore);
+  const queued = await page.evaluate(() => JSON.parse(localStorage.getItem("dilim.lesson.v1")!).items.length);
+  expect(queued).toBe(totalBefore + 1);
 });
 
 // local — anchor a literal for a name regex (helpers keeps its copy private).

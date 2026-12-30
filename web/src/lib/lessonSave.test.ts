@@ -19,7 +19,7 @@ describe("lessonSave", () => {
     expect(loadLesson("u1-l3", "ru", "a,b,c", 2000)).toBeNull();
     expect(loadLesson("u1-l2", "en", "a,b,c", 2000)).toBeNull();
     expect(loadLesson("u1-l2", "ru", "a,b", 2000)).toBeNull();
-    expect(loadLesson("u1-l2", "ru", "a,b,c", 1000 + 25 * 3600_000)).toBeNull();
+    expect(loadLesson("u1-l2", "ru", "a,b,c", 1000 + 8 * 24 * 3600_000)).toBeNull();
     clearLesson();
     expect(loadLesson("u1-l2", "ru", "a,b,c", 2000)).toBeNull();
   });

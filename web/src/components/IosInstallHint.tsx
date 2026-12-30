@@ -188,7 +188,7 @@ export function IosInstallHint({ env }: { env?: IosEnv } = {}) {
       <div className="flex justify-end mt-2.5">
         <button
           onClick={close}
-          className="text-[12px] font-extrabold underline underline-offset-2 py-1 px-2"
+          className="min-h-[44px] text-[12px] font-extrabold underline underline-offset-2 py-1 px-2"
           style={{ color: "var(--muted)" }}
         >
           {t("ios_gotIt")}

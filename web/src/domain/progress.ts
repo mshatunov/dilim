@@ -353,6 +353,12 @@ export function reviewLexeme(s: ProgressState, id: LexemeId, quality: number, cl
   const today = clock.today(s.tz);
   let lex = s.lexemeStrength[id];
   if (!lex) lex = s.lexemeStrength[id] = { ef: 2.5, interval: 0, reps: 0, due: today, lastReview: today, lapses: 0 };
+  // The same word in two lessons on one day is one review: counting both sent a word met
+  // an hour ago six days away and called it strong.
+  if (quality >= 3 && lex.reps > 0 && lex.lastReview === today) {
+    recordQuestEvent(s, { type: "reviewWord", count: 1 }, clock);
+    return;
+  }
   // SM-2: update the easiness factor FIRST, then derive the new interval from the
   // updated EF (canonical ordering — using the stale EF over-lengthens intervals).
   lex.ef = Math.max(1.3, lex.ef + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02)));

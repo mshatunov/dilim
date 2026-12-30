@@ -73,7 +73,15 @@ export function ttsAvailable(): boolean {
 // voice can actually speak (the API existing is not enough — some environments
 // expose speechSynthesis with a permanently empty getVoices()).
 export function ttsAvailableSnapshot(): boolean {
-  return voices.length > 0;
+  return voices.length > 0 || (isIos() && ttsAvailable());
+}
+
+// An installed web app on iPhone can keep the voice list empty for good although the
+// system still speaks when given a language, so an empty list there proves nothing.
+function isIos(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent;
+  return /iPad|iPhone|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 }
 
 // Subscribe to voice-list changes. Returns an unsubscribe fn. Pair with
@@ -169,7 +177,8 @@ export function speak(text: string, rate = 0.9): void {
         voices.find((x) => x.lang?.toLowerCase().startsWith("tr")) ||
         null;
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = v ? v.lang : WANT;
+      // No list to choose from on iOS: ask for Turkish, which it has, not Azerbaijani.
+      u.lang = v ? v.lang : isIos() && !voices.length ? FALLBACKS[0] : WANT;
       if (v) u.voice = v;
       u.rate = rate;
       // When a native recording is already playing, keep this utterance SILENT

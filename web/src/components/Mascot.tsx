@@ -74,7 +74,7 @@ export function Coachmark({ onDismiss }: { onDismiss: () => void }) {
         </div>
         <button
           onClick={onDismiss}
-          className="mt-2 rounded-full border-2 px-3 py-1 text-[12px] font-extrabold"
+          className="relative after:absolute after:-inset-2 mt-2 rounded-full border-2 px-3 py-1 text-[12px] font-extrabold"
           style={{ borderColor: "var(--line)", color: "var(--ink)" }}
         >
           {t("coach_gotIt")}

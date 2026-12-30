@@ -3,6 +3,8 @@ import { useEffect, useRef } from "react";
 import type { Exercise } from "../domain/types";
 
 export const CHOICE_TYPES = new Set<Exercise["type"]>(["select_image", "multiple_choice", "listen_choose"]);
+// No Check button: the last tap is the answer. Matching ends when every pair is found.
+export const ONE_TAP_TYPES = new Set<Exercise["type"]>([...CHOICE_TYPES, "match_pairs"]);
 
 // Long enough to see the green tile and hear the word. A mistake waits for the learner.
 export const AUTO_ADVANCE_MS = 1200;

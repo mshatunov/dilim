@@ -53,8 +53,10 @@ describe("homonym fix: yemək (food) vs yemək (to eat)", () => {
 
   it("SRS progress on one sense does not corrupt the other", () => {
     const state = P.freshState();
-    const clock = { now: () => 0, today: () => "2025-01-01" };
+    let day = "2025-01-01";
+    const clock = { now: () => 0, today: () => day };
     P.reviewLexeme(state, FOOD, 5, clock);
+    day = "2025-01-02";
     P.reviewLexeme(state, FOOD, 5, clock); // food now at interval 6
     expect(state.lexemeStrength[FOOD].interval).toBe(6);
     // failing the verb sense must NOT reset the food record

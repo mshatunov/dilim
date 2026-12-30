@@ -60,11 +60,13 @@ function SlowReplay({ text, big = false }: { text: string; big?: boolean }) {
 interface Props {
   ex: Exercise;
   phase: Phase;
-  onChange: (answer: Answer, ready: boolean) => void;
+  // submit: the tap itself is the answer, grade it without a Check button.
+  onChange: (answer: Answer, ready: boolean, submit?: boolean) => void;
   forced?: { i: number; nonce: number }; // keyboard 1-4 selection signal
+  onSkip?: () => void; // "can't speak now": move on without calling it a right answer
 }
 
-export function ExerciseView({ ex, phase, onChange, forced }: Props) {
+export function ExerciseView({ ex, phase, onChange, forced, onSkip }: Props) {
   const disabled = phase !== "input";
   // Stop any in-flight TTS when the exercise changes or the view unmounts, so
   // audio doesn't bleed across screens after navigating away or finishing.
@@ -85,12 +87,12 @@ export function ExerciseView({ ex, phase, onChange, forced }: Props) {
     case "type_answer":
       return <TypeAnswer ex={ex} disabled={disabled} onChange={onChange} />;
     case "speak":
-      return <SpeakExercise ex={ex} disabled={disabled} onChange={onChange} />;
+      return <SpeakExercise ex={ex} disabled={disabled} onChange={onChange} onSkip={onSkip} />;
   }
 }
 
 function Instruction({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-2xl font-display font-extrabold mb-5">{children}</h2>;
+  return <h2 className="text-2xl font-display font-extrabold mb-5 [overflow-wrap:anywhere]">{children}</h2>;
 }
 
 /* ---------- single-choice hook (shared by SelectImage + Choices) ---------- */
@@ -154,16 +156,17 @@ function gradedTileState(phase: Phase, selected: boolean, isCorrectTile: boolean
 function SelectImage({ ex, disabled, phase, onChange, forced }: { ex: Extract<Exercise, { type: "select_image" }>; disabled: boolean; phase: Phase; onChange: Props["onChange"]; forced?: { i: number; nonce: number } }) {
   const choose = (c: { id: string; label: string }) => {
     setSel(c.id);
+    onChange(c.id, true, true); // before the sound: a stuck voice must not hold the answer
     speak(c.label);
-    onChange(c.id, true);
   };
   const { sel, setSel } = useSingleChoice(ex.id, disabled, forced, ex.choices, choose);
   return (
     <div>
       <Instruction>{ex.instruction}</Instruction>
-      <div className="flex items-center gap-3 mb-5">
-        <Speaker text={ex.audio} />
+      <div className="flex items-center gap-3 mb-5 min-h-[52px]">
         <div className="text-xl font-extrabold">{ex.prompt}</div>
+        {/* The sound names the right tile, so while labels are printed it waits for the answer. */}
+        {(phase !== "input" || ex.choices.every((c) => !c.label)) && <Speaker text={ex.audio} />}
       </div>
       <div className="grid grid-cols-2 gap-3">
         {ex.choices.map((c) => {
@@ -175,17 +178,17 @@ function SelectImage({ ex, disabled, phase, onChange, forced }: { ex: Extract<Ex
               disabled={disabled}
               aria-pressed={active}
               onClick={() => choose(c)}
-              className={`rounded-2xl border-2 p-4 flex flex-col items-center gap-2 transition anim-pop ${ts.shake ? "anim-shake" : ""}`}
+              className={`rounded-2xl border-2 p-4 [@media(max-height:620px)]:p-2 flex flex-col items-center gap-2 [@media(max-height:620px)]:gap-1 transition anim-pop ${ts.shake ? "anim-shake" : ""}`}
               style={{
                 borderColor: ts.border,
                 borderBottomWidth: 4,
                 background: ts.bg,
               }}
             >
-              <span className="text-5xl leading-none" aria-hidden>{c.emoji}</span>
+              <span className="text-5xl [@media(max-height:620px)]:text-4xl leading-none" aria-hidden>{c.emoji}</span>
               {/* Later units blank the AZ label (emoji+audio only) — render nothing
                   rather than an empty box so the tile collapses cleanly. */}
-              {c.label && <span className="font-extrabold" style={{ color: ts.color }}>{c.label}</span>}
+              {c.label && <span lang="az" className="font-extrabold max-w-full [overflow-wrap:anywhere]" style={{ color: ts.color }}>{c.label}</span>}
             </button>
           );
         })}
@@ -201,8 +204,8 @@ function Choices({ ex, disabled, phase, onChange, kind, forced }: { ex: Extract<
   const prompt = ex.type === "multiple_choice" ? ex.prompt : "";
   const choose = (c: string) => {
     setSel(c);
+    onChange(c, true, true);
     if (kind === "listen" && !readInstead) speak(c);
-    onChange(c, true);
   };
   const { sel, setSel } = useSingleChoice(ex.id, disabled, forced, ex.choices, choose);
   // Without sound a listening task is a guess that costs a heart: ask for the meaning instead.
@@ -234,7 +237,7 @@ function Choices({ ex, disabled, phase, onChange, kind, forced }: { ex: Extract<
       ) : mcAudio ? (
         <div className="flex items-center gap-3 mb-6">
           <Speaker text={mcAudio} />
-          <div className="text-2xl font-extrabold">{prompt}</div>
+          <div lang="az" className="text-2xl font-extrabold">{prompt}</div>
         </div>
       ) : (
         <div className="text-center text-3xl font-display font-extrabold my-6">{prompt}</div>
@@ -246,6 +249,7 @@ function Choices({ ex, disabled, phase, onChange, kind, forced }: { ex: Extract<
           return (
             <button
               key={c + i}
+              lang={mcAudio ? undefined : "az"}
               disabled={disabled}
               aria-pressed={active}
               onClick={() => choose(c)}
@@ -295,6 +299,7 @@ function WordBank({ ex, disabled, onChange }: { ex: Extract<Exercise, { type: "t
         {chosen.map((ti, pos) => (
           <button
             key={`${ti}-${pos}`}
+            lang={answerLangAz ? "az" : undefined}
             disabled={disabled}
             // Tap a placed AZ tile to (a) remove it AND (b) replay that single
             // word — per-word audio so the learner can probe pronunciation.
@@ -313,6 +318,7 @@ function WordBank({ ex, disabled, onChange }: { ex: Extract<Exercise, { type: "t
         {tiles.map((tile, i) => (
           <button
             key={i}
+            lang={answerLangAz ? "az" : undefined}
             disabled={disabled || used.has(i)}
             onClick={() => {
               if (answerLangAz) speak(tile);
@@ -378,6 +384,7 @@ function TypeAnswer({ ex, disabled, onChange }: { ex: Extract<Exercise, { type: 
       </div>
       <input
         ref={inputRef}
+        lang={ex.answerLang === "az" ? "az" : undefined}
         type="text"
         inputMode="text"
         autoCapitalize="off"
@@ -426,7 +433,7 @@ type SpeechRecognitionLike = {
   interimResults: boolean;
   maxAlternatives: number;
   onresult: ((e: { results: { 0: { 0: { transcript: string } } } }) => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((e?: { error?: string }) => void) | null;
   onend: (() => void) | null;
   start: () => void;
   stop: () => void;
@@ -443,12 +450,13 @@ function getSpeechRecognition(): (new () => SpeechRecognitionLike) | null {
   return w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null;
 }
 
-function SpeakExercise({ ex, disabled, onChange }: { ex: Extract<Exercise, { type: "speak" }>; disabled: boolean; onChange: Props["onChange"] }) {
+function SpeakExercise({ ex, disabled, onChange, onSkip }: { ex: Extract<Exercise, { type: "speak" }>; disabled: boolean; onChange: Props["onChange"]; onSkip?: () => void }) {
   const Recognition = useMemo(() => getSpeechRecognition(), []);
   const hasRecognition = Recognition !== null;
   const [listening, setListening] = useState(false);
   const [transcript, setTranscript] = useState<string | null>(null);
   const [skipped, setSkipped] = useState(false);
+  const [micBlocked, setMicBlocked] = useState(false);
   const recRef = useRef<SpeechRecognitionLike | null>(null);
 
   // --- record-playback fallback state ---
@@ -505,11 +513,13 @@ function SpeakExercise({ ex, disabled, onChange }: { ex: Extract<Exercise, { typ
     } catch {
       /* ignore */
     }
-    onChange(ex.accepted[0] ?? ex.prompt, true);
+    if (onSkip) onSkip();
+    else onChange(ex.accepted[0] ?? ex.prompt, true, true);
   };
 
   const startListening = () => {
     setSkipped(false);
+    setMicBlocked(false);
     const R = Recognition;
     if (!R) return;
     try {
@@ -524,7 +534,12 @@ function SpeakExercise({ ex, disabled, onChange }: { ex: Extract<Exercise, { typ
         setTranscript(said);
         onChange(said, true);
       };
-      rec.onerror = () => {
+      rec.onerror = (e) => {
+        if (e?.error === "not-allowed" || e?.error === "service-not-allowed") {
+          setMicBlocked(true);
+          setListening(false);
+          return;
+        }
         // az-AZ may be unsupported on some engines — retry once in tr-TR.
         if (rec.lang === "az-AZ") {
           try {
@@ -561,8 +576,10 @@ function SpeakExercise({ ex, disabled, onChange }: { ex: Extract<Exercise, { typ
         stream.getTracks().forEach((tr) => tr.stop());
       };
       mr.start();
+      setMicBlocked(false);
       setRecording(true);
     } catch {
+      setMicBlocked(true);
       setRecording(false);
     }
   };
@@ -584,7 +601,7 @@ function SpeakExercise({ ex, disabled, onChange }: { ex: Extract<Exercise, { typ
     // 1-2 emits a non-matching marker → graded a miss (normal heart/re-queue
     // flow). A future F8 graded-quality hook could consume the raw 1-5 instead.
     const accepted = n >= 3 ? (ex.accepted[0] ?? ex.prompt) : `selfrate:${n}`;
-    onChange(accepted, true);
+    onChange(accepted, true, true);
   };
 
   // Playback of the learner's OWN recording is gated on the global sound pref
@@ -605,6 +622,9 @@ function SpeakExercise({ ex, disabled, onChange }: { ex: Extract<Exercise, { typ
       <button type="button" disabled={disabled} onClick={skip} className="block mx-auto mb-2 px-4 min-h-[44px] text-sm font-extrabold" style={{ color: "var(--muted)" }}>
         {t(skipped ? "ex_speakSkipped" : "ex_cantSpeak")}
       </button>
+      {micBlocked && (
+        <p role="status" className="mt-0 mb-3 text-sm font-bold text-center" style={{ color: "var(--danger-text)" }}>{t("ex_micBlocked")}</p>
+      )}
 
       {hasRecognition ? (
         <div className="flex flex-col items-center gap-3">
@@ -722,6 +742,7 @@ function MatchPairs({ ex, disabled, onChange }: { ex: Extract<Exercise, { type: 
     onChangeRef.current(
       [...done],
       done.size === ex.pairs.length,
+      done.size === ex.pairs.length,
     );
   }, [done, ex.pairs.length]);
 
@@ -749,6 +770,7 @@ function MatchPairs({ ex, disabled, onChange }: { ex: Extract<Exercise, { type: 
     return (
       <button
         key={id}
+        lang={tile.side === "az" ? "az" : undefined}
         disabled={disabled || isDone}
         aria-pressed={picked}
         onClick={() => tap(tile)}

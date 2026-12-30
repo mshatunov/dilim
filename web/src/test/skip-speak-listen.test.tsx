@@ -43,6 +43,29 @@ describe("exercises that need a voice or sound", () => {
     expect(checkAnswer(speakEx, answer)).toBe(true);
   });
 
+  it("inside a lesson a skip moves on and is not graded as a right answer", () => {
+    const onChange = vi.fn();
+    const onSkip = vi.fn();
+    render(<ExerciseView ex={speakEx} phase="input" onChange={onChange} onSkip={onSkip} />);
+    fireEvent.click(screen.getByRole("button", { name: "Can't speak now" }));
+    expect(onSkip).toHaveBeenCalledOnce();
+    expect(onChange).not.toHaveBeenCalled();
+  });
+
+  it("a blocked microphone is explained, not silent", () => {
+    class Blocked {
+      onerror?: (e: { error: string }) => void;
+      start() {
+        this.onerror?.({ error: "not-allowed" });
+      }
+      stop() {}
+    }
+    vi.stubGlobal("SpeechRecognition", Blocked);
+    render(<ExerciseView ex={speakEx} phase="input" onChange={() => {}} />);
+    fireEvent.click(screen.getByRole("button", { name: /tap/i }));
+    expect(screen.getByText(/no access to the microphone/i)).toBeInTheDocument();
+  });
+
   it("without sound a listening task asks for the translation", () => {
     // jsdom has no speechSynthesis, which is the "no sound" case.
     render(<ExerciseView ex={listenEx} phase="input" onChange={() => {}} />);

@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import type { Unit } from "../domain/types";
 import { speak } from "../domain/audio";
 import { t, pick } from "../domain/i18n";
+import { useTabTrap } from "../lib/keys";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
@@ -9,10 +10,11 @@ const FOCUSABLE =
 export function TipsPanel({ unit, onClose }: { unit: Unit | undefined; onClose: () => void }) {
   const panelRef = useRef<HTMLDivElement>(null);
 
-  // Real modal focus management: move focus into the dialog on open, trap Tab so
-  // it can't leak to the lesson controls underneath (aria-modal claims they're
-  // inert), close on its OWN Escape (independent of LessonPlayer's keydown, which
-  // lives on a separate container), and restore focus to the trigger on close.
+  useTabTrap(panelRef);
+
+  // Move focus into the dialog on open, close on its OWN Escape (independent of
+  // LessonPlayer's keydown, which lives on a separate container), and restore focus
+  // to the trigger on close.
   useEffect(() => {
     if (!unit) return;
     const previouslyFocused = document.activeElement as HTMLElement | null;
@@ -25,24 +27,6 @@ export function TipsPanel({ unit, onClose }: { unit: Unit | undefined; onClose: 
       if (e.key === "Escape") {
         e.preventDefault();
         onClose();
-        return;
-      }
-      if (e.key !== "Tab" || !panel) return;
-      const items = Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE));
-      if (items.length === 0) {
-        e.preventDefault();
-        panel.focus();
-        return;
-      }
-      const first = items[0];
-      const last = items[items.length - 1];
-      const active = document.activeElement;
-      if (e.shiftKey && (active === first || active === panel)) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && active === last) {
-        e.preventDefault();
-        first.focus();
       }
     };
     document.addEventListener("keydown", onKeyDown, true);
@@ -83,7 +67,7 @@ export function TipsPanel({ unit, onClose }: { unit: Unit | undefined; onClose: 
               className="rounded-xl border-2 px-3 py-1.5 text-sm font-extrabold"
               style={{ borderColor: "var(--line)", background: "var(--card)", color: "var(--ink)" }}
             >
-              {v.emoji ?? ""} {v.az} · <span style={{ color: "var(--muted)" }}>{pick(v.en, v.ru)}</span>
+              {v.emoji ?? ""} <span lang="az">{v.az}</span> · <span style={{ color: "var(--muted)" }}>{pick(v.en, v.ru)}</span>
             </button>
           ))}
         </div>

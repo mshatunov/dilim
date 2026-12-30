@@ -94,7 +94,7 @@ describe("t() and pick()", () => {
 describe("tf() interpolation", () => {
   it("substitutes a single placeholder", () => {
     expect(tf("hud_streakAria", { n: 5 }, "en")).toBe("Streak: 5 days");
-    expect(tf("hud_streakAria", { n: 5 }, "ru")).toBe("Серия: 5 дней");
+    expect(tf("hud_streakAria", { n: 5 }, "ru")).toBe("Дней подряд: 5");
   });
 
   it("substitutes multiple placeholders", () => {

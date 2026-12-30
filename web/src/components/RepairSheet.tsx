@@ -11,6 +11,7 @@ import { t, tf } from "../domain/i18n";
 import { track } from "../lib/analytics";
 import { confetti } from "./effects";
 import { Button } from "./ui";
+import { useTabTrap } from "../lib/keys";
 
 export function RepairSheet({ onClose }: { onClose: () => void }) {
   const { state, commit } = useApp();
@@ -20,6 +21,8 @@ export function RepairSheet({ onClose }: { onClose: () => void }) {
   const lost = state.streak.lastStreak ?? 0;
   const cost = P.repairCostGems(lost);
   const canAfford = state.gems >= cost;
+
+  useTabTrap(sheetRef);
 
   // Focus the sheet on mount; restore focus to the previously-focused element on close.
   useEffect(() => {

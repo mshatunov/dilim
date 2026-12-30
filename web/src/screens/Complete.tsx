@@ -117,7 +117,7 @@ function CompleteImpl({
   }
 
   return (
-    <div className="max-w-[480px] mx-auto min-h-dvh flex flex-col items-center justify-center text-center px-6 pt-[max(0px,calc(env(safe-area-inset-top)+0.75rem))] pb-[max(0px,calc(env(safe-area-inset-bottom)+0.75rem))] gap-3">
+    <main className="max-w-[480px] mx-auto min-h-dvh flex flex-col items-center justify-center text-center px-6 pt-[max(0px,calc(env(safe-area-inset-top)+0.75rem))] pb-[max(0px,calc(env(safe-area-inset-bottom)+0.75rem))] gap-3">
       <Mascot size={120} mood={failed ? "neutral" : "cheer"} />
       <h1 className="font-display text-3xl">{failed ? t("cp_lessonFailed") : isReview ? t("cp_practiceDone") : t("cp_lessonDone")}</h1>
 
@@ -127,8 +127,8 @@ function CompleteImpl({
           <ul className="list-none m-0 p-0 rounded-2xl border-2" style={{ borderColor: "var(--line)", background: "var(--card)" }}>
             {words.map((w) => (
               <li key={w.az}>
-                <button onClick={() => speak(w.az)} className="w-full flex items-center gap-2 px-4 py-2 text-left text-sm">
-                  <span className="font-extrabold">{w.az}</span>
+                <button onClick={() => speak(w.az)} className="w-full min-h-[44px] flex items-center gap-2 px-4 py-2 text-left text-sm">
+                  <span lang="az" className="font-extrabold">{w.az}</span>
                   <span className="flex-1" style={{ color: "var(--muted)" }}>{pick(w.en, w.ru)}</span>
                   <span aria-hidden>🔊</span>
                 </button>
@@ -212,20 +212,23 @@ function CompleteImpl({
 
       {milestone && <ShareButton streak={result.streak} badgeEmoji={newBadges[0]?.emoji} />}
 
-      <Button block size="lg" className="mt-2" onClick={onContinue}>{failed ? t("cp_tryAgain") : t("cp_continue")}</Button>
+      {/* Rewards and hints can push it below the fold, so it stays at the bottom edge. */}
+      <div className="sticky bottom-0 z-10 w-full pt-2 pb-[max(0.75rem,env(safe-area-inset-bottom))]" style={{ background: "var(--bg)" }}>
+        <Button block size="lg" onClick={onContinue}>{failed ? t("cp_tryAgain") : t("cp_continue")}</Button>
+      </div>
 
       {/* Subtle, post-lesson feedback affordance — no-account "report a problem /
           suggest" (WF03). Kept low-key so it never competes with the reward beats. */}
       {FEEDBACK_AVAILABLE && <button
         onClick={() => { track({ name: "feedback_open" }); setFeedbackOpen(true); }}
-        className="text-[12px] font-extrabold underline underline-offset-2 mt-1 py-1"
+        className="min-h-[44px] text-[12px] font-extrabold underline underline-offset-2 mt-1 py-1"
         style={{ color: "var(--muted)" }}
       >
         {t("fb_open")}
       </button>}
 
       {feedbackOpen && <FeedbackSheet unitsCompleted={unitsCompleted} onClose={() => setFeedbackOpen(false)} />}
-    </div>
+    </main>
   );
 }
 
@@ -300,7 +303,7 @@ function RetentionCard({ streak }: { streak: number }) {
       <div className="flex flex-col gap-2 mt-2.5">
         {canNotify && <Button block onClick={askNotify}>{t("cp_remindCta")}</Button>}
         {canInstall && <Button block variant="ghost" onClick={doInstall}>{t("cp_installCta")}</Button>}
-        <button onClick={() => setDismissed(true)} className="text-[12px] font-extrabold py-1" style={{ color: "var(--muted)" }}>{t("cp_maybeLater")}</button>
+        <button onClick={() => setDismissed(true)} className="min-h-[44px] text-[12px] font-extrabold py-1" style={{ color: "var(--muted)" }}>{t("cp_maybeLater")}</button>
       </div>
     </div>
   );

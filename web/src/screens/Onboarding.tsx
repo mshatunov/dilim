@@ -10,6 +10,7 @@ import {
   type PlacementResult,
 } from "../domain/checkpoint";
 import { track } from "../lib/analytics";
+import { loadCheckpoint } from "../lib/lessonSave";
 import { t, tf } from "../domain/i18n";
 import { Mascot } from "../components/Mascot";
 import { LangToggle } from "../components/LangToggle";
@@ -26,10 +27,12 @@ type Phase = "pick" | "intro" | "running" | "result";
 export function Onboarding({ onDone }: { onDone: () => void }) {
   const { state, course, commit, cloud } = useApp();
   const goal = state.dailyGoalXp; // the default; changed in Profile once XP means something
-  const [phase, setPhase] = useState<Phase>("pick");
+  // A placement test cut off by a closed app goes on from the same question.
+  const [cutOff] = useState(() => loadCheckpoint("placement"));
+  const [phase, setPhase] = useState<Phase>(cutOff ? "running" : "pick");
   // Adaptive placement bookkeeping.
-  const [results, setResults] = useState<PlacementResult[]>([]);
-  const [rungSection, setRungSection] = useState(0);
+  const [results, setResults] = useState<PlacementResult[]>(cutOff?.results ?? []);
+  const [rungSection, setRungSection] = useState(cutOff?.section ?? 0);
   const [placedSection, setPlacedSection] = useState(0);
   const unitCount = course.units.length;
 
@@ -99,6 +102,8 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
         // Keyed on the section so escalating to the next rung fully resets state.
         key={`placement-${rungSection}`}
         items={items}
+        seed={`placement:${rungSection}`}
+        results={results}
         sectionIdx={rungSection}
         variant="placement"
         onExit={() => {
@@ -163,7 +168,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
 
   // ---- pick: the main onboarding screen ----
   return (
-    <div className="max-w-[480px] mx-auto min-h-dvh flex flex-col items-center text-center px-5 pt-[max(2.5rem,calc(env(safe-area-inset-top)+0.75rem))] pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+0.75rem))] gap-3">
+    <main className="max-w-[480px] mx-auto min-h-dvh flex flex-col items-center text-center px-5 pt-[max(2.5rem,calc(env(safe-area-inset-top)+0.75rem))] pb-[max(2.5rem,calc(env(safe-area-inset-bottom)+0.75rem))] gap-3">
       <Mascot size={96} mood="cheer" />
       <h1 className="font-display text-5xl" style={{ color: "var(--brand)" }}>Dilim</h1>
       <p style={{ color: "var(--muted)" }}>{t("ob_subtitle")}</p>
@@ -173,7 +178,7 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
       <p className="text-sm font-bold px-3" style={{ color: "var(--ink)" }}>{t("ob_payoff")}</p>
 
       <Card className="mt-1 w-full">
-        <h3 className="font-display">{t("ob_lang")}</h3>
+        <h2 className="font-display">{t("ob_lang")}</h2>
         <LangToggle />
       </Card>
 
@@ -207,6 +212,6 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
           {cloud.email ? tf("ob_signedIn", { email: cloud.email }) : t(`acct_status_${cloud.status}`)}
         </p>
       )}
-    </div>
+    </main>
   );
 }
