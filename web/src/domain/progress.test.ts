@@ -347,6 +347,21 @@ describe("SRS (SM-2)", () => {
     expect(s.lexemeStrength["su"].interval).toBe(6);
   });
 
+  it("a word met in two lessons on one day still comes back tomorrow", () => {
+    reviewLexeme(s, "salam", 5, clock);
+    reviewLexeme(s, "salam", 5, clock); // the next lesson, the same day
+    expect(s.lexemeStrength["salam"]).toMatchObject({ reps: 1, interval: 1 });
+    expect(lexemeStats(s, clock).strong).toBe(0);
+    clock.advanceDays(1);
+    expect(dueLexemes(s, 20, clock)).toContain("salam");
+  });
+
+  it("a miss on the same day still counts", () => {
+    reviewLexeme(s, "salam", 5, clock);
+    reviewLexeme(s, "salam", 2, clock);
+    expect(s.lexemeStrength["salam"]).toMatchObject({ reps: 0, lapses: 1 });
+  });
+
   it("stats count learned/strong/due", () => {
     reviewLexeme(s, "a", 5, clock);
     reviewLexeme(s, "b", 5, clock);

@@ -95,6 +95,7 @@ function HudInner({ onNav }: { onNav: (t: Tab) => void }) {
         <span aria-hidden>{lang?.flag}</span>
       </button>
       <div
+        role="img"
         className={`text-right min-w-[96px] shrink-0 ${xpBump}`}
         aria-label={tf("hud_xpAria", { a: state.xp.today, b: state.dailyGoalXp })}
       >

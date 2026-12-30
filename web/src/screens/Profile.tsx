@@ -139,11 +139,11 @@ function ProfileImpl() {
               <div
                 key={b.id}
                 className="rounded-xl border-2 p-2.5 flex items-start gap-2"
-                style={{ borderColor: earned ? "var(--gold)" : "var(--line)", background: "var(--card)", opacity: earned ? 1 : 0.5 }}
+                style={{ borderColor: earned ? "var(--gold)" : "var(--line)", background: "var(--card)" }}
               >
-                <span className="text-2xl shrink-0" aria-hidden style={{ filter: earned ? "none" : "grayscale(1)" }}>{b.emoji}</span>
+                <span className="text-2xl shrink-0" aria-hidden style={{ filter: earned ? "none" : "grayscale(1)", opacity: earned ? 1 : 0.5 }}>{b.emoji}</span>
                 <div className="min-w-0">
-                  <div className="font-extrabold text-[13px] leading-tight line-clamp-2">{pick(b.label, b.labelRu)}</div>
+                  <div className="font-extrabold text-[13px] leading-tight line-clamp-2" style={{ color: earned ? "var(--ink)" : "var(--muted)" }}>{pick(b.label, b.labelRu)}</div>
                   <div className="text-[10px] leading-tight line-clamp-2" style={{ color: "var(--muted)" }}>{earned ? t("pr_unlocked") : pick(b.desc, b.descRu)}</div>
                 </div>
               </div>

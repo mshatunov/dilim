@@ -158,7 +158,7 @@ const WordItem = memo(function WordItem({ row }: { row: WordRow }) {
       />}
       {item.emoji && <span className="text-xl shrink-0" aria-hidden>{item.emoji}</span>}
       <div className="min-w-0 flex-1">
-        <div className={`font-extrabold text-[15px] ${row.phrase ? "" : "truncate"}`}>{item.az}</div>
+        <div lang="az" className={`font-extrabold text-[15px] ${row.phrase ? "" : "truncate"}`}>{item.az}</div>
         <div className={`text-[12px] ${row.phrase ? "" : "truncate"}`} style={{ color: "var(--muted)" }}>{pick(item.en, item.ru)}</div>
       </div>
       <button

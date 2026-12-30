@@ -3,6 +3,7 @@ import { t } from "../domain/i18n";
 import { isNative } from "../lib/native";
 import { CLOUD, FEEDBACK_EMAIL, PAGES, TELEMETRY_CONFIGURED } from "../lib/config";
 import { Button } from "./ui";
+import { useTabTrap } from "../lib/keys";
 
 // Placeholder feedback address — WF03 replaces this with the real consent-designed
 // feedback channel. Kept as a single overridable constant so there's one edit site.
@@ -20,6 +21,8 @@ export function AboutSheet({ onClose }: { onClose: () => void }) {
   const privacyKey = CLOUD
     ? noStats ? "about_privacyCloudNoStats" : "about_privacyCloud"
     : noStats ? "about_privacyNative" : "about_privacy";
+
+  useTabTrap(sheetRef);
 
   // Focus the sheet on mount; restore focus to the opener on close.
   useEffect(() => {

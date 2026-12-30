@@ -30,7 +30,7 @@ function step(pick: (ex: MultipleChoiceExercise) => string) {
 
 describe("CheckpointPlayer — assessment runner", () => {
   it("has NO hearts HUD (an assessment never costs hearts)", () => {
-    render(<CheckpointPlayer items={items} sectionIdx={0} onExit={() => {}} onDone={() => {}} />);
+    render(<CheckpointPlayer seed="test" items={items} sectionIdx={0} onExit={() => {}} onDone={() => {}} />);
     // The lesson hearts live region ("N hearts left") must not exist here.
     expect(screen.queryByLabelText(/hearts left/i)).not.toBeInTheDocument();
     // Instead the assessment shows a checkpoint progressbar.
@@ -39,7 +39,7 @@ describe("CheckpointPlayer — assessment runner", () => {
 
   it("all-correct → passes and calls onDone(true, total, total)", () => {
     const onDone = vi.fn();
-    render(<CheckpointPlayer items={items} sectionIdx={1} onExit={() => {}} onDone={onDone} />);
+    render(<CheckpointPlayer seed="test" items={items} sectionIdx={1} onExit={() => {}} onDone={onDone} />);
     // Walk every item correctly, then through the pass result screen.
     for (let guard = 0; guard < 40 && !onDone.mock.calls.length; guard++) {
       step((ex) => correctOf(ex));
@@ -53,7 +53,7 @@ describe("CheckpointPlayer — assessment runner", () => {
 
   it("shows the pass result screen on a passing run before onDone", () => {
     const onDone = vi.fn();
-    render(<CheckpointPlayer items={items} sectionIdx={0} onExit={() => {}} onDone={onDone} />);
+    render(<CheckpointPlayer seed="test" items={items} sectionIdx={0} onExit={() => {}} onDone={onDone} />);
     // Answer all 5 correctly (but do NOT click the final result button yet).
     for (let guard = 0; guard < 30; guard++) {
       if (screen.queryByText(/checkpoint passed/i)) break;
@@ -69,7 +69,7 @@ describe("CheckpointPlayer — assessment runner", () => {
 
   it("mostly-wrong → fails and calls onDone(false) with a kind retry (no lockout)", () => {
     const onDone = vi.fn();
-    render(<CheckpointPlayer items={items} sectionIdx={0} onExit={() => {}} onDone={onDone} />);
+    render(<CheckpointPlayer seed="test" items={items} sectionIdx={0} onExit={() => {}} onDone={onDone} />);
     // Answer everything WRONG (pick the first non-correct choice).
     for (let guard = 0; guard < 40 && !onDone.mock.calls.length; guard++) {
       step((ex) => ex.choices.find((c) => c !== ex.correct) ?? ex.correct);
@@ -81,7 +81,7 @@ describe("CheckpointPlayer — assessment runner", () => {
 
   it("placement variant skips the internal result screen (adaptive/silent)", () => {
     const onDone = vi.fn();
-    render(<CheckpointPlayer items={items} sectionIdx={0} variant="placement" onExit={() => {}} onDone={onDone} />);
+    render(<CheckpointPlayer seed="test" items={items} sectionIdx={0} variant="placement" onExit={() => {}} onDone={onDone} />);
     for (let guard = 0; guard < 40 && !onDone.mock.calls.length; guard++) {
       // In placement there is never a result screen — just answer straight through.
       const ex = items.find((e) => screen.queryByText(promptOf(e))) as MultipleChoiceExercise | undefined;
@@ -99,7 +99,7 @@ describe("CheckpointPlayer — assessment runner", () => {
   it("confirms before quitting; cancel does not exit", () => {
     const onExit = vi.fn();
     const c = vi.spyOn(window, "confirm").mockReturnValue(false);
-    render(<CheckpointPlayer items={items} sectionIdx={0} onExit={onExit} onDone={() => {}} />);
+    render(<CheckpointPlayer seed="test" items={items} sectionIdx={0} onExit={onExit} onDone={() => {}} />);
     fireEvent.click(screen.getByRole("button", { name: /quit checkpoint/i }));
     expect(c).toHaveBeenCalled();
     expect(onExit).not.toHaveBeenCalled();
@@ -108,7 +108,7 @@ describe("CheckpointPlayer — assessment runner", () => {
 
   it("throws when given no items (guarded like LessonPlayer)", () => {
     const spy = vi.spyOn(console, "error").mockImplementation(() => {});
-    expect(() => render(<CheckpointPlayer items={[]} sectionIdx={0} onExit={() => {}} onDone={() => {}} />)).toThrow(/no items/i);
+    expect(() => render(<CheckpointPlayer seed="test" items={[]} sectionIdx={0} onExit={() => {}} onDone={() => {}} />)).toThrow(/no items/i);
     spy.mockRestore();
   });
 });

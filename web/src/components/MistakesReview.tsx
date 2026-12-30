@@ -82,7 +82,7 @@ export function MistakesReview({ mistakes, onDone }: { mistakes: Mistake[]; onDo
   }, []);
 
   return (
-    <div className="max-w-[480px] mx-auto h-dvh flex flex-col px-5 pt-[max(1.5rem,calc(env(safe-area-inset-top)+0.75rem))] pb-[max(1.5rem,calc(env(safe-area-inset-bottom)+0.75rem))]">
+    <main className="max-w-[480px] mx-auto h-dvh flex flex-col px-5 pt-[max(1.5rem,calc(env(safe-area-inset-top)+0.75rem))] pb-[max(1.5rem,calc(env(safe-area-inset-bottom)+0.75rem))]">
       <h1 ref={headingRef} tabIndex={-1} className="font-display text-2xl mb-1 outline-none">{t("mr_title")}</h1>
       <p className="text-sm mb-4" style={{ color: "var(--muted)" }}>
         {tf("mr_intro", { n: mistakes.length })}
@@ -110,6 +110,6 @@ export function MistakesReview({ mistakes, onDone }: { mistakes: Mistake[]; onDo
         })}
       </div>
       <Button block size="lg" className="mt-4" onClick={onDone}>{t("mr_gotIt")}</Button>
-    </div>
+    </main>
   );
 }

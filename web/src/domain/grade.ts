@@ -43,6 +43,9 @@ export function levenshtein(a: string, b: string): number {
   return prev[b.length];
 }
 
+// One letter off is a typo in a long word but another word in a short one: mən / sən, мы / вы.
+const TYPO_MIN_LENGTH = 4;
+
 // Forgiving grade for typed-production exercises. Correct when the canonical
 // answer matches exactly, OR is within a small edit distance, OR is equal once
 // diacritics are folded away. `accentWarning` flags the near-miss cases so the
@@ -63,7 +66,7 @@ export function gradeTyped(
     const target = canonicalLexeme(accepted);
     const nearMiss =
       stripDiacritics(guess) === stripDiacritics(target) ||
-      levenshtein(guess, target) <= 1;
+      (target.length >= TYPO_MIN_LENGTH && levenshtein(guess, target) <= 1);
     if (nearMiss) return { correct: true, accentWarning: true };
   }
   return { correct: false, accentWarning: false };

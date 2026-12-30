@@ -5,6 +5,7 @@ import type { Exercise, LexemeId } from "../domain/types";
 import { Mascot } from "../components/Mascot";
 import { Button, Card } from "../components/ui";
 import { t, tf } from "../domain/i18n";
+import { pendingPractice } from "../lib/lessonSave";
 
 // onForward navigates back to Home/Learn (the empty-state CTA). Optional so the
 // component still typechecks/renders if a parent wires only onStart; when absent
@@ -16,7 +17,8 @@ function PracticeImpl({
   onStart: (exercises: Exercise[]) => void;
   onForward?: () => void;
 }) {
-  const { state, lexemeIndex } = useApp();
+  const { state, course, lexemeIndex } = useApp();
+  const pending = useMemo(() => pendingPractice(course, state.fromLang), [course, state.fromLang]);
   const stats = P.lexemeStats(state);
 
   // Resurface the ORIGINAL exercises that train the due words (SRS payoff). The
@@ -66,7 +68,7 @@ function PracticeImpl({
         {t("pa_title")}
       </h1>
       <p className="text-sm max-w-[340px]" style={{ color: "var(--muted)" }}>
-        {canPractice ? t("pa_intro") : stats.learned > 0 ? t("pa_introLater") : t("pa_introEmpty")}
+        {pending || canPractice ? t("pa_intro") : stats.learned > 0 ? t("pa_introLater") : t("pa_introEmpty")}
       </p>
 
       <Card className="w-full my-4">
@@ -77,7 +79,11 @@ function PracticeImpl({
         </div>
       </Card>
 
-      {canPractice ? (
+      {pending ? (
+        <Button block size="lg" onClick={() => onStart(pending.exercises)}>
+          {tf("pa_resume", { a: pending.a, b: pending.b })}
+        </Button>
+      ) : canPractice ? (
         <Button block size="lg" onClick={() => onStart(session)}>
           {tf("pa_practiceVerb", { n: session.length })}
         </Button>

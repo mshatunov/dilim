@@ -20,7 +20,7 @@ import { Coachmark } from "../components/Mascot";
 import { CheckpointPlayer } from "../components/CheckpointPlayer";
 import { QuestCard } from "../components/QuestCard";
 import { RepairSheet } from "../components/RepairSheet";
-import { pendingLesson } from "../lib/lessonSave";
+import { loadCheckpoint, pendingLesson } from "../lib/lessonSave";
 import { trailAccentPointCount } from "../lib/trail";
 
 // Serpentine zig-zag of the lesson nodes. Clamped to ±56 (was ±66) so the active
@@ -396,9 +396,11 @@ function HomeImpl({
   // The frontier section = the one holding the learner's current unfinished unit.
   const frontierSection = firstActionableUnitIdx >= 0 ? sectionOfUnit(firstActionableUnitIdx) : -1;
   // The checkpoint currently open (as an overlay), or null. Section index.
-  const [checkpoint, setCheckpoint] = useState<number | null>(null);
+  // A test cut off by a closed app opens again where it stopped.
+  const [cutOff] = useState(() => loadCheckpoint("checkpoint"));
+  const [checkpoint, setCheckpoint] = useState<number | null>(cutOff && cutOff.section < nSections ? cutOff.section : null);
   // Bumped on "Try again": a new attempt asks different questions.
-  const [attempt, setAttempt] = useState(0);
+  const [attempt, setAttempt] = useState(Number(cutOff?.seed.split(":")[2]) || 0);
   // Result banner after a checkpoint closes (so the learner sees the outcome on the
   // path even after the overlay dismisses). null = nothing to show.
   const [cpResult, setCpResult] = useState<{ section: number; passed: boolean } | null>(null);
@@ -579,6 +581,7 @@ function HomeImpl({
         <CheckpointPlayer
           key={`checkpoint-${checkpoint}-${attempt}`}
           items={buildCheckpointItems(course, checkpoint, `checkpoint:${checkpoint}:${attempt}`)}
+          seed={`checkpoint:${checkpoint}:${attempt}`}
           sectionIdx={checkpoint}
           variant="checkpoint"
           onExit={() => setCheckpoint(null)}

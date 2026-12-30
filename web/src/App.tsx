@@ -7,7 +7,7 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 import { applyTheme } from "./lib/theme";
 import { withTransition } from "./lib/transitions";
 import { track } from "./lib/analytics";
-import { pendingLesson } from "./lib/lessonSave";
+import { loadCheckpoint, pendingLesson, pendingPractice, PRACTICE_ID } from "./lib/lessonSave";
 import { Onboarding } from "./screens/Onboarding";
 import { Complete } from "./screens/Complete";
 
@@ -49,6 +49,13 @@ type Route =
   | { name: "lesson"; lesson: Lesson; exercises?: Exercise[]; isReview: boolean }
   | { name: "complete"; result: LessonResult; accuracy: number; isReview: boolean; unlocked: string[]; words: VocabItem[] };
 
+const practiceRoute = (exercises: Exercise[]): Route => ({
+  name: "lesson",
+  lesson: { id: PRACTICE_ID, unitId: "", index: 0, title: "Practice", kind: "phrases", estimatedMinutes: 4, newWords: [], exercises },
+  exercises,
+  isReview: true,
+});
+
 const Loading = () => (
   <div className="min-h-[60dvh] grid place-items-center" style={{ color: "var(--muted)" }} role="status">
     <div className="flex flex-col items-center gap-2">
@@ -80,8 +87,12 @@ function Shell() {
   const [route, setRoute] = useState<Route>(() => {
     if (!state.onboarded) return { name: "onboarding" };
     // iOS drops a backgrounded app, and an update reloads it: go back into the lesson.
-    const pending = pendingLesson(course, state.fromLang);
-    return pending?.auto ? { name: "lesson", lesson: pending.lesson, isReview: false } : { name: "tab", tab: "home" };
+    if (loadCheckpoint("placement")) return { name: "onboarding" };
+    if (loadCheckpoint("checkpoint")) return { name: "tab", tab: "home" }; // Home reopens it
+    const lesson = pendingLesson(course, state.fromLang);
+    const practice = pendingPractice(course, state.fromLang);
+    if (practice?.auto && !(lesson?.auto && lesson.at > practice.at)) return practiceRoute(practice.exercises);
+    return lesson?.auto ? { name: "lesson", lesson: lesson.lesson, isReview: false } : { name: "tab", tab: "home" };
   });
   const returningFromLesson = useRef(false);
 
@@ -168,23 +179,7 @@ function Shell() {
   const startLesson = (_unit: Unit, lesson: Lesson) =>
     withTransition(() => setRoute({ name: "lesson", lesson, isReview: false }));
   const startPractice = (exercises: Exercise[]) =>
-    withTransition(() =>
-      setRoute({
-        name: "lesson",
-        lesson: {
-          id: "practice",
-          unitId: "",
-          index: 0,
-          title: "Practice",
-          kind: "phrases",
-          estimatedMinutes: 4,
-          newWords: [],
-          exercises,
-        },
-        exercises,
-        isReview: true,
-      }),
-    );
+    withTransition(() => setRoute(practiceRoute(exercises)));
 
   const go = (tab: Tab) => withTransition(() => setRoute({ name: "tab", tab }));
   const openTopic = (topic: string) => withTransition(() => setRoute({ name: "tab", tab: "words", topic }));

@@ -155,7 +155,7 @@ const ONE_TAP = new Set(["select_image", "multiple_choice", "listen_choose", "ma
 // ---- The answering engine ---------------------------------------------------
 
 // The lesson container (LessonPlayer root) — focused for keyboard shortcuts.
-const lessonRoot = (page: Page) => page.locator("div[tabindex='-1']").first();
+const lessonRoot = (page: Page) => page.locator("main[tabindex='-1'], div[tabindex='-1']").first();
 
 // Dismiss the teach-step ("Meet these words") if it's showing. New-word lessons
 // with no crown open on it; already-crowned or review lessons skip it. The teach

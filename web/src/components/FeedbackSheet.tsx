@@ -2,6 +2,7 @@ import { useEffect, useId, useRef } from "react";
 import { t, tf } from "../domain/i18n";
 import { FEEDBACK_EMAIL } from "../lib/config";
 import { Button } from "./ui";
+import { useTabTrap } from "../lib/keys";
 
 // Injected by Vite `define` (see vite.config.ts). Declared locally — the build
 // stamp is only referenced here (mirrors Profile.tsx's local declaration).
@@ -46,6 +47,8 @@ export function FeedbackSheet({ unitsCompleted, onClose }: { unitsCompleted: num
   const sheetRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
   const formUrl = formHref(unitsCompleted);
+
+  useTabTrap(sheetRef);
 
   // Focus the sheet on mount; restore focus to the opener on close.
   useEffect(() => {

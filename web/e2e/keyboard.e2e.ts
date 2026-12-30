@@ -5,6 +5,7 @@ import {
   bootApp,
   withCompletedLesson,
   passTeachStep,
+  answerChoiceWrong,
   pressInLesson,
   unit1,
 } from "./helpers";
@@ -51,4 +52,52 @@ test("keyboard-only: 1-4 selects, Enter checks + continues through choice exerci
   // requirement: after a route change from a lesson, focus lands on the heading.
   const home = page.locator("main h1");
   await expect(home).toBeFocused();
+});
+
+const openLesson = async (page: import("@playwright/test").Page) => {
+  await seedProgress(page, withCompletedLesson(unit1.lessons[0].id));
+  await bootApp(page);
+  await page.getByRole("button", { name: new RegExp(unit1.lessons[0].title) }).first().click();
+  await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuetext", /^Question 1 /);
+};
+
+test("Enter presses the focused control: an option, the tips, the cross", async ({ page }) => {
+  await openLesson(page);
+  await page.getByRole("button", { name: "Tips" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("dialog")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+
+  await page.locator(".q-enter .grid button").first().focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByText(/^(Correct!|Answer:)$/)).toBeVisible();
+  await page.keyboard.press("Enter"); // focus is back in the lesson
+  await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuetext", /^Question 2 /);
+
+  await page.getByRole("button", { name: "Quit lesson" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main h1")).toBeFocused();
+});
+
+test("after a wrong answer with the mouse, Enter goes on", async ({ page }) => {
+  await openLesson(page);
+  await answerChoiceWrong(page, unit1.lessons[0].exercises[0]);
+  await page.keyboard.press("Enter");
+  await expect(page.getByRole("progressbar")).toHaveAttribute("aria-valuetext", /^Question 2 /);
+});
+
+test("letters typed into an answer are not shortcuts", async ({ page }) => {
+  const lesson = unit1.lessons.find((l) => l.exercises.some((e) => e.type === "type_answer"))!;
+  const at = lesson.exercises.findIndex((e) => e.type === "type_answer");
+  await seedProgress(page, withCompletedLesson(lesson.id));
+  await page.addInitScript((save) => localStorage.setItem("dilim.lesson.v1", save), JSON.stringify({
+    lessonId: lesson.id, lang: "en", baseIds: lesson.exercises.map((e) => e.id).join(), items: lesson.exercises, idx: at,
+    mistakeCount: 0, mistakes: [], tally: [], requeued: [], heartSafe: false, at: Date.now(),
+  }));
+  await bootApp(page);
+  await page.getByRole("textbox").click();
+  await page.keyboard.type("r?1");
+  await expect(page.getByRole("textbox")).toHaveValue("r?1");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
 });

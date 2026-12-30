@@ -24,10 +24,14 @@ import { Mascot } from "./Mascot";
 import { Button } from "./ui";
 import { confetti, tone, haptic } from "./effects";
 import { CHOICE_TYPES, ONE_TAP_TYPES, useAutoAdvance } from "../lib/choice";
+import { keyTarget, useKeepFocus } from "../lib/keys";
+import { clearCheckpoint, loadCheckpoint, saveCheckpoint, type CheckpointSave } from "../lib/lessonSave";
 
 
 interface Props {
   items: Exercise[];
+  seed: string; // what `items` were built from: an interrupted test resumes only on the same questions
+  results?: CheckpointSave["results"]; // placement: the sections already done, kept with the save
   // 0-based section index this assessment covers, for the header/result copy.
   sectionIdx: number;
   // Result screen title/intro. `placement` reframes copy slightly (a placement rung
@@ -39,12 +43,16 @@ interface Props {
   onDone: (passed: boolean, correct: number, total: number) => void;
 }
 
-export function CheckpointPlayer({ items, sectionIdx, variant = "checkpoint", onExit, onDone }: Props) {
-  const [idx, setIdx] = useState(0);
+export function CheckpointPlayer({ items, seed, results = [], sectionIdx, variant = "checkpoint", onExit, onDone }: Props) {
+  const [saved] = useState(() => {
+    const s = loadCheckpoint(variant);
+    return s?.seed === seed && s.idx < items.length ? s : null;
+  });
+  const [idx, setIdx] = useState(saved?.idx ?? 0);
   const [phase, setPhase] = useState<"input" | "correct" | "wrong">("input");
   const [answer, setAnswer] = useState<Answer>("");
   const [ready, setReady] = useState(false);
-  const [correct, setCorrect] = useState(0);
+  const [correct, setCorrect] = useState(saved?.correct ?? 0);
   const [finished, setFinished] = useState(false);
   const [autoNext, setAutoNext] = useState(false);
   const [forced, setForced] = useState<{ i: number; nonce: number } | undefined>();
@@ -72,8 +80,20 @@ export function CheckpointPlayer({ items, sectionIdx, variant = "checkpoint", on
   const verdictText = vSpace > 0 ? verdictRaw.slice(vSpace + 1) : verdictRaw;
 
   const quit = () => {
-    if (confirm(t("ckpt_quitConfirm"))) onExit();
+    if (!confirm(t("ckpt_quitConfirm"))) return;
+    clearCheckpoint();
+    onExit();
   };
+
+  // Decided: the last question, or the pass mark is out of reach.
+  const over = idx + 1 >= total || idx + 1 - correct > total - passThreshold(total);
+
+  // iOS drops a backgrounded app: keep the place after every answer.
+  useEffect(() => {
+    if (finished || (phase !== "input" && over)) return;
+    saveCheckpoint({ variant, section: sectionIdx, seed, idx: phase === "input" ? idx : idx + 1, correct, results, at: Date.now() });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [idx, phase, finished]);
 
   const onCheck = () => {
     if (phase !== "input" || !readyRef.current) return;
@@ -85,8 +105,8 @@ export function CheckpointPlayer({ items, sectionIdx, variant = "checkpoint", on
   };
 
   const onContinue = () => {
-    // Stop early once the pass mark is out of reach.
-    if (idx + 1 >= total || idx + 1 - correct > total - passThreshold(total)) {
+    if (over) {
+      clearCheckpoint();
       // Placement rungs are ADAPTIVE and internal — the per-rung score is never
       // shown to the learner (the orchestrator decides escalate/stop and owns the
       // single final "Starting at Unit N" screen). A section checkpoint, by
@@ -116,6 +136,8 @@ export function CheckpointPlayer({ items, sectionIdx, variant = "checkpoint", on
         quit();
         return;
       }
+      const on = keyTarget(e);
+      if (e.key === "Enter" ? on === "control" : on === "field") return;
       if (e.key === "Enter") {
         e.preventDefault();
         if (phase === "input") onCheck();
@@ -138,6 +160,8 @@ export function CheckpointPlayer({ items, sectionIdx, variant = "checkpoint", on
     setForced(undefined);
     if (!finished) rootRef.current?.focus();
   }, [idx, finished]);
+
+  useKeepFocus(rootRef, [phase, answer]);
 
   // Stop any in-flight TTS on unmount so audio doesn't bleed into the next screen.
   useEffect(() => () => stopSpeaking(), []);
@@ -275,7 +299,7 @@ export function CheckpointPlayer({ items, sectionIdx, variant = "checkpoint", on
         {phase === "input" ? (
           <>
             {!ONE_TAP_TYPES.has(ex.type) && <Button block size="lg" disabled={!ready} onClick={onCheck}>{t("lp_check")}</Button>}
-            <button onClick={() => setPhase("wrong")} className="block mx-auto mt-2 px-4 py-2 text-sm font-extrabold" style={{ color: "var(--muted)" }}>
+            <button onClick={() => setPhase("wrong")} className="block mx-auto mt-2 px-4 min-h-[44px] text-sm font-extrabold" style={{ color: "var(--muted)" }}>
               {t("ckpt_dontKnow")}
             </button>
           </>

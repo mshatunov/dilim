@@ -16,6 +16,7 @@ import { nextCombo, comboVisible } from "../lib/combo";
 import { track } from "../lib/analytics";
 import { clearLesson, exerciseIds, isRepeat, loadLesson, markLessonLeft, questionNo, saveLesson } from "../lib/lessonSave";
 import { CHOICE_TYPES, ONE_TAP_TYPES, useAutoAdvance } from "../lib/choice";
+import { keyTarget, useKeepFocus, useTabTrap } from "../lib/keys";
 
 interface Props {
   lesson: Lesson;
@@ -36,7 +37,7 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
   // The unit rule explains phrases; next to a single mistyped word it is only noise.
   const grammarSnippet = unit && lesson.kind === "phrases" ? pick(unit.grammar, unit.grammarRu) : undefined;
   const baseIds = useMemo(() => exerciseIds(baseItems), [baseItems]);
-  const [saved] = useState(() => (isReview ? null : loadLesson<Mistake>(lesson.id, state.fromLang, baseIds)));
+  const [saved] = useState(() => loadLesson<Mistake>(lesson.id, state.fromLang, baseIds));
 
   // Teach phase: meet the new words BEFORE the first graded exercise. Gated to a
   // lesson's first encounter (new words present AND no crown yet) so reviews and
@@ -66,7 +67,7 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
     seededFrom.current = baseItems;
     setItems(baseItems);
   }, [baseItems]);
-  const [idx, setIdx] = useState(saved?.idx ?? 0);
+  const [idx, setIdx] = useState(saved ? Math.min(saved.idx, saved.items.length - 1) : 0);
   const [answer, setAnswer] = useState<Answer>("");
   const [ready, setReady] = useState(false);
   // Latest answer/ready mirrored into refs so the keydown handler (registered in an
@@ -82,7 +83,7 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
   const [combo, setCombo] = useState(saved?.combo ?? 0);
   const [autoNext, setAutoNext] = useState(false); // answered by one tap: a right answer moves on by itself
   const [hearts, setHearts] = useState(state.hearts.current);
-  const [showReview, setShowReview] = useState(false);
+  const [showReview, setShowReview] = useState(!!saved && saved.idx >= saved.items.length);
   const [showTips, setShowTips] = useState(false);
   const [outOfHearts, setOutOfHearts] = useState(false);
   const [forced, setForced] = useState<{ i: number; nonce: number } | undefined>();
@@ -93,13 +94,13 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
   const requeued = useRef<Set<string>>(new Set(saved?.requeued)); // base ids already re-queued once (cap 1/item)
   const nonce = useRef(0);
   const finished = useRef(false);
-  const lessonRef = useRef<HTMLDivElement>(null);
+  const lessonRef = useRef<HTMLElement>(null);
 
   // Save on every answer: an answered question is behind the learner even if the app
   // closes before the next one opens.
   useEffect(() => {
     const at = phase === "input" ? idx : idx + 1;
-    if (isReview || teaching || finished.current || at >= items.length) return;
+    if (teaching || showReview || finished.current || (at >= items.length && mistakeList.current.length === 0)) return;
     saveLesson<Mistake>({
       lessonId: lesson.id, lang: state.fromLang, baseIds, items, idx: at, mistakeCount, heartSafe, combo,
       mistakes: mistakeList.current, tally: [...tally.current], requeued: [...requeued.current], at: Date.now(),
@@ -124,9 +125,8 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
   const showGrammarHint = phase === "wrong" && GRAMMAR_TYPES.has(ex.type) && !!grammarSnippet;
 
   const quit = () => {
-    // A lesson is saved, so leaving costs nothing and needs no question. Practice is not.
-    if (isReview && !confirm(t("lp_quitConfirm"))) return;
-    if (!isReview) markLessonLeft();
+    // Everything is saved, so leaving costs nothing and needs no question.
+    markLessonLeft(lesson.id);
     onExit();
   };
 
@@ -221,7 +221,7 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
   const finish = (failed: boolean) => {
     if (finished.current) return;
     finished.current = true;
-    if (!isReview) clearLesson();
+    clearLesson(lesson.id);
     const perfect = mistakeCount === 0 && !failed;
     // Telemetry signals captured INSIDE the commit (where both the pre- and
     // post-completion state are visible) so streak-milestone / streak-loss can be
@@ -282,12 +282,15 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
     const el = lessonRef.current;
     if (!el) return;
     const h = (e: KeyboardEvent) => {
+      if (e.defaultPrevented) return; // Escape has just closed the tips, not the lesson
       if (e.key === "Escape") {
         e.preventDefault();
         quit();
         return;
       }
       if (showReview || teaching || outOfHearts) return;
+      const on = keyTarget(e);
+      if (e.key === "Enter" ? on === "control" : on === "field") return;
       if (e.key === "?" && unit) {
         e.preventDefault();
         setShowTips((v) => !v);
@@ -322,6 +325,8 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
     if (!teaching && !showReview) lessonRef.current?.focus();
   }, [idx, teaching, showReview]);
 
+  useKeepFocus(lessonRef, [phase, answer]);
+
   // Stop any in-flight TTS when the player unmounts (exit, completion, route
   // change) so an Azerbaijani phrase doesn't keep playing over the next screen.
   useEffect(() => () => stopSpeaking(), []);
@@ -346,7 +351,7 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
   }
 
   return (
-    <div ref={lessonRef} tabIndex={-1} className="max-w-[480px] mx-auto h-dvh flex flex-col px-4 py-3 outline-none">
+    <main ref={lessonRef} tabIndex={-1} className="max-w-[480px] mx-auto h-dvh flex flex-col px-4 py-3 outline-none">
       {/* top bar */}
       <div className="flex items-center gap-3 mb-5 pt-[env(safe-area-inset-top)]">
         <button onClick={quit} aria-label={t("lp_quitAria")} className="w-11 h-11 -ml-3 shrink-0 grid place-items-center text-2xl" style={{ color: "var(--muted)" }}>✕</button>
@@ -370,6 +375,7 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
         {comboVisible(combo) && (
           <div
             key={combo}
+            role="img"
             aria-label={tf("lp_comboAria", { n: combo })}
             className="wf4-combo shrink-0 inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 font-display font-extrabold text-sm tabular-nums"
             style={{ background: "var(--gold-soft)", color: "var(--gold-text)" }}
@@ -382,9 +388,11 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
           <button onClick={() => setShowTips(true)} aria-label={t("lp_tips")} className="w-11 h-11 -mx-2 shrink-0 grid place-items-center text-xl" style={{ color: "var(--sky)" }}>💡</button>
         )}
         {!isReview && (
-          <div aria-live="polite" aria-atomic="true" aria-label={`${hearts} ${t("lp_heartsLeft")}`} className="font-extrabold text-sm" style={{ color: "var(--danger)" }}>❤️ {hearts}</div>
+          <div aria-live="polite" aria-atomic="true" className="font-extrabold text-sm" style={{ color: "var(--danger-text)" }}>
+            <span role="img" aria-label={tf("lp_heartsLeft", { n: hearts })}>❤️ {hearts}</span>
+          </div>
         )}
-        {isReview && <div className="font-extrabold text-sm" style={{ color: "var(--sky-text)" }} aria-label={t("lp_practiceMode")}>🔁</div>}
+        {isReview && <div role="img" className="font-extrabold text-sm" style={{ color: "var(--sky-text)" }} aria-label={t("lp_practiceMode")}>🔁</div>}
       </div>
 
       {/* exercise — scrolls independently so the Check footer stays in view on
@@ -405,6 +413,7 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
             readyRef.current = r;
             if (submit) onCheck();
           }}
+          onSkip={onContinue}
         />
         </div>
       </div>
@@ -466,10 +475,10 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
           baseItems={baseItems}
           seed={lesson.id}
           onEarned={onHeartEarned}
-          onClose={onExit}
+          onClose={quit}
         />
       )}
-    </div>
+    </main>
   );
 }
 
@@ -486,7 +495,7 @@ function TeachStep({
   onQuit: () => void;
 }) {
   const cards = useMemo(() => shuffle(words, makeRng(hashSeed(seed + ":teach"))), [words, seed]);
-  const rootRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
   // Autoplay the first word and focus the container on mount.
   useEffect(() => {
     rootRef.current?.focus();
@@ -495,7 +504,7 @@ function TeachStep({
   }, [cards]);
 
   return (
-    <div
+    <main
       ref={rootRef}
       tabIndex={-1}
       className="max-w-[480px] mx-auto h-dvh flex flex-col px-5 py-6 outline-none"
@@ -503,7 +512,7 @@ function TeachStep({
         if (e.key === "Escape") {
           e.preventDefault();
           onQuit();
-        } else if (e.key === "Enter") {
+        } else if (e.key === "Enter" && keyTarget(e) === "page") {
           e.preventDefault();
           onDone();
         }
@@ -524,8 +533,8 @@ function TeachStep({
             style={{ background: "var(--card)", borderColor: "var(--line)", borderBottomWidth: 4 }}
           >
             <span className="text-4xl leading-none shrink-0" aria-hidden>{w.emoji ?? "🔤"}</span>
-            <span className="min-w-0">
-              <span className="block font-display text-xl font-extrabold" style={{ color: "var(--ink)" }}>{w.az}</span>
+            <span className="min-w-0 [overflow-wrap:anywhere]">
+              <span lang="az" className="block font-display text-xl font-extrabold" style={{ color: "var(--ink)" }}>{w.az}</span>
               <span className="block text-sm" style={{ color: "var(--muted)" }}>{pick(w.en, w.ru)}</span>
             </span>
             <span className="ml-auto text-2xl shrink-0" style={{ color: "var(--sky)" }} aria-hidden>🔊</span>
@@ -533,7 +542,7 @@ function TeachStep({
         ))}
       </div>
       <Button block size="lg" className="mt-4 mb-[env(safe-area-inset-bottom)]" onClick={onDone}>{t("teach_gotIt")}</Button>
-    </div>
+    </main>
   );
 }
 
@@ -554,6 +563,8 @@ function OutOfHeartsSheet({
   const [nextIn, setNextIn] = useState(() => P.timeToNextHeartMs(state));
   const sheetRef = useRef<HTMLDivElement>(null);
   const canAffordGems = state.gems >= P.CONFIG.heartRefillGems;
+
+  useTabTrap(sheetRef);
 
   // Live "next heart in mm:ss" countdown for the Wait option.
   useEffect(() => {
@@ -647,6 +658,7 @@ function MiniReview({ items, onDone, onQuit }: { items: Exercise[]; onDone: () =
     rootRef.current?.focus();
     return () => stopSpeaking();
   }, [idx]);
+  useKeepFocus(rootRef, [phase, answer]);
 
   const [right, setRight] = useState(false);
   const [autoNext, setAutoNext] = useState(false);
@@ -684,7 +696,7 @@ function MiniReview({ items, onDone, onQuit }: { items: Exercise[]; onDone: () =
       className="fixed inset-0 z-[60] flex flex-col max-w-[480px] mx-auto px-4 py-3 outline-none"
       style={{ background: "var(--surface)" }}
       onKeyDown={(e) => {
-        if (e.key === "Enter") {
+        if (e.key === "Enter" && keyTarget(e) !== "control") {
           e.preventDefault();
           if (phase === "input") check();
           else next();
