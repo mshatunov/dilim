@@ -81,9 +81,11 @@ function parseLink(v: unknown): CloudLink | undefined {
   return { userId: v.userId, revision: v.revision as number, base, ...(pending.length > 0 && { pending }) };
 }
 
-// "Reset all progress" keeps the account link: that is how erasing reaches the account.
-export function resetState(prev: ProgressState): ProgressState {
-  return prev.cloud ? { ...freshState(), cloud: prev.cloud } : freshState();
+// "Reset all progress" while signed in keeps the account link: that is how erasing
+// reaches the account. Signed out it drops the link, or the next sign-in would take the
+// empty state for a change made since the last sync and erase the account's copy.
+export function resetState(prev: ProgressState, signedIn: boolean): ProgressState {
+  return signedIn && prev.cloud ? { ...freshState(), cloud: prev.cloud } : freshState();
 }
 
 // Deep-merge a parsed blob onto a fresh state so a single missing/corrupt

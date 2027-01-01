@@ -81,16 +81,20 @@ describe("parseContent", () => {
 });
 
 describe("resetState", () => {
-  it("keeps the account link", () => {
+  it("keeps the account link while signed in", () => {
     const s = linked();
     s.gems = 1;
-    const reset = resetState(s);
+    const reset = resetState(s, true);
     expect(reset.cloud).toEqual(s.cloud);
     expect(reset.onboarded).toBe(false);
     expect(reset.gems).toBe(freshState().gems);
   });
 
+  it("drops the account link when signed out", () => {
+    expect(resetState(linked(), false)).not.toHaveProperty("cloud");
+  });
+
   it("is a plain fresh state when not linked", () => {
-    expect(resetState(freshState())).not.toHaveProperty("cloud");
+    expect(resetState(freshState(), true)).not.toHaveProperty("cloud");
   });
 });

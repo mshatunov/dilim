@@ -24,7 +24,10 @@ afterEach(() => {
 describe("signIn", () => {
   it("leaves for Google on the web", async () => {
     await createCloud().signIn();
-    expect(auth.signInWithOAuth).toHaveBeenCalledWith({ provider: "google", options: { redirectTo: location.origin + "/" } });
+    expect(auth.signInWithOAuth).toHaveBeenCalledWith({
+      provider: "google",
+      options: { redirectTo: location.origin + "/", queryParams: { prompt: "select_account" } },
+    });
     expect(auth.exchangeCodeForSession).not.toHaveBeenCalled();
   });
 
@@ -34,7 +37,7 @@ describe("signIn", () => {
     await createCloud().signIn();
     expect(auth.signInWithOAuth).toHaveBeenCalledWith({
       provider: "google",
-      options: { redirectTo: "dilim://auth", skipBrowserRedirect: true },
+      options: { redirectTo: "dilim://auth", skipBrowserRedirect: true, queryParams: { prompt: "select_account" } },
     });
     expect(post).toHaveBeenCalledWith({ type: "authorize", url: "https://x.supabase.co/auth/v1/authorize?a=1" });
     expect(auth.exchangeCodeForSession).toHaveBeenCalledWith("abc");

@@ -146,7 +146,7 @@ function device(backend: Backend, initial: ProgressState = started(), disk: Disk
       api.commit((s) => void completeLesson(s, lesson));
     },
     reset() {
-      act(() => hook.result.current.setState(resetState));
+      act(() => hook.result.current.setState((prev) => resetState(prev, hook.result.current.cloud.signedIn)));
     },
     // Wait for the sync that starts on boot.
     async ready() {
@@ -385,6 +385,30 @@ describe("useCloudSync", () => {
     await b.sync();
     expect(lessons(b.state)).toEqual({});
     expect(b.state.xp.total).toBe(0);
+  });
+
+  it.each([
+    ["at once", false],
+    ["after a new lesson", true],
+  ])("gives the account back when a reset was made signed out (sign-in %s)", async (_name, playOn) => {
+    const backend = new Backend();
+    const d = await device(backend).ready();
+    d.play("a");
+    await d.sync();
+    await act(() => d.cloud.signOut());
+    d.reset();
+    expect(lessons(d.state)).toEqual({});
+    const expected: Record<string, number> = { a: 1 };
+    if (playOn) {
+      d.commit((s) => void (s.onboarded = true));
+      d.play("b");
+      expected.b = 1;
+    }
+    d.client.user = { id: "u1", email: "one@example.test" };
+    await d.sync();
+    expect(d.cloud.status).toBe("synced");
+    expect(lessons(backend.row()!.data)).toEqual(expected);
+    expect(lessons(d.state)).toEqual(expected);
   });
 
   it("deletes the account, keeps local progress and writes nothing after", async () => {

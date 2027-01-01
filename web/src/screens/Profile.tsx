@@ -26,7 +26,9 @@ const HEATMAP_WEEKS = 12;
 const HEATMAP_DAYS = HEATMAP_WEEKS * 7;
 
 function ProfileImpl() {
-  const { state, course, commit, resetAll } = useApp();
+  const { state, course, commit, resetAll, cloud } = useApp();
+  // What a reset erases depends on the session (see resetState).
+  const eraseConfirm = !CLOUD || !state.cloud ? "pr_eraseConfirm" : cloud?.signedIn ? "pr_eraseConfirmSynced" : "pr_eraseConfirmSignedOut";
   const stats = P.lexemeStats(state);
   const progress = P.courseProgress(state, course.units);
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -220,7 +222,7 @@ function ProfileImpl() {
           className="mt-2"
           style={{ color: "var(--danger)", borderColor: "#f3c9c9" }}
           onClick={() => {
-            if (confirm(t(CLOUD && state.cloud ? "pr_eraseConfirmSynced" : "pr_eraseConfirm"))) resetAll();
+            if (confirm(t(eraseConfirm))) resetAll();
           }}
         >
           {t("pr_reset")}

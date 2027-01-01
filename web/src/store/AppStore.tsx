@@ -136,13 +136,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     return cleanup;
   }, []);
 
+  const cloud = useCloud(state, setState);
+  const signedIn = cloud?.signedIn ?? false;
+
   const resetAll = useCallback(() => {
     clearProgress();
     clearLesson();
-    setState(resetState);
-  }, [setState]);
-
-  const cloud = useCloud(state, setState);
+    setState((prev) => resetState(prev, signedIn));
+  }, [setState, signedIn]);
 
   const value = useMemo<AppContextValue>(
     () => ({ state, course, lexemeIndex, commit, resetAll, cloud }),

@@ -4,6 +4,9 @@ import { createClient } from "@supabase/supabase-js";
 import { isNative, NATIVE_REDIRECT, nativeAuthorize } from "./native";
 import type { CloudApi, SaveResult } from "../store/syncEngine";
 
+// Always let the learner pick the account: otherwise Google silently reuses the last one.
+const queryParams = { prompt: "select_account" };
+
 export function createCloud(): CloudApi {
   const client = createClient(import.meta.env.VITE_SUPABASE_URL, import.meta.env.VITE_SUPABASE_KEY, {
     auth: { flowType: "pkce", storageKey: "dilim.auth", detectSessionInUrl: true },
@@ -16,7 +19,7 @@ export function createCloud(): CloudApi {
   const signInNative = async () => {
     const { data, error } = await client.auth.signInWithOAuth({
       provider: "google",
-      options: { redirectTo: NATIVE_REDIRECT, skipBrowserRedirect: true },
+      options: { redirectTo: NATIVE_REDIRECT, skipBrowserRedirect: true, queryParams },
     });
     if (error) throw error;
     const back = await nativeAuthorize(data.url);
@@ -43,7 +46,7 @@ export function createCloud(): CloudApi {
       if (isNative()) return signInNative();
       const { error } = await client.auth.signInWithOAuth({
         provider: "google",
-        options: { redirectTo: location.origin + import.meta.env.BASE_URL },
+        options: { redirectTo: location.origin + import.meta.env.BASE_URL, queryParams },
       });
       if (error) throw error;
     },
