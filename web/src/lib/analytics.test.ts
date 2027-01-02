@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
   track,
+  trackActiveDay,
   flushQueue,
   eventPath,
   cohortDay,
@@ -10,6 +11,8 @@ import {
   type AnalyticsEvent,
   type Deps,
 } from "./analytics";
+
+const TARGET = { url: "https://db.test", key: "pk" };
 
 // A fresh in-memory Storage per test (never touches the real localStorage), plus a
 // spyable fetch that records every URL and resolves — so NO network ever happens.
@@ -26,7 +29,7 @@ function harness(over: Partial<Deps> = {}) {
   const storage = makeStorage();
   const fetch = vi.fn(() => Promise.resolve());
   const restore = __setDeps({
-    site: "dilimtest",
+    target: TARGET,
     storage,
     fetch: fetch as unknown as Deps["fetch"],
     isOnline: () => true,
@@ -82,7 +85,7 @@ describe("eventPath — coarse, PII-free event names", () => {
     expect(eventPath({ name: "words_screen_open" })).toBe("words_screen_open");
   });
 
-  it("never emits a path beginning with '/' (GoatCounter rejects that on events)", () => {
+  it("only emits names the database accepts", () => {
     const samples: AnalyticsEvent[] = [
       { name: "app_open", cohortDay: 1 },
       { name: "lesson_complete", unitIndex: 0, firstEver: true, perfect: false },
@@ -90,16 +93,16 @@ describe("eventPath — coarse, PII-free event names", () => {
       { name: "freeze_bought" },
       { name: "streak_milestone", days: 7 },
     ];
-    for (const e of samples) expect(eventPath(e).startsWith("/")).toBe(false);
+    for (const e of samples) expect(eventPath(e)).toMatch(/^[a-z0-9_]{1,64}$/);
   });
 });
 
 describe("track — CI-safe no-op when env unset (AC1)", () => {
-  it("does nothing (no fetch, no storage write) when site is undefined", () => {
+  it("does nothing (no fetch, no storage write) without the cloud keys", () => {
     const storage = makeStorage();
     const fetch = vi.fn(() => Promise.resolve());
     cleanup = __setDeps({
-      site: undefined,
+      target: undefined,
       storage,
       fetch: fetch as unknown as Deps["fetch"],
       isOnline: () => true,
@@ -113,16 +116,41 @@ describe("track — CI-safe no-op when env unset (AC1)", () => {
 });
 
 describe("track — online sends immediately (AC2)", () => {
-  it("fires a fire-and-forget GET to the GoatCounter count endpoint with e=true", () => {
+  it("posts only the event name", () => {
     const h = harness();
     cleanup = h.restore;
     track({ name: "lesson_complete", unitIndex: 2, firstEver: false, perfect: false });
     expect(h.fetch).toHaveBeenCalledTimes(1);
     const [url, init] = h.fetch.mock.calls[0] as unknown as [string, RequestInit];
-    expect(url).toContain("https://dilimtest.goatcounter.com/count");
-    expect(url).toContain("p=lesson_complete_u3");
-    expect(url).toContain("e=true");
-    expect(init).toMatchObject({ mode: "no-cors", keepalive: true });
+    expect(url).toBe("https://db.test/rest/v1/rpc/track_event");
+    expect(init).toMatchObject({ method: "POST", keepalive: true, body: '{"p_event":"lesson_complete_u3"}' });
+  });
+
+  it("calls fetch bare, as browsers require", () => {
+    const fetch = vi.fn(function () { return Promise.resolve(); });
+    const h = harness({ fetch });
+    cleanup = h.restore;
+    track({ name: "feedback_open" });
+    expect(fetch.mock.contexts).toEqual([undefined]);
+  });
+
+  it("queues again when the request never reached the server", async () => {
+    const h = harness({ fetch: () => Promise.reject(new Error("blocked")) });
+    cleanup = h.restore;
+    track({ name: "feedback_open" });
+    await vi.waitFor(() => expect(JSON.parse(h.storage.dump() || "{}").queue).toEqual(["feedback_open"]));
+  });
+
+  it("counts a device once per day", () => {
+    let today = "2026-07-02";
+    const h = harness({ today: () => today });
+    cleanup = h.restore;
+    trackActiveDay();
+    trackActiveDay();
+    expect(h.fetch).toHaveBeenCalledTimes(1);
+    today = "2026-07-03";
+    trackActiveDay();
+    expect(h.fetch).toHaveBeenCalledTimes(2);
   });
 
   it("does not queue when the send succeeds online", () => {
@@ -242,7 +270,7 @@ describe("cohortDay — local D1/D7 bookkeeping, no raw date sent", () => {
     const storage = makeStorage();
     storage.setItem("dilim.meta.v1", JSON.stringify({ firstOpenDate: "2026-07-01" }));
     // day after → cohortDay 2; a week later → 7
-    cleanup = __setDeps({ site: "dilimtest", storage, isOnline: () => true, today: () => "2026-07-02" });
+    cleanup = __setDeps({ target: TARGET, storage, isOnline: () => true, today: () => "2026-07-02" });
     expect(cohortDay()).toBe(2);
     __setDeps({ today: () => "2026-07-07" });
     expect(cohortDay()).toBe(7);

@@ -14,6 +14,18 @@ Supabase (Postgres + Auth) that keeps one progress blob per signed-in user. Ther
 8. `delete_account()` removes the caller's auth user; the progress row goes with it.
 9. Offline or on errors the app stays local and tries again later.
 
+## Feedback and usage counters
+
+Both are anonymous and work without an account. Clients can only call two functions; nobody can read the tables through the API. Read them in the dashboard (**Table Editor** or **SQL Editor**).
+
+- `send_feedback(kind, message, context)` adds a row to `public.feedback`: `idea` from the feedback form, `mistake` from "Found a mistake" on a question (the context holds the question, the right answer and the learner's answer). At most 500 rows a day.
+- `track_event(event)` adds 1 to today's row in `public.usage_daily`. `active_day` counts devices that opened the app that day; `app_open_d1` and `app_open_d7` are opens on the first and seventh day.
+
+```sql
+select created_at, kind, message, context from public.feedback order by id desc limit 50;
+select day, event, count from public.usage_daily order by day desc, count desc;
+```
+
 ## Run locally
 
 Needs Docker and Node.js 22+. In this folder:

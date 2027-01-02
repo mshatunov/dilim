@@ -266,8 +266,14 @@ export async function questionTotal(page: Page): Promise<number> {
 export async function playLessonCorrectly(page: Page, lesson: Lesson): Promise<void> {
   await passTeachStep(page);
   for (const ex of lesson.exercises) {
+    const asked = await page.getByRole("progressbar").getAttribute("aria-valuetext");
     await answerCorrectly(page, ex);
-    if (!ONE_TAP.has(ex.type)) await clickCheck(page);
+    if (ONE_TAP.has(ex.type)) {
+      // A right answer moves on by itself: wait for the next question or the result.
+      await expect(page.locator(`[role="progressbar"][aria-valuetext="${asked}"]`)).toHaveCount(0);
+      continue;
+    }
+    await clickCheck(page);
     await clickContinue(page);
   }
   // A clean run may still surface the mistakes-review only if there were misses;

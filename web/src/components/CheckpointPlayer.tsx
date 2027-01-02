@@ -20,6 +20,7 @@ import { stopSpeaking } from "../domain/audio";
 import { isPass, passThreshold } from "../domain/checkpoint";
 import { t, tf } from "../domain/i18n";
 import { ExerciseView } from "./ExerciseView";
+import { ReportMistake } from "./ReportMistake";
 import { Mascot } from "./Mascot";
 import { Button } from "./ui";
 import { confetti, tone, haptic } from "./effects";
@@ -55,6 +56,7 @@ export function CheckpointPlayer({ items, seed, results = [], sectionIdx, varian
   const [correct, setCorrect] = useState(saved?.correct ?? 0);
   const [finished, setFinished] = useState(false);
   const [autoNext, setAutoNext] = useState(false);
+  const [reporting, setReporting] = useState(false);
   const [forced, setForced] = useState<{ i: number; nonce: number } | undefined>();
   // Mirror answer/ready into refs so the keydown handler grades the freshest value
   // (matches LessonPlayer — multi-tile word banks need the current answer).
@@ -124,7 +126,7 @@ export function CheckpointPlayer({ items, seed, results = [], sectionIdx, varian
     setReady(false);
   };
 
-  useAutoAdvance(phase === "correct" && !finished && autoNext, onContinue);
+  useAutoAdvance(phase === "correct" && !finished && autoNext && !reporting, onContinue);
 
   // keyboard: Esc quit · Enter check/continue · 1-4 pick (choice types only).
   useEffect(() => {
@@ -252,7 +254,10 @@ export function CheckpointPlayer({ items, seed, results = [], sectionIdx, varian
       <div className="flex-1 overflow-y-auto overflow-x-hidden">
         {/* Keyed: every question slides in, so it is clear a new one has started. */}
         <div key={ex.id} className="q-enter">
-        <p className="m-0 mb-1 text-[12px] font-extrabold" style={{ color: "var(--muted)" }}>{tf("lp_question", { a: idx + 1, b: total })}</p>
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <p className="m-0 text-[12px] font-extrabold" style={{ color: "var(--muted)" }}>{tf("lp_question", { a: idx + 1, b: total })}</p>
+          <ReportMistake ex={ex} answer={answer} wrong={phase === "wrong"} open={reporting} setOpen={setReporting} />
+        </div>
         <ExerciseView
           ex={ex}
           phase={phase}

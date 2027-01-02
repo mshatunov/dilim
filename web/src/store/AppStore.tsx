@@ -14,7 +14,7 @@ import { useCloudSync, useNoCloud, type CloudSync } from "./useCloudSync";
 import { CLOUD } from "../lib/config";
 import { clearLesson } from "../lib/lessonSave";
 import { syncNativeReminder } from "../lib/native";
-import { initAnalytics, track, cohortDay } from "../lib/analytics";
+import { initAnalytics, track, cohortDay, trackActiveDay } from "../lib/analytics";
 
 interface AppContextValue {
   state: ProgressState;
@@ -133,6 +133,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     const cleanup = initAnalytics();
     track({ name: "app_open", cohortDay: cohortDay() });
+    trackActiveDay();
     return cleanup;
   }, []);
 

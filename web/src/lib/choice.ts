@@ -6,8 +6,9 @@ export const CHOICE_TYPES = new Set<Exercise["type"]>(["select_image", "multiple
 // No Check button: the last tap is the answer. Matching ends when every pair is found.
 export const ONE_TAP_TYPES = new Set<Exercise["type"]>([...CHOICE_TYPES, "match_pairs"]);
 
-// Long enough to see the green tile and hear the word. A mistake waits for the learner.
-export const AUTO_ADVANCE_MS = 1200;
+// Just long enough to see the green tile; the word may finish over the next question.
+// A mistake waits for the learner.
+export const AUTO_ADVANCE_MS = 650;
 
 export function useAutoAdvance(active: boolean, next: () => void): void {
   const latest = useRef(next);

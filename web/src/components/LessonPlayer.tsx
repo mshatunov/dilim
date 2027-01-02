@@ -8,6 +8,7 @@ import { makeRng, shuffle, hashSeed } from "../domain/generate";
 import { t, tf, pick } from "../domain/i18n";
 import { useApp } from "../store/AppStore";
 import { ExerciseView } from "./ExerciseView";
+import { ReportMistake } from "./ReportMistake";
 import { MistakesReview, type Mistake } from "./MistakesReview";
 import { TipsPanel } from "./TipsPanel";
 import { Button } from "./ui";
@@ -85,6 +86,7 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
   const [hearts, setHearts] = useState(state.hearts.current);
   const [showReview, setShowReview] = useState(!!saved && saved.idx >= saved.items.length);
   const [showTips, setShowTips] = useState(false);
+  const [reporting, setReporting] = useState(false);
   const [outOfHearts, setOutOfHearts] = useState(false);
   const [forced, setForced] = useState<{ i: number; nonce: number } | undefined>();
   // Per-lexeme graded SRS accumulation: count hits/misses across the whole session
@@ -200,7 +202,7 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
     setReady(false);
   };
 
-  useAutoAdvance(phase === "correct" && autoNext && !showTips, onContinue);
+  useAutoAdvance(phase === "correct" && autoNext && !showTips && !reporting, onContinue);
 
   // Earning a heart (practice-to-earn / gem refill) resumes the lesson in place.
   const onHeartEarned = (left: number) => {
@@ -400,7 +402,10 @@ export function LessonPlayer({ lesson, exercises, isReview = false, onExit, onCo
       <div className="flex-1 overflow-y-auto overflow-x-hidden">
         {/* Keyed: every question slides in, so it is clear a new one has started. */}
         <div key={ex.id} className="q-enter">
-        <p className="m-0 mb-1 text-[12px] font-extrabold" style={{ color: "var(--muted)" }}>{questionLabel}</p>
+        <div className="flex items-center justify-between gap-3 mb-3">
+          <p className="m-0 text-[12px] font-extrabold" style={{ color: "var(--muted)" }}>{questionLabel}</p>
+          <ReportMistake ex={ex} answer={answer} wrong={phase === "wrong"} open={reporting} setOpen={setReporting} />
+        </div>
         <ExerciseView
           ex={ex}
           phase={phase}

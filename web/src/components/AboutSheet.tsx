@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef } from "react";
 import { t } from "../domain/i18n";
 import { isNative } from "../lib/native";
-import { CLOUD, FEEDBACK_EMAIL, PAGES, TELEMETRY_CONFIGURED } from "../lib/config";
+import { CLOUD, FEEDBACK_EMAIL, PAGES } from "../lib/config";
 import { Button } from "./ui";
 import { useTabTrap } from "../lib/keys";
 
@@ -17,10 +17,7 @@ const FEEDBACK_MAILTO = `mailto:${FEEDBACK_EMAIL}?subject=Dilim%20feedback`;
 export function AboutSheet({ onClose }: { onClose: () => void }) {
   const sheetRef = useRef<HTMLDivElement>(null);
   const titleId = useId();
-  const noStats = (isNative() || PAGES) && !TELEMETRY_CONFIGURED;
-  const privacyKey = CLOUD
-    ? noStats ? "about_privacyCloudNoStats" : "about_privacyCloud"
-    : noStats ? "about_privacyNative" : "about_privacy";
+  const privacyKey = CLOUD ? "about_privacyCloud" : isNative() || PAGES ? "about_privacyNative" : "about_privacy";
 
   useTabTrap(sheetRef);
 

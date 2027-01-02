@@ -68,9 +68,6 @@ interface Props {
 
 export function ExerciseView({ ex, phase, onChange, forced, onSkip }: Props) {
   const disabled = phase !== "input";
-  // Stop any in-flight TTS when the exercise changes or the view unmounts, so
-  // audio doesn't bleed across screens after navigating away or finishing.
-  useEffect(() => () => stopSpeaking(), [ex.id]);
   switch (ex.type) {
     case "select_image":
       return <SelectImage ex={ex} disabled={disabled} phase={phase} onChange={onChange} forced={forced} />;
@@ -92,7 +89,17 @@ export function ExerciseView({ ex, phase, onChange, forced, onSkip }: Props) {
 }
 
 function Instruction({ children }: { children: React.ReactNode }) {
-  return <h2 className="text-2xl font-display font-extrabold mb-5 [overflow-wrap:anywhere]">{children}</h2>;
+  return <h2 className="text-base font-bold mb-2 [overflow-wrap:anywhere]" style={{ color: "var(--muted)" }}>{children}</h2>;
+}
+
+// The word or phrase being asked about: the largest text on the screen. The instruction
+// above it repeats from question to question, so it stays quiet.
+function Prompt({ az = false, children }: { az?: boolean; children: string }) {
+  return (
+    <div lang={az ? "az" : undefined} className={`min-w-0 font-display font-extrabold leading-tight [overflow-wrap:anywhere] ${children.length > 28 ? "text-2xl" : "text-[32px]"}`}>
+      {children}
+    </div>
+  );
 }
 
 /* ---------- single-choice hook (shared by SelectImage + Choices) ---------- */
@@ -163,12 +170,12 @@ function SelectImage({ ex, disabled, phase, onChange, forced }: { ex: Extract<Ex
   return (
     <div>
       <Instruction>{ex.instruction}</Instruction>
-      <div className="flex items-center gap-3 mb-5 min-h-[52px]">
-        <div className="text-xl font-extrabold">{ex.prompt}</div>
+      <div className="flex items-center gap-3 mb-6 min-h-[52px]">
+        <Prompt>{ex.prompt}</Prompt>
         {/* The sound names the right tile, so while labels are printed it waits for the answer. */}
         {(phase !== "input" || ex.choices.every((c) => !c.label)) && <Speaker text={ex.audio} />}
       </div>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-2 auto-rows-fr gap-3 min-h-[min(46dvh,400px)] [@media(max-height:620px)]:min-h-0">
         {ex.choices.map((c) => {
           const active = sel === c.id;
           const ts = gradedTileState(phase, active, c.id === ex.correctId, "var(--ink)");
@@ -178,17 +185,17 @@ function SelectImage({ ex, disabled, phase, onChange, forced }: { ex: Extract<Ex
               disabled={disabled}
               aria-pressed={active}
               onClick={() => choose(c)}
-              className={`rounded-2xl border-2 p-4 [@media(max-height:620px)]:p-2 flex flex-col items-center gap-2 [@media(max-height:620px)]:gap-1 transition anim-pop ${ts.shake ? "anim-shake" : ""}`}
+              className={`rounded-2xl border-2 p-4 [@media(max-height:620px)]:p-2 flex flex-col items-center justify-center gap-3 [@media(max-height:620px)]:gap-1 tap anim-pop ${ts.shake ? "anim-shake" : ""}`}
               style={{
                 borderColor: ts.border,
                 borderBottomWidth: 4,
                 background: ts.bg,
               }}
             >
-              <span className="text-5xl [@media(max-height:620px)]:text-4xl leading-none" aria-hidden>{c.emoji}</span>
+              <span className="text-6xl [@media(max-height:620px)]:text-4xl leading-none" aria-hidden>{c.emoji}</span>
               {/* Later units blank the AZ label (emoji+audio only) — render nothing
                   rather than an empty box so the tile collapses cleanly. */}
-              {c.label && <span lang="az" className="font-extrabold max-w-full [overflow-wrap:anywhere]" style={{ color: ts.color }}>{c.label}</span>}
+              {c.label && <span lang="az" className="text-lg leading-tight font-extrabold max-w-full [overflow-wrap:anywhere]" style={{ color: ts.color }}>{c.label}</span>}
             </button>
           );
         })}
@@ -223,7 +230,7 @@ function Choices({ ex, disabled, phase, onChange, kind, forced }: { ex: Extract<
     <div>
       <Instruction>{readInstead ? t("ex_chooseTranslation") : ex.instruction}</Instruction>
       {readInstead && ex.type === "listen_choose" ? (
-        <div className="text-center text-2xl font-display font-extrabold my-6">{ex.gloss}</div>
+        <div className="mb-6"><Prompt>{ex.gloss}</Prompt></div>
       ) : kind === "listen" && listenAudio ? (
         <div className="my-6">
           <div className="flex items-center justify-center gap-3">
@@ -237,12 +244,12 @@ function Choices({ ex, disabled, phase, onChange, kind, forced }: { ex: Extract<
       ) : mcAudio ? (
         <div className="flex items-center gap-3 mb-6">
           <Speaker text={mcAudio} />
-          <div lang="az" className="text-2xl font-extrabold">{prompt}</div>
+          <Prompt az>{prompt}</Prompt>
         </div>
       ) : (
-        <div className="text-center text-3xl font-display font-extrabold my-6">{prompt}</div>
+        <div className="mb-6"><Prompt>{prompt}</Prompt></div>
       )}
-      <div className="flex flex-col gap-2.5">
+      <div className="flex flex-col gap-3">
         {ex.choices.map((c, i) => {
           const active = sel === c;
           const ts = gradedTileState(phase, active, c === ex.correct, "var(--ink)");
@@ -253,7 +260,7 @@ function Choices({ ex, disabled, phase, onChange, kind, forced }: { ex: Extract<
               disabled={disabled}
               aria-pressed={active}
               onClick={() => choose(c)}
-              className={`text-left rounded-2xl border-2 px-4 py-3.5 font-bold transition ${ts.shake ? "anim-shake" : ""}`}
+              className={`text-left text-lg leading-snug rounded-2xl border-2 px-4 py-4 [@media(max-height:620px)]:py-3 font-bold tap ${ts.shake ? "anim-shake" : ""}`}
               style={{
                 borderColor: ts.border,
                 borderBottomWidth: 4,
@@ -288,13 +295,13 @@ function WordBank({ ex, disabled, onChange }: { ex: Extract<Exercise, { type: "t
   return (
     <div>
       <Instruction>{ex.instruction}</Instruction>
-      <div className="flex items-center gap-3 mb-5">
-        {audio && <Speaker text={audio} />}
+      {audio && <div className="flex items-center gap-3 mb-3">
+        <Speaker text={audio} />
         {/* Slow-replay alongside the prompt audio (helps dictation: hear the AZ
             phrase syllable-by-syllable before assembling tiles). */}
-        {audio && <SlowReplay text={audio} />}
-        <div className="text-xl font-extrabold">{prompt}</div>
-      </div>
+        <SlowReplay text={audio} />
+      </div>}
+      <div className="mb-5"><Prompt>{prompt}</Prompt></div>
       <div className="min-h-14 border-b-2 flex flex-wrap gap-2 pb-2 mb-5 content-start" style={{ borderColor: "var(--line)" }}>
         {chosen.map((ti, pos) => (
           <button
@@ -324,7 +331,7 @@ function WordBank({ ex, disabled, onChange }: { ex: Extract<Exercise, { type: "t
               if (answerLangAz) speak(tile);
               update([...chosen, i]);
             }}
-            className="rounded-xl border-2 px-3.5 py-3 min-h-[44px] min-w-[44px] font-extrabold max-w-full [overflow-wrap:anywhere] transition"
+            className="rounded-xl border-2 px-3.5 py-3 min-h-[44px] min-w-[44px] font-extrabold max-w-full [overflow-wrap:anywhere] tap"
             style={{
               borderColor: "var(--line)",
               borderBottomWidth: 4,
@@ -380,7 +387,7 @@ function TypeAnswer({ ex, disabled, onChange }: { ex: Extract<Exercise, { type: 
       <Instruction>{ex.instruction}</Instruction>
       <div className="flex items-center gap-3 mb-5">
         {azPrompt && <Speaker text={azPrompt} />}
-        <div className="text-xl font-extrabold">{ex.prompt}</div>
+        <Prompt az={ex.direction === "az2en"}>{ex.prompt}</Prompt>
       </div>
       <input
         ref={inputRef}
@@ -774,7 +781,7 @@ function MatchPairs({ ex, disabled, onChange }: { ex: Extract<Exercise, { type: 
         disabled={disabled || isDone}
         aria-pressed={picked}
         onClick={() => tap(tile)}
-        className={`rounded-2xl border-2 px-3 py-3.5 min-h-[44px] font-extrabold max-w-full [overflow-wrap:anywhere] ${isBad ? "anim-shake" : ""}`}
+        className={`rounded-2xl border-2 px-3 py-4 min-h-[60px] [@media(max-height:620px)]:min-h-[44px] [@media(max-height:620px)]:py-2 text-lg leading-tight font-extrabold max-w-full [overflow-wrap:anywhere] tap ${isBad ? "anim-shake" : ""}`}
         style={{
           borderColor: picked ? "var(--sky)" : isBad ? "var(--danger)" : "var(--line)",
           borderBottomWidth: 4,

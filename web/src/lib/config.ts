@@ -7,10 +7,11 @@ const IOS = env.MODE === "ios";
 export const PAGES: boolean = env.MODE === "pages";
 
 export const FEEDBACK_EMAIL: string = env.VITE_FEEDBACK_EMAIL || (IOS || PAGES ? "" : "hello@dilim.app");
-export const FEEDBACK_AVAILABLE: boolean = !!(FEEDBACK_EMAIL || env.VITE_FEEDBACK_FORM_URL);
-export const TELEMETRY_CONFIGURED: boolean = !!env.VITE_GOATCOUNTER_SITE;
-
 // Optional Google sign-in and progress sync: true only when both Supabase keys are
 // set and the build is not for iOS (Google refuses OAuth inside a web view).
 // A build-time literal (see vite.config.ts), so unset keys drop every cloud path.
 export const CLOUD: boolean = __CLOUD__;
+
+// The same keys carry feedback and the anonymous counters.
+export const FEEDBACK_AVAILABLE: boolean = CLOUD || !!FEEDBACK_EMAIL;
+export const TELEMETRY_CONFIGURED: boolean = CLOUD;
