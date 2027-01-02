@@ -1,7 +1,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(9);
+select plan(10);
 
 create function pg_temp.queued() returns bigint language sql as 'select count(*) from net.http_request_queue';
 delete from vault.secrets where name in ('telegram_bot_token', 'telegram_chat_id');
@@ -29,6 +29,11 @@ select is(
   'with the question and the answer');
 select is(
   (select convert_from(body, 'utf8')::jsonb ->> 'chat_id' from net.http_request_queue), '42', 'to the owner');
+
+select is(
+  private.feedback_text(row(1, now(), 'idea', 'typo', '{"page":"words","seen":"Salam · Sağ ol","lang":"ru","app":"web"}')::public.feedback),
+  E'💬 Dilim: отзыв\ntypo\nСтраница: Слова\nНа экране: Salam · Sağ ol\nru · web',
+  'feedback names the page');
 
 select public.send_feedback('idea', 'x', '{}') from generate_series(1, 30);
 select is(pg_temp.queued(), 19::bigint, 'a flood stops after 20 reports an hour');

@@ -32,7 +32,24 @@ async function send(kind: "idea" | "mistake", message: string, context: object):
   if (!res.ok) throw new Error(`send_feedback: ${res.status}`);
 }
 
-export const sendIdea = (message: string, unitsCompleted: number) => send("idea", message, { unitsCompleted });
+export type Page = "home" | "map" | "practice" | "words" | "profile" | "complete";
+export interface Place { page: Page; seen: string; screen: string }
+
+// Where the learner is: the page, and the headings and Azerbaijani words in view on it.
+export function currentPlace(page: Page): Place {
+  const seen = [...document.querySelectorAll<HTMLElement>("main :is(h1, h2, h3, [lang=az])")]
+    .filter((el) => {
+      const r = el.getBoundingClientRect();
+      return r.height > 1 && r.bottom > 60 && r.top < window.innerHeight - 60;
+    })
+    .map((el) => el.textContent?.trim())
+    .filter(Boolean);
+  const theme = document.documentElement.classList.contains("dark") ? "dark" : "light";
+  return { page, seen: clip([...new Set(seen)].join(" · ")), screen: `${window.innerWidth}x${window.innerHeight} ${theme}` };
+}
+
+export const sendIdea = (message: string, unitsCompleted: number, place: Place) =>
+  send("idea", message, { unitsCompleted, ...place });
 
 export const sendMistake = (ex: Exercise, answer: Answer, reason: MistakeReason, message: string) =>
   send("mistake", message, {

@@ -73,7 +73,7 @@ function CompleteImpl({
   words?: VocabItem[];
   onContinue: () => void;
 }) {
-  const { state, course } = useApp();
+  const { state } = useApp();
   const newBadges = BADGES.filter((b) => unlocked.includes(b.id));
   // A failed (out-of-hearts) attempt earns no progress — show a "try again" state
   // rather than the success copy. `failed` rides along on the result (set by
@@ -92,12 +92,6 @@ function CompleteImpl({
   const [chestOpen, setChestOpen] = useState(false);
   const [streakBanner, setStreakBanner] = useState(freezeConsumed);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
-  // Count of FULLY-completed units — the coarse context the feedback sheet attaches
-  // (no progress dump, no ids). Derived once from the immutable course + state.
-  const unitsCompleted = useMemo(
-    () => course.units.filter((u) => u.lessons.every((l) => P.isLessonDone(state, l.id))).length,
-    [course, state],
-  );
 
   // A freeze-saved interstitial leads the screen briefly, then reveals the result.
   useEffect(() => {
@@ -227,7 +221,7 @@ function CompleteImpl({
         {t("fb_open")}
       </button>}
 
-      {feedbackOpen && <FeedbackSheet unitsCompleted={unitsCompleted} onClose={() => setFeedbackOpen(false)} />}
+      {feedbackOpen && <FeedbackSheet page="complete" onClose={() => setFeedbackOpen(false)} />}
     </main>
   );
 }

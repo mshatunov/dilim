@@ -3,6 +3,7 @@ import { AppProvider, useApp } from "./store/AppStore";
 import { t } from "./domain/i18n";
 import type { Exercise, Lesson, LessonResult, Unit, VocabItem } from "./domain/types";
 import { Hud, BottomNav, type Tab } from "./components/Chrome";
+import { FeedbackTab } from "./components/FeedbackTab";
 import { ErrorBoundary } from "./components/ErrorBoundary";
 import { applyTheme } from "./lib/theme";
 import { withTransition } from "./lib/transitions";
@@ -197,6 +198,7 @@ function Shell() {
     <div className="app-shell">
       <div className="app-frame max-w-[480px] mx-auto min-h-dvh" style={{ background: "var(--surface)" }}>
         <Hud onNav={go} />
+        <FeedbackTab page={route.tab} />
         <ErrorBoundary
           resetKey={route.tab}
           fallback={(_err, _reset) => (

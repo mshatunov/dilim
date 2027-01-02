@@ -44,8 +44,6 @@ function ProfileImpl() {
   // tracked in local state seeded from there rather than via commit().
   const [reminder, setReminder] = useState(() => nativeReminderOn());
   const [shareStats, setShareStats] = useState(() => isTelemetryEnabled());
-  // Coarse "units finished" for the feedback context (no ids, no progress dump).
-  const unitsCompleted = course.units.filter((u) => u.lessons.every((l) => P.isLessonDone(state, l.id))).length;
 
   return (
     <main className="pb-24 pt-3 px-4">
@@ -240,7 +238,7 @@ function ProfileImpl() {
       </div>
 
       {aboutOpen && <AboutSheet onClose={() => setAboutOpen(false)} />}
-      {feedbackOpen && <FeedbackSheet unitsCompleted={unitsCompleted} onClose={() => setFeedbackOpen(false)} />}
+      {feedbackOpen && <FeedbackSheet page="profile" onClose={() => setFeedbackOpen(false)} />}
       {repairOpen && <RepairSheet onClose={() => setRepairOpen(false)} />}
     </main>
   );
