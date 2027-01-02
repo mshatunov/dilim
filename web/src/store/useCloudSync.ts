@@ -20,6 +20,7 @@ export interface CloudSync {
   signOut(): Promise<void>;
   deleteAccount(): Promise<void>;
   syncNow(): Promise<void>;
+  call(fn: string, args?: object): Promise<unknown>;
   dismissNotice(): void;
 }
 
@@ -313,6 +314,8 @@ export function useCloudSync(
     }
   }, [connect, forget, update]);
 
+  const call = useCallback(async (fn: string, args?: object) => (await connect()).call(fn, args), [connect]);
+
   const dismissNotice = useCallback(() => setNotice(null), []);
 
   return useMemo(
@@ -325,9 +328,10 @@ export function useCloudSync(
       signOut,
       deleteAccount,
       syncNow: request,
+      call,
       dismissNotice,
     }),
-    [status, email, notice, signIn, signOut, deleteAccount, request, dismissNotice],
+    [status, email, notice, signIn, signOut, deleteAccount, request, call, dismissNotice],
   );
 }
 

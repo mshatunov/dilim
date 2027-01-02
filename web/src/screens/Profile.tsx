@@ -8,6 +8,7 @@ import { track, isTelemetryEnabled, setTelemetryEnabled } from "../lib/analytics
 import { disableNativeReminder, enableNativeReminder, isNative, nativeReminderOn, nativeShare } from "../lib/native";
 import { CLOUD, FEEDBACK_AVAILABLE, PAGES, TELEMETRY_CONFIGURED } from "../lib/config";
 import { AccountCard } from "../components/AccountCard";
+import { FamilyCard } from "../components/FamilyCard";
 import { t, tf, pick } from "../domain/i18n";
 import { Mascot } from "../components/Mascot";
 import { Button, Card } from "../components/ui";
@@ -60,6 +61,7 @@ function ProfileImpl() {
       </Card>
 
       {CLOUD && <AccountCard />}
+      {CLOUD && <FamilyCard />}
 
       <div className="wide-3 grid grid-cols-2 gap-2.5 my-4">
         <Tile label={t("pr_totalXp")} value={state.xp.total} />

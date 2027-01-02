@@ -26,6 +26,21 @@ select created_at, kind, message, context from public.feedback order by id desc 
 select day, event, count from public.usage_daily order by day desc, count desc;
 ```
 
+### Reports in Telegram
+
+A trigger on `public.feedback` sends each new row to the owner's Telegram (`pg_net`, at most 20 an hour; the rest stay in the table). It is off until two secrets exist in the dashboard under **Integrations → Vault → Secrets**:
+
+- `telegram_bot_token`: from @BotFather (`/newbot`). Never put it in the repository.
+- `telegram_chat_id`: your numeric Telegram id. Open the bot and press **Start** first, or it may not write to you.
+
+To see why a message did not arrive (answers are kept for 6 hours): `select status_code, content, error_msg from net._http_response order by id desc limit 5;`
+
+## Family board
+
+People who joined with one code see each other's name, streak and XP by day for the last week; nothing else of their progress. Clients call `family_create(name)`, `family_join(code, name)`, `family_board()` and `family_leave()`; the tables are not readable through the API. One family per user, ten people per family. The last one to leave, or to delete the account, removes the family.
+
+An invitation is a link to the site with `?family=<code>`; the code is kept on the device until the learner has signed in.
+
 ## Run locally
 
 Needs Docker and Node.js 22+. In this folder:

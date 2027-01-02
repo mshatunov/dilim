@@ -7,6 +7,8 @@ import { ErrorBoundary } from "./components/ErrorBoundary";
 import { applyTheme } from "./lib/theme";
 import { withTransition } from "./lib/transitions";
 import { track } from "./lib/analytics";
+import { CLOUD } from "./lib/config";
+import { pendingInvite } from "./lib/family";
 import { loadCheckpoint, pendingLesson, pendingPractice, PRACTICE_ID } from "./lib/lessonSave";
 import { Onboarding } from "./screens/Onboarding";
 import { Complete } from "./screens/Complete";
@@ -48,6 +50,9 @@ type Route =
   | { name: "tab"; tab: Tab; topic?: string }
   | { name: "lesson"; lesson: Lesson; exercises?: Exercise[]; isReview: boolean }
   | { name: "complete"; result: LessonResult; accuracy: number; isReview: boolean; unlocked: string[]; words: VocabItem[] };
+
+// A family invitation is accepted in Profile.
+const startTab = (): Tab => (CLOUD && pendingInvite() ? "profile" : "home");
 
 const practiceRoute = (exercises: Exercise[]): Route => ({
   name: "lesson",
@@ -92,7 +97,7 @@ function Shell() {
     const lesson = pendingLesson(course, state.fromLang);
     const practice = pendingPractice(course, state.fromLang);
     if (practice?.auto && !(lesson?.auto && lesson.at > practice.at)) return practiceRoute(practice.exercises);
-    return lesson?.auto ? { name: "lesson", lesson: lesson.lesson, isReview: false } : { name: "tab", tab: "home" };
+    return lesson?.auto ? { name: "lesson", lesson: lesson.lesson, isReview: false } : { name: "tab", tab: startTab() };
   });
   const returningFromLesson = useRef(false);
 
@@ -136,7 +141,7 @@ function Shell() {
   }, [activeTab]);
 
   if (route.name === "onboarding") {
-    return <Onboarding onDone={() => setRoute({ name: "tab", tab: "home" })} />;
+    return <Onboarding onDone={() => setRoute({ name: "tab", tab: startTab() })} />;
   }
 
   if (route.name === "lesson") {

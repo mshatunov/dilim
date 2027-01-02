@@ -72,6 +72,7 @@ class Client implements CloudApi {
     const row = this.backend.row(this.user!.id);
     return row ? { data: jsonb(row.data), revision: row.revision } : null;
   };
+  call = async () => null;
   push = async (data: unknown, expected: number) => {
     this.net();
     const before = this.beforePush;

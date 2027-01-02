@@ -68,5 +68,10 @@ export function createCloud(): CloudApi {
       if (!row) throw new Error("save_progress returned no row");
       return { saved: row.saved, revision: Number(row.revision), data: row.data };
     },
+    async call(fn, args) {
+      const { data, error } = await client.rpc(fn, args);
+      if (error) throw error;
+      return data;
+    },
   };
 }

@@ -2,6 +2,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
+import { CLOUD } from './lib/config'
+import { captureInvite } from './lib/family'
+
+if (CLOUD) captureInvite()
 
 // PWA registers with registerType:'autoUpdate', so a new service worker takes control
 // while this page is open. The FIRST install also fires controllerchange, but the page is

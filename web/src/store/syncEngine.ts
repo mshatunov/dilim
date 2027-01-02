@@ -27,6 +27,7 @@ export interface CloudApi {
   deleteAccount(): Promise<void>;
   pull(): Promise<CloudRow | null>;
   push(data: unknown, expectedRevision: number): Promise<SaveResult>;
+  call(fn: string, args?: object): Promise<unknown>; // any other database function
 }
 
 export interface SyncHost {
